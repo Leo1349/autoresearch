@@ -1,0 +1,60 @@
+task: eco_math500_structured_cot
+dataset_path: HuggingFaceH4/MATH-500
+dataset_name: default
+output_type: generate_until
+training_split: test
+fewshot_split: test
+test_split: test
+doc_to_text: |
+  Solve the following math problem using exactly this structure:
+  Step 1. List the key facts or equations.
+  Step 2. Derive the result.
+  Step 3. State the final answer.
+  End your response with "The final answer is [final answer]".
+  Problem: {{problem}}
+  Answer:
+doc_to_target: "{{answer}}"
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: false
+    regexes_to_ignore:
+      - '\\left'
+      - '\\right'
+      - '\\,'
+      - '\\$'
+      - '\s+'
+generation_kwargs:
+  until:
+    - "\n\n"
+    - "</s>"
+    - "<|im_end|>"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 160
+repeats: 1
+num_fewshot: 0
+filter_list:
+  - name: boxed-answer
+    filter:
+      - function: regex
+        group_select: -1
+        regex_pattern: "\\\\boxed\\{([^}]*)\\}"
+      - function: take_first
+  - name: answer-line
+    filter:
+      - function: regex
+        group_select: -1
+        regex_pattern: "(?im)(?:the final answer is|final answer|answer)\\s*[:\\-]?\\s*(.+?)\\s*$"
+      - function: take_first
+  - name: final-line
+    filter:
+      - function: regex
+        group_select: -1
+        regex_pattern: "(?m)^\\s*([^\\n]+?)\\s*$"
+      - function: take_first
+metadata:
+  version: 0.1
+

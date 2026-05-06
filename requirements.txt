@@ -1,0 +1,29 @@
+# Pinned pip environment for local validation and remote experiment runs.
+# Prefer environment.yml on the CUDA 11.8 remote; this file is for pip-only installs.
+
+# Core analysis and artifact generation.
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.2
+pandas==2.2.2
+matplotlib==3.8.4
+pyyaml==6.0.2
+tqdm==4.66.4
+
+# Hugging Face / lm-eval runtime.
+transformers==4.41.2
+datasets==2.19.2
+accelerate==0.30.1
+huggingface-hub==0.23.4
+safetensors==0.4.3
+sentencepiece==0.2.0
+protobuf==4.25.3
+lm-eval==0.4.3
+
+# Optional GPU runtime. For the known CUDA 11.8 remote, install with:
+#   pip install --extra-index-url https://download.pytorch.org/whl/cu118 torch==2.3.1
+# CPU-only local checks may omit torch if they do not instantiate HFCausalLMAdapter.
+# torch==2.3.1
+
+# Local validation.
+pytest==8.2.2

@@ -1,0 +1,51 @@
+task: eco_commonsenseqa_structured_cot
+dataset_path: tau/commonsense_qa
+output_type: generate_until
+training_split: train
+fewshot_split: train
+test_split: validation
+doc_to_text: |
+  Answer the following commonsense multiple-choice question using exactly this structure:
+  Step 1. Identify the key clue.
+  Step 2. Compare the candidate options.
+  Step 3. State the final answer.
+  End your response with "The final answer is [letter]".
+  Question: {{question}}
+  Choices:
+  {% for idx in range(choices['label']|length) -%}
+  {{ choices['label'][idx] }}. {{ choices['text'][idx] }}
+  {% endfor -%}
+  Answer:
+doc_to_target: "{{answerKey}}"
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+generation_kwargs:
+  until:
+    - "\n\n"
+    - "</s>"
+    - "<|im_end|>"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 128
+repeats: 1
+num_fewshot: 0
+filter_list:
+  - name: strict-answer
+    filter:
+      - function: regex
+        group_select: -1
+        regex_pattern: "(?im)the final answer is\\s*([A-E])"
+      - function: take_first
+  - name: final-letter
+    filter:
+      - function: regex
+        group_select: -1
+        regex_pattern: "(?im)\\b([A-E])\\b"
+      - function: take_first
+metadata:
+  version: 0.1
+

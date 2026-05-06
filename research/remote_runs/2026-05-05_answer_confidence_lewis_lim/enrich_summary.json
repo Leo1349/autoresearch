@@ -1,0 +1,36 @@
+{
+  "model_name": "/root/autodl-tmp/hf_cache/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "device": "cuda",
+  "inputs": {
+    "research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/direct.jsonl": {
+      "output_path": "research/remote_runs/2026-05-05_answer_confidence_lewis_lim/enriched_raw/direct.answer_confidence.jsonl",
+      "rows": 192,
+      "scored_rows": 141,
+      "answer_probability_rows": 141,
+      "status_counts": {
+        "scored": 141,
+        "missing": 51
+      }
+    },
+    "research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/short.jsonl": {
+      "output_path": "research/remote_runs/2026-05-05_answer_confidence_lewis_lim/enriched_raw/short.answer_confidence.jsonl",
+      "rows": 192,
+      "scored_rows": 103,
+      "answer_probability_rows": 103,
+      "status_counts": {
+        "scored": 103,
+        "missing": 89
+      }
+    },
+    "research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/structured.jsonl": {
+      "output_path": "research/remote_runs/2026-05-05_answer_confidence_lewis_lim/enriched_raw/structured.answer_confidence.jsonl",
+      "rows": 192,
+      "scored_rows": 93,
+      "answer_probability_rows": 93,
+      "status_counts": {
+        "missing": 99,
+        "scored": 93
+      }
+    }
+  }
+}

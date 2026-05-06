@@ -1,0 +1,37 @@
+datasets:
+  gsm8k:
+    dataset_id: openai/gsm8k
+    config: main
+    splits:
+      train: train
+      test: test
+  bbh:
+    dataset_id: SaylorTwift/bbh
+    source_symbolic:
+      - boolean_expressions
+      - object_counting
+    source_logical:
+      - logical_deduction_three_objects
+      - web_of_lies
+    target_unseen:
+      - dyck_languages
+      - word_sorting
+  math500:
+    dataset_id: HuggingFaceH4/MATH-500
+    config: default
+    splits:
+      test: test
+  strategyqa:
+    dataset_id: tasksource/strategy-qa
+    splits:
+      train: train
+  commonsenseqa:
+    dataset_id: tau/commonsense_qa
+    splits:
+      train: train
+      validation: validation
+      test: test
+
+cache:
+  default_root: hf_cache
+  manifest_path: research\dataset_manifest.json

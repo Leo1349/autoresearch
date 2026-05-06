@@ -1,0 +1,338 @@
+{
+  "stamp": "broad_with_lewis_lim",
+  "source_manifests": [
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\benchmark_manifest.json",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\benchmark_manifest.json"
+  ],
+  "models": [
+    "qwen3_8b",
+    "phi4_mini",
+    "gemma3_4b"
+  ],
+  "datasets": [
+    "gsm8k",
+    "math500",
+    "strategyqa",
+    "commonsenseqa",
+    "bbh4"
+  ],
+  "cases": [
+    {
+      "dataset": "gsm8k",
+      "model_alias": "qwen3_8b",
+      "model_name": "Qwen/Qwen3-8B",
+      "model_display_name": "Qwen3-8B",
+      "source_environments": [
+        "BENCH::gsm8k::qwen3_8b::direct",
+        "BENCH::gsm8k::qwen3_8b::short"
+      ],
+      "target_environments": [
+        "BENCH::gsm8k::qwen3_8b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\gsm8k\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\gsm8k\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\gsm8k\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\gsm8k\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\gsm8k",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\qwen3_8b\\gsm8k\\target_calibration"
+    },
+    {
+      "dataset": "math500",
+      "model_alias": "qwen3_8b",
+      "model_name": "Qwen/Qwen3-8B",
+      "model_display_name": "Qwen3-8B",
+      "source_environments": [
+        "BENCH::math500::qwen3_8b::direct",
+        "BENCH::math500::qwen3_8b::short"
+      ],
+      "target_environments": [
+        "BENCH::math500::qwen3_8b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\math500\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\math500\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\math500\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\math500\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\math500",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\qwen3_8b\\math500\\target_calibration"
+    },
+    {
+      "dataset": "strategyqa",
+      "model_alias": "qwen3_8b",
+      "model_name": "Qwen/Qwen3-8B",
+      "model_display_name": "Qwen3-8B",
+      "source_environments": [
+        "BENCH::strategyqa::qwen3_8b::direct",
+        "BENCH::strategyqa::qwen3_8b::short"
+      ],
+      "target_environments": [
+        "BENCH::strategyqa::qwen3_8b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\strategyqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\strategyqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\strategyqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\strategyqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\strategyqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\qwen3_8b\\strategyqa\\target_calibration"
+    },
+    {
+      "dataset": "commonsenseqa",
+      "model_alias": "qwen3_8b",
+      "model_name": "Qwen/Qwen3-8B",
+      "model_display_name": "Qwen3-8B",
+      "source_environments": [
+        "BENCH::commonsenseqa::qwen3_8b::direct",
+        "BENCH::commonsenseqa::qwen3_8b::short"
+      ],
+      "target_environments": [
+        "BENCH::commonsenseqa::qwen3_8b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\commonsenseqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\commonsenseqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\commonsenseqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\commonsenseqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\commonsenseqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\qwen3_8b\\commonsenseqa\\target_calibration"
+    },
+    {
+      "dataset": "bbh4",
+      "model_alias": "qwen3_8b",
+      "model_name": "Qwen/Qwen3-8B",
+      "model_display_name": "Qwen3-8B",
+      "source_environments": [
+        "BENCH::bbh4::qwen3_8b::direct",
+        "BENCH::bbh4::qwen3_8b::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::qwen3_8b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\qwen3_8b\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\qwen3_8b\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\qwen3_8b\\bbh4\\target_calibration"
+    },
+    {
+      "dataset": "gsm8k",
+      "model_alias": "phi4_mini",
+      "model_name": "microsoft/Phi-4-mini-instruct",
+      "model_display_name": "Phi-4-mini",
+      "source_environments": [
+        "BENCH::gsm8k::phi4_mini::direct",
+        "BENCH::gsm8k::phi4_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::gsm8k::phi4_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\gsm8k\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\gsm8k\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\gsm8k\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\gsm8k\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\gsm8k",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\phi4_mini\\gsm8k\\target_calibration"
+    },
+    {
+      "dataset": "math500",
+      "model_alias": "phi4_mini",
+      "model_name": "microsoft/Phi-4-mini-instruct",
+      "model_display_name": "Phi-4-mini",
+      "source_environments": [
+        "BENCH::math500::phi4_mini::direct",
+        "BENCH::math500::phi4_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::math500::phi4_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\math500\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\math500\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\math500\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\math500\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\math500",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\phi4_mini\\math500\\target_calibration"
+    },
+    {
+      "dataset": "strategyqa",
+      "model_alias": "phi4_mini",
+      "model_name": "microsoft/Phi-4-mini-instruct",
+      "model_display_name": "Phi-4-mini",
+      "source_environments": [
+        "BENCH::strategyqa::phi4_mini::direct",
+        "BENCH::strategyqa::phi4_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::strategyqa::phi4_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\strategyqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\strategyqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\strategyqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\strategyqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\strategyqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\phi4_mini\\strategyqa\\target_calibration"
+    },
+    {
+      "dataset": "commonsenseqa",
+      "model_alias": "phi4_mini",
+      "model_name": "microsoft/Phi-4-mini-instruct",
+      "model_display_name": "Phi-4-mini",
+      "source_environments": [
+        "BENCH::commonsenseqa::phi4_mini::direct",
+        "BENCH::commonsenseqa::phi4_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::commonsenseqa::phi4_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\commonsenseqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\commonsenseqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\commonsenseqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\commonsenseqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\commonsenseqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\phi4_mini\\commonsenseqa\\target_calibration"
+    },
+    {
+      "dataset": "bbh4",
+      "model_alias": "phi4_mini",
+      "model_name": "microsoft/Phi-4-mini-instruct",
+      "model_display_name": "Phi-4-mini",
+      "source_environments": [
+        "BENCH::bbh4::phi4_mini::direct",
+        "BENCH::bbh4::phi4_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::phi4_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\labels\\phi4_mini\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\phi4_mini\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\phi4_mini\\bbh4\\target_calibration"
+    },
+    {
+      "dataset": "gsm8k",
+      "model_alias": "gemma3_4b",
+      "model_name": "google/gemma-3-4b-it",
+      "model_display_name": "Gemma-3-4B",
+      "source_environments": [
+        "BENCH::gsm8k::gemma3_4b::direct",
+        "BENCH::gsm8k::gemma3_4b::short"
+      ],
+      "target_environments": [
+        "BENCH::gsm8k::gemma3_4b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\gsm8k\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\gsm8k\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\gsm8k\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\gsm8k\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\gsm8k",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\analysis\\gemma3_4b\\gsm8k\\target_calibration"
+    },
+    {
+      "dataset": "math500",
+      "model_alias": "gemma3_4b",
+      "model_name": "google/gemma-3-4b-it",
+      "model_display_name": "Gemma-3-4B",
+      "source_environments": [
+        "BENCH::math500::gemma3_4b::direct",
+        "BENCH::math500::gemma3_4b::short"
+      ],
+      "target_environments": [
+        "BENCH::math500::gemma3_4b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\math500\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\math500\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\math500\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\math500\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\math500",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\analysis\\gemma3_4b\\math500\\target_calibration"
+    },
+    {
+      "dataset": "strategyqa",
+      "model_alias": "gemma3_4b",
+      "model_name": "google/gemma-3-4b-it",
+      "model_display_name": "Gemma-3-4B",
+      "source_environments": [
+        "BENCH::strategyqa::gemma3_4b::direct",
+        "BENCH::strategyqa::gemma3_4b::short"
+      ],
+      "target_environments": [
+        "BENCH::strategyqa::gemma3_4b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\strategyqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\strategyqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\strategyqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\strategyqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\strategyqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\analysis\\gemma3_4b\\strategyqa\\target_calibration"
+    },
+    {
+      "dataset": "commonsenseqa",
+      "model_alias": "gemma3_4b",
+      "model_name": "google/gemma-3-4b-it",
+      "model_display_name": "Gemma-3-4B",
+      "source_environments": [
+        "BENCH::commonsenseqa::gemma3_4b::direct",
+        "BENCH::commonsenseqa::gemma3_4b::short"
+      ],
+      "target_environments": [
+        "BENCH::commonsenseqa::gemma3_4b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\commonsenseqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\commonsenseqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\commonsenseqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\commonsenseqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\commonsenseqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\analysis\\gemma3_4b\\commonsenseqa\\target_calibration"
+    },
+    {
+      "dataset": "bbh4",
+      "model_alias": "gemma3_4b",
+      "model_name": "google/gemma-3-4b-it",
+      "model_display_name": "Gemma-3-4B",
+      "source_environments": [
+        "BENCH::bbh4::gemma3_4b::direct",
+        "BENCH::bbh4::gemma3_4b::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::gemma3_4b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\labels\\gemma3_4b\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-05-04_lewis_lim_diffadapt_repro\\broad_with_lewis_lim\\cases\\gemma3_4b\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-03_205446_extended_bench\\analysis\\gemma3_4b\\bbh4\\target_calibration"
+    }
+  ],
+  "skipped_models": [],
+  "source_manifest": "research\\local_validation\\2026-04-29_best_route_bo1\\broad_latest_models_plus_gemma\\benchmark_manifest.json"
+}
