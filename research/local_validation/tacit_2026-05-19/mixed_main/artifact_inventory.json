@@ -1,0 +1,78 @@
+{
+  "labels": {
+    "budgets": [
+      "b0",
+      "b1"
+    ],
+    "total_rows": 896,
+    "complete_rows": 896,
+    "overall_complete_coverage_rate": 1.0,
+    "environments": {
+      "T1": {
+        "rows": 128,
+        "complete_rows": 128,
+        "complete_coverage_rate": 1.0
+      },
+      "T2": {
+        "rows": 128,
+        "complete_rows": 128,
+        "complete_coverage_rate": 1.0
+      },
+      "T4": {
+        "rows": 256,
+        "complete_rows": 256,
+        "complete_coverage_rate": 1.0
+      },
+      "T5": {
+        "rows": 128,
+        "complete_rows": 128,
+        "complete_coverage_rate": 1.0
+      },
+      "T6": {
+        "rows": 256,
+        "complete_rows": 256,
+        "complete_coverage_rate": 1.0
+      }
+    },
+    "available_optional_fields": {
+      "oracle_budget": true,
+      "oracle_margin": true,
+      "target": true,
+      "parsed_target": true,
+      "log_prob_by_budget": false,
+      "mean_log_prob_by_budget": false
+    }
+  },
+  "predictions": {
+    "total_rows": 15360,
+    "environments": {
+      "T1": 3072,
+      "T2": 3072,
+      "T4": 3072,
+      "T5": 3072,
+      "T6": 3072
+    },
+    "policies": {
+      "always_b0": 1280,
+      "always_b1": 1280,
+      "always_b2": 1280,
+      "delta_ridge_b0_b1": 1280,
+      "delta_support_guard_b0_b1": 1280,
+      "delta_threshold_b0_b1": 1280,
+      "group_robust_delta_threshold_b0_b1": 1280,
+      "group_robust_value_risk_fallback": 1280,
+      "prompt_style_rule_b0_b1": 1280,
+      "source_composition_two_stage_b0_b1": 1280,
+      "value_ridge_b0_b1_b2": 1280,
+      "value_risk_fallback": 1280
+    },
+    "source_label_file_count": 5,
+    "source_label_files": [
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\merged_labels_2026-03-30\\t1_qwen25_7b_l256.labels.jsonl",
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\merged_labels_2026-03-30\\t2_qwen25_7b_l256.labels.jsonl",
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\merged_labels_2026-03-30\\t5_qwen25_7b_l256.labels.jsonl",
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-25_pilot_t4_qwen25_3b_instruct_vote_l256hf\\remote_pilot_t4_qwen25_3b_instruct_vote_l256hf.labels.jsonl",
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-26_pilot_t6_mistral_7b_instruct_v03_vote_l256\\remote_pilot_t6_mistral_7b_instruct_v03_vote_l256.labels.jsonl"
+    ]
+  }
+}

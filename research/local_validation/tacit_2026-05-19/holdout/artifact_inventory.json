@@ -1,0 +1,64 @@
+{
+  "labels": {
+    "budgets": [
+      "b0",
+      "b1"
+    ],
+    "total_rows": 640,
+    "complete_rows": 640,
+    "overall_complete_coverage_rate": 1.0,
+    "environments": {
+      "T4": {
+        "rows": 256,
+        "complete_rows": 256,
+        "complete_coverage_rate": 1.0
+      },
+      "T6": {
+        "rows": 256,
+        "complete_rows": 256,
+        "complete_coverage_rate": 1.0
+      },
+      "T7": {
+        "rows": 128,
+        "complete_rows": 128,
+        "complete_coverage_rate": 1.0
+      }
+    },
+    "available_optional_fields": {
+      "oracle_budget": true,
+      "oracle_margin": true,
+      "target": true,
+      "parsed_target": true,
+      "log_prob_by_budget": false,
+      "mean_log_prob_by_budget": false
+    }
+  },
+  "predictions": {
+    "total_rows": 9216,
+    "environments": {
+      "T4": 3072,
+      "T6": 3072,
+      "T7": 3072
+    },
+    "policies": {
+      "always_b0": 768,
+      "always_b1": 768,
+      "always_b2": 768,
+      "delta_ridge_b0_b1": 768,
+      "delta_support_guard_b0_b1": 768,
+      "delta_threshold_b0_b1": 768,
+      "group_robust_delta_threshold_b0_b1": 768,
+      "group_robust_value_risk_fallback": 768,
+      "prompt_style_rule_b0_b1": 768,
+      "source_composition_two_stage_b0_b1": 768,
+      "value_ridge_b0_b1_b2": 768,
+      "value_risk_fallback": 768
+    },
+    "source_label_file_count": 3,
+    "source_label_files": [
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\merged_labels_2026-03-30\\t7_mistral_7b_l256.labels.jsonl",
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-25_pilot_t4_qwen25_3b_instruct_vote_l256hf\\remote_pilot_t4_qwen25_3b_instruct_vote_l256hf.labels.jsonl",
+      "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-26_pilot_t6_mistral_7b_instruct_v03_vote_l256\\remote_pilot_t6_mistral_7b_instruct_v03_vote_l256.labels.jsonl"
+    ]
+  }
+}

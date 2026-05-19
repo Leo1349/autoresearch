@@ -1,0 +1,13 @@
+heldout_environment,predictor,prediction,true_type,correct,train_environment_count,mean_delta_u_10
+T4,scalar_accuracy_floor,b0_fallback,b1_capture,False,2,0.118422
+T4,scalar_oracle_b0_rate,b0_fallback,b1_capture,False,2,0.118422
+T4,scalar_delta_u_sign,b1_capture,b1_capture,True,2,0.118422
+T4,fingerprint_nearest_centroid,b0_fallback,b1_capture,False,2,0.118422
+T6,scalar_accuracy_floor,b0_fallback,b0_fallback,True,2,-0.055059
+T6,scalar_oracle_b0_rate,b0_fallback,b0_fallback,True,2,-0.055059
+T6,scalar_delta_u_sign,b0_fallback,b0_fallback,True,2,-0.055059
+T6,fingerprint_nearest_centroid,b1_capture,b0_fallback,False,2,-0.055059
+T7,scalar_accuracy_floor,b0_fallback,b0_fallback,True,2,-0.039719
+T7,scalar_oracle_b0_rate,b0_fallback,b0_fallback,True,2,-0.039719
+T7,scalar_delta_u_sign,b0_fallback,b0_fallback,True,2,-0.039719
+T7,fingerprint_nearest_centroid,b1_capture,b0_fallback,False,2,-0.039719

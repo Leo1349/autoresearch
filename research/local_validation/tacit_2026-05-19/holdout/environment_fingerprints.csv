@@ -1,0 +1,4 @@
+environment,n_examples,complete_budget_coverage_rate,complete_b2_coverage_rate,mean_delta_u_10,mean_delta_acc_10,mean_delta_cost_10,fraction_b1_beats_b0,fraction_b2_beats_b1,fraction_accuracy_floor,oracle_b0_rate,oracle_b1_rate,oracle_b2_rate,mean_oracle_margin,target_type_at_lambda
+T4,256,1.0,1.0,0.118422,0.207031,88.609375,0.207031,0.191406,0.785156,0.601562,0.207031,0.191406,0.271297,b1_capture
+T6,256,1.0,1.0,-0.055059,0.015625,70.683594,0.015625,0.03125,0.929688,0.957031,0.015625,0.027344,0.08966,b0_fallback
+T7,128,1.0,1.0,-0.039719,0.054688,94.40625,0.054688,0.09375,0.945312,0.851562,0.085938,0.0625,0.154883,b0_fallback
