@@ -1,0 +1,65 @@
+{
+  "total_rows": 768,
+  "total_groups": 256,
+  "complete_budget_coverage_groups": 256,
+  "complete_budget_coverage_rate": 1.0,
+  "mean_group_size": 3.0,
+  "budget_order": [
+    "b0",
+    "b1",
+    "b2"
+  ],
+  "budget_presence_rate": {
+    "b0": 1.0,
+    "b1": 1.0,
+    "b2": 1.0
+  },
+  "utility_mean_by_budget": {
+    "b0": -0.1625625,
+    "b1": -0.18698046875000002,
+    "b2": -0.508796875
+  },
+  "cost_mean_by_budget": {
+    "b0": 162.5625,
+    "b1": 257.29296875,
+    "b2": 641.609375
+  },
+  "accuracy_mean_by_budget": {
+    "b0": 0.0,
+    "b1": 0.0703125,
+    "b2": 0.1328125
+  },
+  "regret_mean_by_budget": {
+    "b0": 0.10703515625,
+    "b1": 0.131453125,
+    "b2": 0.45326953125
+  },
+  "oracle_budget_counts": {
+    "b0": 217,
+    "b1": 18,
+    "b2": 21
+  },
+  "oracle_budget_rate": {
+    "b0": 0.84765625,
+    "b1": 0.0703125,
+    "b2": 0.08203125
+  },
+  "mean_oracle_utility": -0.055527343750000006,
+  "mean_oracle_margin": 0.16092578125,
+  "budget_slot_coverage_rate": 1.0,
+  "input_files": [
+    "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_runs/2026-04-21_pilot_t7_mistral_7b_instruct_v03_vote_l256logprob/remote_2026-04-21_pilot_t7_mistral_7b_instruct_v03_vote_l256logprob.jsonl"
+  ],
+  "group_keys": [
+    "example_id",
+    "environment",
+    "_source_file"
+  ],
+  "field_names": {
+    "budget": "budget",
+    "utility": "utility",
+    "cost": "cost",
+    "correct": "correct"
+  },
+  "cost_weight": 0.001
+}

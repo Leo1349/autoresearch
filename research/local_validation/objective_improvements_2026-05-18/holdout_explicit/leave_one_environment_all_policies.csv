@@ -1,0 +1,4 @@
+removed_environment,remaining_environments,best_unified_policy,best_unified_utility,oracle_split_utility,utility_mixture_penalty,best_unified_regret,oracle_split_regret,regret_mixture_penalty,environment_best_policy
+T4,"T6,T7",always_b0,-0.113242,-0.108402,0.00484,0.0669,0.062061,0.00484,T6:always_b0;T7:group_robust_value_risk_fallback
+T6,"T4,T7",group_robust_value_risk_fallback,-0.076305,-0.06924,0.007064,0.142035,0.134971,0.007064,T4:delta_threshold_b0_b1;T7:group_robust_value_risk_fallback
+T7,"T4,T6",delta_threshold_b0_b1,-0.051914,-0.02476,0.027154,0.128736,0.101582,0.027154,T4:delta_threshold_b0_b1;T6:always_b0

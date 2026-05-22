@@ -1,0 +1,12 @@
+{
+  "timestamp": 1775235792.139466,
+  "local_pid_running": true,
+  "local_out_log_exists": true,
+  "local_out_log_tail": "[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...\n[remote] waiting for gemma3_4b ...",
+  "suite_complete_in_log": false,
+  "remote_matching_screens": [
+    "1882.bench_2026-04-03_205446_extended_bench_gemma3_4b\t(04/03/26 20:55:24)\t(Detached)"
+  ],
+  "remote_gpu_status": "NVIDIA GeForce RTX 4090, 10011 MiB, 24564 MiB, 0 %",
+  "action": "poll"
+}

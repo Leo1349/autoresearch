@@ -1,0 +1,25 @@
+protocol,method,proxy_field,k,cases,mean_utility,mean_regret,mean_accuracy,mean_cost,sign_accuracy,proxy_use_rate,mean_ci_width,over_escalation_rate,under_escalation_rate,utility_delta_vs_target_only_ci,regret_delta_vs_target_only_ci,sign_accuracy_delta_vs_target_only_ci,ci_width_delta_vs_target_only_ci
+logprob_holdout,PAC cost_only_proxy,cost_only_proxy,2,20,-0.109599,0.07884,0.016732,126.331299,0.75,1.0,0.246,0.0,0.25,0.0,0.0,0.0,-0.011316
+logprob_holdout,PAC cost_only_proxy,cost_only_proxy,4,20,-0.109718,0.078798,0.016667,126.384325,0.75,0.85,0.205,0.0,0.25,0.0,0.0,0.0,-0.01936
+logprob_holdout,PAC cost_only_proxy,cost_only_proxy,8,20,-0.109885,0.078891,0.016532,126.416935,0.75,0.85,0.14963,0.0,0.25,0.0,0.0,0.0,-0.014808
+logprob_holdout,PAC cost_only_proxy,cost_only_proxy,16,20,-0.109552,0.079627,0.016875,126.427292,0.75,0.75,0.12398,0.0,0.25,0.0,0.0,0.0,-0.013345
+logprob_holdout,PAC log_prob_delta_proxy,log_prob_delta_proxy,2,20,-0.109599,0.07884,0.016732,126.331299,0.75,0.0,0.257316,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC log_prob_delta_proxy,log_prob_delta_proxy,4,20,-0.109718,0.078798,0.016667,126.384325,0.75,0.0,0.22436,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC log_prob_delta_proxy,log_prob_delta_proxy,8,20,-0.109885,0.078891,0.016532,126.416935,0.75,0.1,0.162481,0.0,0.25,0.0,0.0,0.0,-0.001957
+logprob_holdout,PAC log_prob_delta_proxy,log_prob_delta_proxy,16,20,-0.109552,0.079627,0.016875,126.427292,0.75,0.15,0.135763,0.0,0.25,0.0,0.0,0.0,-0.001562
+logprob_holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,2,20,-0.109599,0.07884,0.016732,126.331299,0.75,0.75,0.257316,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,4,20,-0.109718,0.078798,0.016667,126.384325,0.75,0.5,0.22436,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,8,20,-0.109885,0.078891,0.016532,126.416935,0.75,0.25,0.164438,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,16,20,-0.109552,0.079627,0.016875,126.427292,0.75,0.05,0.137325,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,2,20,-0.109599,0.07884,0.016732,126.331299,0.75,0.75,0.257316,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,4,20,-0.109718,0.078798,0.016667,126.384325,0.75,0.5,0.22436,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,8,20,-0.109885,0.078891,0.016532,126.416935,0.75,0.25,0.164438,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,16,20,-0.109552,0.079627,0.016875,126.427292,0.75,0.05,0.137325,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC target-only CI,target_only,2,20,-0.109599,0.07884,0.016732,126.331299,0.75,0.0,0.257316,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC target-only CI,target_only,4,20,-0.109718,0.078798,0.016667,126.384325,0.75,0.0,0.22436,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC target-only CI,target_only,8,20,-0.109885,0.078891,0.016532,126.416935,0.75,0.0,0.164438,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,PAC target-only CI,target_only,16,20,-0.109552,0.079627,0.016875,126.427292,0.75,0.0,0.137325,0.0,0.25,0.0,0.0,0.0,0.0
+logprob_holdout,SASC target-only point,target_only_point,2,20,-0.113415,0.082656,0.025984,139.399212,0.7,0.0,0.257316,0.1,0.2,-0.003816,0.003816,-0.05,0.0
+logprob_holdout,SASC target-only point,target_only_point,4,20,-0.115904,0.084984,0.032143,148.046825,0.7,0.0,0.22436,0.15,0.15,-0.006186,0.006186,-0.05,0.0
+logprob_holdout,SASC target-only point,target_only_point,8,20,-0.118645,0.087651,0.038911,157.55625,0.6,0.0,0.164438,0.25,0.15,-0.00876,0.00876,-0.15,0.0
+logprob_holdout,SASC target-only point,target_only_point,16,20,-0.109661,0.079735,0.031042,140.702292,0.8,0.0,0.137325,0.05,0.15,-0.000109,0.000108,0.05,0.0

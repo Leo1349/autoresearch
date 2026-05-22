@@ -1,0 +1,48 @@
+{
+  "manifest": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\tmp_extended_manifest.json",
+  "k_shot": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "cases": {
+    "gsm8k::qwen25_7b": {
+      "Direct": {
+        "utility": -0.11041796875,
+        "regret": 0.14248828125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 768.0
+      },
+      "Short-CoT": {
+        "utility": -0.09743619791666668,
+        "regret": 0.12950651041666666,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 768.0
+      },
+      "High-Compute": {
+        "utility": -0.42067317708333335,
+        "regret": 0.4527434895833333,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 768.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.08998046875,
+        "regret": 0.12205078125,
+        "fallback_safe": 0.3987034035656402,
+        "capture_rate": 0.7152317880794702,
+        "count": 768.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.09604698581560284,
+        "regret": 0.052818262411347516,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 376.0
+      }
+    }
+  }
+}

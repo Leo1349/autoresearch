@@ -1,0 +1,64 @@
+{
+  "total_rows": 768,
+  "total_groups": 256,
+  "complete_budget_coverage_groups": 256,
+  "complete_budget_coverage_rate": 1.0,
+  "mean_group_size": 3.0,
+  "budget_order": [
+    "b0",
+    "b1",
+    "b2"
+  ],
+  "budget_presence_rate": {
+    "b0": 1.0,
+    "b1": 1.0,
+    "b2": 1.0
+  },
+  "utility_mean_by_budget": {
+    "b0": 0.49636328125,
+    "b1": 0.29639453125,
+    "b2": -0.058292968750000035
+  },
+  "cost_mean_by_budget": {
+    "b0": 62.23046875,
+    "b1": 156.73046875,
+    "b2": 542.66796875
+  },
+  "accuracy_mean_by_budget": {
+    "b0": 0.55859375,
+    "b1": 0.453125,
+    "b2": 0.484375
+  },
+  "regret_mean_by_budget": {
+    "b0": 0.10964062499999999,
+    "b1": 0.309609375,
+    "b2": 0.664296875
+  },
+  "oracle_budget_counts": {
+    "b0": 216,
+    "b2": 21,
+    "b1": 19
+  },
+  "oracle_budget_rate": {
+    "b0": 0.84375,
+    "b1": 0.07421875,
+    "b2": 0.08203125
+  },
+  "mean_oracle_utility": 0.60600390625,
+  "mean_oracle_margin": 0.279484375,
+  "budget_slot_coverage_rate": 1.0,
+  "input_files": [
+    "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim/enriched_raw/direct.answer_confidence.jsonl"
+  ],
+  "group_keys": [
+    "example_id",
+    "environment"
+  ],
+  "field_names": {
+    "budget": "budget",
+    "utility": "utility",
+    "cost": "cost",
+    "correct": "correct"
+  },
+  "cost_weight": 0.001
+}

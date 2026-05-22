@@ -1,0 +1,13 @@
+{
+  "environment": "T8",
+  "alpha_b0": 0.00390625,
+  "alpha_b1": 0.0234375,
+  "oracle_b1_rate": 0.01953125,
+  "delta_u_b1_minus_b0": -0.05747265625000002,
+  "delta_c_b1_minus_b0": 77.00390625,
+  "alpha_star": 0.92299609375,
+  "ceiling_distance": 0.91908984375,
+  "ceiling_prediction": "b1_candidate_below_ceiling",
+  "observed_type": "b0_fallback",
+  "sign_consistent_with_ceiling": false
+}

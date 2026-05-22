@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-04-02 10:42:04",
+  "root_dir": "E:\\hf_models",
+  "models": [
+    {
+      "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+      "target_dir": "E:\\hf_models\\DeepSeek-R1-Distill-Llama-8B",
+      "started_at": "2026-04-02 10:42:04",
+      "status": "running"
+    }
+  ]
+}

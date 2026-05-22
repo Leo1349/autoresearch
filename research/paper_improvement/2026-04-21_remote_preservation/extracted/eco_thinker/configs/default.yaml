@@ -1,0 +1,16 @@
+# Base experiment configuration for the first prototype.
+
+experiment:
+  name: eco_thinker_smoke
+  seed: 42
+
+model:
+  name: ""
+  revision: ""
+
+budgets:
+  levels: [b0, b1, b2]
+
+paths:
+  data_dir: ""
+  output_dir: ""

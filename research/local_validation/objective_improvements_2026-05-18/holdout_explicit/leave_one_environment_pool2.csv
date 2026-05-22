@@ -1,0 +1,4 @@
+removed_environment,remaining_environments,best_unified_policy,best_unified_utility,oracle_split_utility,utility_mixture_penalty,best_unified_regret,oracle_split_regret,regret_mixture_penalty,environment_best_policy
+T4,"T6,T7",always_b0,-0.113242,-0.113242,0.0,0.0669,0.0669,0.0,T6:always_b0;T7:always_b0
+T6,"T4,T7",always_b1,-0.086664,-0.074455,0.012209,0.152395,0.140186,0.012209,T4:always_b1;T7:always_b0
+T7,"T4,T6",always_b1,-0.052664,-0.025135,0.027529,0.129486,0.101957,0.027529,T4:always_b1;T6:always_b0

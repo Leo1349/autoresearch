@@ -1,0 +1,221 @@
+{
+  "paper_target_model": "google/gemma-3-4b-it",
+  "jobs": [
+    {
+      "name": "gsm8k:direct",
+      "task": "eco_gsm8k_direct",
+      "environment": "BENCH::gsm8k::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/gsm8k/direct.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark gsm8k direct"
+    },
+    {
+      "name": "gsm8k:short",
+      "task": "eco_gsm8k_short_cot",
+      "environment": "BENCH::gsm8k::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/gsm8k/short.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark gsm8k short"
+    },
+    {
+      "name": "gsm8k:structured",
+      "task": "eco_gsm8k_structured_cot",
+      "environment": "BENCH::gsm8k::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/gsm8k/structured.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark gsm8k structured"
+    },
+    {
+      "name": "math500:direct",
+      "task": "eco_math500_direct",
+      "environment": "BENCH::math500::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/math500/direct.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark math500 direct"
+    },
+    {
+      "name": "math500:short",
+      "task": "eco_math500_short_cot",
+      "environment": "BENCH::math500::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/math500/short.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark math500 short"
+    },
+    {
+      "name": "math500:structured",
+      "task": "eco_math500_structured_cot",
+      "environment": "BENCH::math500::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/math500/structured.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark math500 structured"
+    },
+    {
+      "name": "strategyqa:direct",
+      "task": "eco_strategyqa_direct",
+      "environment": "BENCH::strategyqa::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/strategyqa/direct.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark strategyqa direct"
+    },
+    {
+      "name": "strategyqa:short",
+      "task": "eco_strategyqa_short_cot",
+      "environment": "BENCH::strategyqa::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/strategyqa/short.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark strategyqa short"
+    },
+    {
+      "name": "strategyqa:structured",
+      "task": "eco_strategyqa_structured_cot",
+      "environment": "BENCH::strategyqa::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/strategyqa/structured.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark strategyqa structured"
+    },
+    {
+      "name": "commonsenseqa:direct",
+      "task": "eco_commonsenseqa_direct",
+      "environment": "BENCH::commonsenseqa::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/commonsenseqa/direct.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark commonsenseqa direct"
+    },
+    {
+      "name": "commonsenseqa:short",
+      "task": "eco_commonsenseqa_short_cot",
+      "environment": "BENCH::commonsenseqa::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/commonsenseqa/short.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark commonsenseqa short"
+    },
+    {
+      "name": "commonsenseqa:structured",
+      "task": "eco_commonsenseqa_structured_cot",
+      "environment": "BENCH::commonsenseqa::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/commonsenseqa/structured.jsonl",
+      "limit": 64,
+      "offset": 0,
+      "run_note": "extended benchmark commonsenseqa structured"
+    },
+    {
+      "name": "bbh4:boolean_expressions:direct",
+      "task": "eco_bbh_boolean_expressions",
+      "environment": "BENCH::bbh4::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/boolean_expressions__direct.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/boolean_expressions direct"
+    },
+    {
+      "name": "bbh4:boolean_expressions:short",
+      "task": "eco_bbh_boolean_expressions_short_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/boolean_expressions__short.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/boolean_expressions short"
+    },
+    {
+      "name": "bbh4:boolean_expressions:structured",
+      "task": "eco_bbh_boolean_expressions_structured_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/boolean_expressions__structured.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/boolean_expressions structured"
+    },
+    {
+      "name": "bbh4:object_counting:direct",
+      "task": "eco_bbh_object_counting",
+      "environment": "BENCH::bbh4::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/object_counting__direct.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/object_counting direct"
+    },
+    {
+      "name": "bbh4:object_counting:short",
+      "task": "eco_bbh_object_counting_short_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/object_counting__short.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/object_counting short"
+    },
+    {
+      "name": "bbh4:object_counting:structured",
+      "task": "eco_bbh_object_counting_structured_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/object_counting__structured.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/object_counting structured"
+    },
+    {
+      "name": "bbh4:logical_deduction_three_objects:direct",
+      "task": "eco_bbh_logical_deduction_three_objects",
+      "environment": "BENCH::bbh4::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/logical_deduction_three_objects__direct.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/logical_deduction_three_objects direct"
+    },
+    {
+      "name": "bbh4:logical_deduction_three_objects:short",
+      "task": "eco_bbh_logical_deduction_three_objects_short_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/logical_deduction_three_objects__short.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/logical_deduction_three_objects short"
+    },
+    {
+      "name": "bbh4:logical_deduction_three_objects:structured",
+      "task": "eco_bbh_logical_deduction_three_objects_structured_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/logical_deduction_three_objects__structured.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/logical_deduction_three_objects structured"
+    },
+    {
+      "name": "bbh4:web_of_lies:direct",
+      "task": "eco_bbh_web_of_lies",
+      "environment": "BENCH::bbh4::gemma3_4b::direct",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/web_of_lies__direct.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/web_of_lies direct"
+    },
+    {
+      "name": "bbh4:web_of_lies:short",
+      "task": "eco_bbh_web_of_lies_short_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::short",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/web_of_lies__short.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/web_of_lies short"
+    },
+    {
+      "name": "bbh4:web_of_lies:structured",
+      "task": "eco_bbh_web_of_lies_structured_cot",
+      "environment": "BENCH::bbh4::gemma3_4b::structured",
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/benchmark_runs/2026-04-03_205446_extended_bench/raw/gemma3_4b/bbh4/web_of_lies__structured.jsonl",
+      "limit": 16,
+      "offset": 0,
+      "run_note": "extended benchmark bbh4/web_of_lies structured"
+    }
+  ]
+}

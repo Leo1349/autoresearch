@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-04-02 15:44:26",
+  "repo_id": "google/gemma-3-4b-it",
+  "local_dir": "E:\\hf_models\\gemma-3-4b-it",
+  "disable_xet": false,
+  "endpoint": null,
+  "files": [
+    {
+      "filename": "model-00001-of-00002.safetensors",
+      "status": "running",
+      "started_at": "2026-04-02 15:44:26"
+    }
+  ]
+}

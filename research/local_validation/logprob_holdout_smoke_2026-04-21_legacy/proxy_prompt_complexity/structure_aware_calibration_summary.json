@@ -1,0 +1,244 @@
+{
+  "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\logprob_holdout_smoke_2026-04-21_legacy\\source_target_holdout\\source_target_predictions.jsonl",
+  "title": "Log-Prob Holdout Legacy Smoke (prompt_complexity)",
+  "mode": "sequential",
+  "proxy_name": "prompt_complexity",
+  "min_k": 2,
+  "step": 2,
+  "margin_threshold": 0.01,
+  "confidence_threshold": 1.96,
+  "low_policy": "always_b0",
+  "mid_policy": "always_b1",
+  "best_unified_policy": {
+    "policy": "always_b1",
+    "mean_utility": -0.07952734375,
+    "mean_regret": 0.1207515625,
+    "mean_accuracy": 0.128125,
+    "mean_cost": 207.65234375,
+    "oracle_match_rate": 0.115625,
+    "count": 640.0
+  },
+  "target_wise_oracle_split": {
+    "mean_utility": -0.0526203125,
+    "mean_regret": 0.09384453125,
+    "mean_accuracy": 0.1078125,
+    "mean_cost": 160.4328125,
+    "oracle_match_rate": 0.609375,
+    "count": 230.4
+  },
+  "full_target_best_policies": {
+    "T4": {
+      "policy": "always_b1",
+      "mean_utility": 0.013652343749999993,
+      "mean_regret": 0.1752421875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 201.19140625,
+      "oracle_match_rate": 0.20703125,
+      "count": 256.0
+    },
+    "T6": {
+      "policy": "always_b0",
+      "mean_utility": -0.063921875,
+      "mean_regret": 0.028671875,
+      "mean_accuracy": 0.0546875,
+      "mean_cost": 118.609375,
+      "oracle_match_rate": 0.95703125,
+      "count": 256.0
+    },
+    "T7": {
+      "policy": "always_b0",
+      "mean_utility": -0.1625625,
+      "mean_regret": 0.06139453125,
+      "mean_accuracy": 0.0,
+      "mean_cost": 162.5625,
+      "oracle_match_rate": 0.71875,
+      "count": 128.0
+    }
+  },
+  "calibration_results": {
+    "8": {
+      "mean_over_seeds": {
+        "mean_utility": -0.10358847402597403,
+        "mean_regret": 0.14579261363636362,
+        "mean_accuracy": 0.03977272727272727,
+        "mean_cost": 143.3612012987013,
+        "oracle_match_rate": 0.6542207792207793,
+        "count": 223.06493506493507
+      },
+      "std_over_seeds": {
+        "mean_utility": 0.0005454545454545434,
+        "mean_regret": 0.0008145292207792088,
+        "mean_accuracy": 0.000811688311688312,
+        "mean_cost": 0.2662337662337677,
+        "oracle_match_rate": 0.0016233766233766378
+      },
+      "seed_details": [
+        {
+          "seed": 0,
+          "environment_details": {
+            "T4": {
+              "selected_policy": "always_b0",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "prompt_complexity",
+              "capture_probability": 0.5,
+              "calibration_delta": -1.0,
+              "prior_margin": 0.025,
+              "combined_margin": -0.975,
+              "confidence": 100000000.0,
+              "margin": 0.975,
+              "note": "structure_aware:always_b0:type=b1_capture:proxy=prompt_complexity:used_k=2:capture_prob=0.500:source_capture_rate=0.000:calibration_delta=-1.000:prior_margin=0.025:combined_margin=-0.975:confidence=100000000.000",
+              "mean_utility": -0.10505241935483871,
+              "mean_regret": 0.28954435483870966,
+              "mean_accuracy": 0.008064516129032258,
+              "mean_cost": 113.11693548387096,
+              "oracle_match_rate": 0.6048387096774194,
+              "count": 248.0
+            },
+            "T6": {
+              "selected_policy": "always_b0",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "prompt_complexity",
+              "capture_probability": 0.7303140449112508,
+              "calibration_delta": -1.0,
+              "prior_margin": 0.011515702245562543,
+              "combined_margin": -0.9884842977544375,
+              "confidence": 100000000.0,
+              "margin": 0.9884842977544375,
+              "note": "structure_aware:always_b0:type=b1_capture:proxy=prompt_complexity:used_k=2:capture_prob=0.730:source_capture_rate=0.500:calibration_delta=-1.000:prior_margin=0.012:combined_margin=-0.988:confidence=100000000.000",
+              "mean_utility": -0.06241935483870968,
+              "mean_regret": 0.029596774193548385,
+              "mean_accuracy": 0.056451612903225805,
+              "mean_cost": 118.87096774193549,
+              "oracle_match_rate": 0.9556451612903226,
+              "count": 248.0
+            },
+            "T7": {
+              "selected_policy": "always_b1",
+              "predicted_target_type": "b0_fallback",
+              "used_k": 4,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "prompt_complexity",
+              "capture_probability": 0.4610535048893347,
+              "calibration_delta": 0.5,
+              "prior_margin": -0.001947324755533264,
+              "combined_margin": 0.4980526752444667,
+              "confidence": 1.1547005383792517,
+              "margin": 0.4980526752444667,
+              "note": "structure_aware:always_b1:type=b0_fallback:proxy=prompt_complexity:used_k=4:capture_prob=0.461:source_capture_rate=0.500:calibration_delta=0.500:prior_margin=-0.002:combined_margin=0.498:confidence=1.155",
+              "mean_utility": -0.18284583333333335,
+              "mean_regret": 0.0846625,
+              "mean_accuracy": 0.075,
+              "mean_cost": 257.84583333333336,
+              "oracle_match_rate": 0.14166666666666666,
+              "count": 120.0
+            }
+          },
+          "mean_utility": -0.10304301948051948,
+          "mean_regret": 0.1449780844155844,
+          "mean_accuracy": 0.040584415584415584,
+          "mean_cost": 143.62743506493507,
+          "oracle_match_rate": 0.6558441558441559,
+          "count": 223.06493506493507
+        },
+        {
+          "seed": 1,
+          "environment_details": {
+            "T4": {
+              "selected_policy": "always_b0",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "prompt_complexity",
+              "capture_probability": 0.5,
+              "calibration_delta": -1.0,
+              "prior_margin": 0.025,
+              "combined_margin": -0.975,
+              "confidence": 100000000.0,
+              "margin": 0.975,
+              "note": "structure_aware:always_b0:type=b1_capture:proxy=prompt_complexity:used_k=2:capture_prob=0.500:source_capture_rate=0.000:calibration_delta=-1.000:prior_margin=0.025:combined_margin=-0.975:confidence=100000000.000",
+              "mean_utility": -0.10453629032258065,
+              "mean_regret": 0.29266935483870965,
+              "mean_accuracy": 0.008064516129032258,
+              "mean_cost": 112.6008064516129,
+              "oracle_match_rate": 0.6048387096774194,
+              "count": 248.0
+            },
+            "T6": {
+              "selected_policy": "always_b0",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "prompt_complexity",
+              "capture_probability": 0.7297662587184359,
+              "calibration_delta": -1.0,
+              "prior_margin": 0.011488312935921797,
+              "combined_margin": -0.9885116870640782,
+              "confidence": 100000000.0,
+              "margin": 0.9885116870640782,
+              "note": "structure_aware:always_b0:type=b1_capture:proxy=prompt_complexity:used_k=2:capture_prob=0.730:source_capture_rate=0.500:calibration_delta=-1.000:prior_margin=0.011:combined_margin=-0.989:confidence=100000000.000",
+              "mean_utility": -0.06189112903225807,
+              "mean_regret": 0.029596774193548385,
+              "mean_accuracy": 0.056451612903225805,
+              "mean_cost": 118.34274193548387,
+              "oracle_match_rate": 0.9556451612903226,
+              "count": 248.0
+            },
+            "T7": {
+              "selected_policy": "always_b1",
+              "predicted_target_type": "b0_fallback",
+              "used_k": 4,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "prompt_complexity",
+              "capture_probability": 0.47228615287073794,
+              "calibration_delta": 0.5,
+              "prior_margin": -0.001385692356463103,
+              "combined_margin": 0.49861430764353687,
+              "confidence": 1.1547005383792517,
+              "margin": 0.49861430764353687,
+              "note": "structure_aware:always_b1:type=b0_fallback:proxy=prompt_complexity:used_k=4:capture_prob=0.472:source_capture_rate=0.500:calibration_delta=0.500:prior_margin=-0.001:combined_margin=0.499:confidence=1.155",
+              "mean_utility": -0.19060416666666666,
+              "mean_regret": 0.08656666666666667,
+              "mean_accuracy": 0.06666666666666667,
+              "mean_cost": 257.2708333333333,
+              "oracle_match_rate": 0.125,
+              "count": 120.0
+            }
+          },
+          "mean_utility": -0.10413392857142857,
+          "mean_regret": 0.14660714285714282,
+          "mean_accuracy": 0.03896103896103896,
+          "mean_cost": 143.09496753246754,
+          "oracle_match_rate": 0.6525974025974026,
+          "count": 223.06493506493507
+        }
+      ],
+      "utility_gain_vs_best_unified": -0.02406113027597402,
+      "regret_reduction_vs_best_unified": -0.02504105113636361,
+      "remaining_utility_gap_to_oracle_split": 0.050968161525974026,
+      "remaining_regret_gap_to_oracle_split": 0.051948082386363614,
+      "utility_recovery_fraction": 0.0,
+      "regret_recovery_fraction": 0.0,
+      "selection_counts": {
+        "always_b0": 4,
+        "always_b1": 2
+      },
+      "predicted_target_type_counts": {
+        "b1_capture": 4,
+        "b0_fallback": 2
+      },
+      "stop_reason_counts": {
+        "margin_threshold": 6
+      },
+      "used_k_counts": {
+        "2": 4,
+        "4": 2
+      },
+      "mode": "sequential",
+      "proxy_name": "prompt_complexity"
+    }
+  }
+}

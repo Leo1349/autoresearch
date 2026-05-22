@@ -1,0 +1,19 @@
+{
+  "input_file": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-24_pilot_s2_qwen8_vote\\remote_pilot_s2_qwen8_vote.jsonl",
+  "output_file": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-24_pilot_s2_qwen8_vote\\remote_pilot_s2_qwen8_vote.repaired.jsonl",
+  "row_count": 24,
+  "changed_rows": 24,
+  "parsed_prediction_changed_rows": 24,
+  "correct_changed_rows": 8,
+  "changed_rows_by_budget": {
+    "b0": 8,
+    "b1": 8,
+    "b2": 8
+  },
+  "example_count": 8,
+  "oracle_budget_counts": {
+    "b0": 2,
+    "b1": 3,
+    "b2": 3
+  }
+}

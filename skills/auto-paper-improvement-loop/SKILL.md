@@ -1,8 +1,6 @@
 ---
-name: auto-paper-improvement-loop
-description: "Autonomously improve a generated paper via GPT-5.4 xhigh review → implement fixes → recompile, for 2 rounds. Use when user says \"改论文\", \"improve paper\", \"论文润色循环\", \"auto improve\", or wants to iteratively polish a generated paper."
-argument-hint: [paper-directory]
-allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Agent, mcp__codex__codex, mcp__codex__codex-reply
+name: "auto-paper-improvement-loop"
+description: "Autonomously improve a generated paper via GPT-5.4 xhigh review \u2192 implement fixes \u2192 recompile, for 2 rounds. Use when user says \\\"\u6539\u8bba\u6587\\\", \\\"improve paper\\\", \\\"\u8bba\u6587\u6da6\u8272\u5faa\u73af\\\", \\\"auto improve\\\", or wants to iteratively polish a generated paper."
 ---
 
 # Auto Paper Improvement Loop: Review → Fix → Recompile
@@ -18,7 +16,7 @@ Unlike `/auto-review-loop` (which iterates on **research** — running experimen
 ## Constants
 
 - **MAX_ROUNDS = 2** — Two rounds of review→fix→recompile. Empirically, Round 1 catches structural issues (4→6/10), Round 2 catches remaining presentation issues (6→7/10). Diminishing returns beyond 2 rounds for writing-only improvements.
-- **REVIEWER_MODEL = `gpt-5.4`** — Model used via Codex MCP for paper review.
+- **REVIEWER_MODEL = `gpt-5.4`** — Model used via a secondary Codex agent for paper review.
 - **REVIEW_LOG = `PAPER_IMPROVEMENT_LOG.md`** — Cumulative log of all rounds, stored in paper directory.
 - **HUMAN_CHECKPOINT = false** — When `true`, pause after each round's review and present score + weaknesses to the user. The user can approve fixes, provide custom modification instructions, skip specific fixes, or stop early. When `false` (default), runs fully autonomously.
 
@@ -31,12 +29,12 @@ Unlike `/auto-review-loop` (which iterates on **research** — running experimen
 
 ## State Persistence (Compact Recovery)
 
-If the context window fills up mid-loop, Claude Code auto-compacts. To recover, this skill writes `PAPER_IMPROVEMENT_STATE.json` after each round:
+If the context window fills up mid-loop, Codex auto-compacts. To recover, this skill writes `PAPER_IMPROVEMENT_STATE.json` after each round:
 
 ```json
 {
   "current_round": 1,
-  "threadId": "019ce736-...",
+  "agent_id": "019ce736-...",
   "last_score": 6,
   "status": "in_progress",
   "timestamp": "2026-03-13T21:00:00"
@@ -72,10 +70,10 @@ done > /tmp/paper_full_text.txt
 Send the full paper text to GPT-5.4 xhigh:
 
 ```
-mcp__codex__codex:
+spawn_agent:
   model: gpt-5.4
-  config: {"model_reasoning_effort": "xhigh"}
-  prompt: |
+  reasoning_effort: xhigh
+  message: |
     You are reviewing a [VENUE] paper. Please provide a detailed, structured review.
 
     ## Full Paper Text:
@@ -95,7 +93,7 @@ mcp__codex__codex:
     self-containedness, notation consistency.
 ```
 
-Save the threadId for Round 2.
+Save the agent id for Round 2.
 
 ### Step 2b: Human Checkpoint (if enabled)
 
@@ -149,14 +147,14 @@ Verify: 0 undefined references, 0 undefined citations.
 
 ### Step 5: Round 2 Review
 
-Use `mcp__codex__codex-reply` with the saved threadId:
+Use `send_input` with the saved agent id:
 
 ```
-mcp__codex__codex-reply:
-  threadId: [saved from Round 1]
+send_input:
+  id: [saved from Round 1]
   model: gpt-5.4
-  config: {"model_reasoning_effort": "xhigh"}
-  prompt: |
+  reasoning_effort: xhigh
+  message: |
     [Round 2 update]
 
     Since your last review, we have implemented:
@@ -280,7 +278,7 @@ Report to user:
 
 ### Feishu Notification (if configured)
 
-After each round's review AND at final completion, check `~/.claude/feishu.json`:
+After each round's review AND at final completion, check `~/.codex/feishu.json`:
 - **After each round**: Send `review_scored` — "Round N: X/10 — [key changes]"
 - **After final round**: Send `pipeline_done` — score progression table + final page count
 - If config absent or mode `"off"`: skip entirely (no-op)
@@ -302,7 +300,7 @@ paper/
 
 - **Preserve all PDF versions** — user needs to compare progression
 - **Save FULL raw review text** — do not summarize or truncate GPT-5.4 responses
-- **Use `mcp__codex__codex-reply`** for Round 2 to maintain conversation context
+- **Use `send_input`** for Round 2 to maintain conversation context
 - **Always recompile after fixes** — verify 0 errors before proceeding
 - **Do not fabricate experimental results** — synthetic validation must describe methodology, not invent numbers
 - **Respect the paper's claims** — soften overclaims rather than adding unsupported new claims
@@ -320,3 +318,4 @@ Based on end-to-end testing on a 9-page ICLR 2026 theory paper:
 | Round 3 | 5→8.5/10 (format) | Removed hero fig, appendix, compressed conclusion, fixed overfull hbox |
 
 **+4.5 points across 3 rounds** (2 content + 1 format) is typical for a well-structured but rough first draft. Final: 8 pages main body, 0 overfull hbox, ICLR-compliant.
+

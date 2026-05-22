@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-04-02 09:36:52",
+  "root_dir": "E:\\hf_models",
+  "models": [
+    {
+      "repo_id": "microsoft/Phi-4-mini-instruct",
+      "target_dir": "E:\\hf_models\\Phi-4-mini-instruct",
+      "started_at": "2026-04-02 09:36:52",
+      "status": "completed",
+      "finished_at": "2026-04-02 10:00:20",
+      "resolved_path": "E:\\hf_models\\Phi-4-mini-instruct"
+    },
+    {
+      "repo_id": "ibm-granite/granite-3.3-8b-instruct",
+      "target_dir": "E:\\hf_models\\granite-3.3-8b-instruct",
+      "started_at": "2026-04-02 10:00:20",
+      "status": "running"
+    }
+  ]
+}

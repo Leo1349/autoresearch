@@ -1,0 +1,19 @@
+# Dataset preparation defaults for remote GPU experiments.
+
+datasets:
+  - gsm8k
+  - bbh
+  - math500
+  - strategyqa
+  - commonsenseqa
+
+bbh_subsets:
+  - boolean_expressions
+  - object_counting
+  - logical_deduction_three_objects
+  - web_of_lies
+  - dyck_languages
+  - word_sorting
+
+cache_dir: hf_cache
+manifest_path: research/dataset_manifest.json

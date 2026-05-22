@@ -1,0 +1,319 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+
+\definecolor{Primary}{HTML}{243447}
+\definecolor{DarkText}{HTML}{1F2933}
+\definecolor{Muted}{HTML}{6B7280}
+\definecolor{LineGray}{HTML}{D7DEE7}
+\definecolor{BlockBg}{HTML}{F6F8FB}
+\definecolor{BlockTitleBg}{HTML}{EEF2F7}
+
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.1ex,rightskip=0.8em plus1fil]{date in head/foot}
+      \color{Muted}\small \insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+\setbeamercolor{title}{fg=Primary}
+\setbeamercolor{frametitle}{fg=Primary,bg=white}
+\setbeamercolor{structure}{fg=Primary}
+\setbeamercolor{normal text}{fg=DarkText,bg=white}
+\setbeamercolor{block title}{fg=DarkText,bg=BlockTitleBg}
+\setbeamercolor{block body}{fg=DarkText,bg=BlockBg}
+\setbeamercolor{block title alerted}{fg=DarkText,bg=BlockTitleBg}
+\setbeamercolor{block body alerted}{fg=DarkText,bg=BlockBg}
+\setbeamerfont{title}{series=\bfseries,size=\Large}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize item}{\color{Primary}\raisebox{0.18em}{\tiny$\bullet$}}
+\setbeamertemplate{itemize subitem}{\color{Primary}\raisebox{0.10em}{\tiny$\circ$}}
+\setbeamertemplate{frametitle}{
+  \vspace{0.15em}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0pt,left]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}
+  \vspace{0.15em}
+  {\color{LineGray}\rule{\textwidth}{0.5pt}}
+}
+
+\graphicspath{{figures/}}
+
+\title{异质分布偏移下的稳健测试时计算}
+\subtitle{组会汇报：源目标结构决定迁移性}
+\author{}
+\date{2026-04-07}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vspace{-0.6em}
+  \begin{block}{一句话结论}
+  不存在统一的目标无关（target-agnostic）计算策略能在所有 shift 上稳定最优；更合理的视角是 \textbf{source-target structure matters}，而极小的 \textbf{target-side calibration} 能稳定回收部分迁移损失。
+  \end{block}
+\end{frame}
+
+\begin{frame}{问题定义与实验设定}
+  \tiny
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{block}{研究问题}
+      \begin{itemize}
+        \item 目标：研究 \textbf{test-time compute policy} 在异质 shift 下能否稳定迁移
+        \item 决策：给定一个 target 环境，选择低/中/高预算推理
+        \item 核心问题：
+        \begin{itemize}
+          \item 哪些 source 真正提供可迁移 signal
+          \item 哪些 target 更偏 \texttt{b0-fallback} 或 \texttt{b1-capture}
+          \item unified transfer 会造成多大的结构性损失
+        \end{itemize}
+      \end{itemize}
+    \end{block}
+
+    \vspace{0.12em}
+    \begin{block}{环境构造}
+      \begin{itemize}
+        \item Source：\texttt{S1}=GSM8K-direct；\texttt{S2}=GSM8K-short-CoT
+        \item Target：\texttt{T1/T2/T4/T5/T6/T7}，覆盖 prompt、domain、model family、compositional shift
+        \item Broad benchmark：GSM8K、MATH-500、StrategyQA、CommonsenseQA、BBH-4
+      \end{itemize}
+    \end{block}
+
+    \column{0.41\textwidth}
+    \begin{block}{预算定义}
+      \texttt{b0}: direct answer\\[-0.1em]
+      \texttt{b1}: short-CoT\\[-0.1em]
+      \texttt{b2}: high-compute / vote-based
+    \end{block}
+    \vspace{0.2em}
+    \begin{block}{实验协议}
+      \begin{itemize}
+        \item controlled protocols：分析 source composition、target taxonomy、mixture penalty
+        \item broad benchmark：5 datasets $\times$ 3 latest open models
+        \item models：Qwen3-8B、Phi-4-mini、Gemma-3-4B
+      \end{itemize}
+    \end{block}
+    \vspace{0.18em}
+    \begin{block}{评价指标}
+      \begin{itemize}
+        \item 主指标：utility、regret
+        \item 结构指标：mixture penalty
+        \item broad benchmark：fallback-safe、capture-rate、win count
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{相关工作与本文定位}
+  \tiny
+  \begin{block}{近邻文献的主要方向}
+    \textbf{难度/预算预测}\quad
+    \emph{The LLM Already Knows: Estimating LLM-Perceived Question Difficulty via Hidden Representations}; 
+    \emph{Predictive Scheduling for Efficient Inference-Time Reasoning in Large Language Models}; 
+    \emph{ROI-Reasoning: Rational Optimization for Inference via Pre-Computation Meta-Cognition}\\[-0.1em]
+    \textcolor{Muted}{共同关注：生成前估计 difficulty / value，并据此分配预算。}
+
+    \vspace{0.28em}
+    \textbf{动态停止/置信度}\quad
+    \emph{Thought Calibration: Efficient and Confident Test-Time Scaling}\\[-0.1em]
+    \textcolor{Muted}{共同关注：在推理过程中决定何时停止，以减少 thinking cost。}
+
+    \vspace{0.28em}
+    \textbf{自适应 CoT 触发}\quad
+    \emph{Make Every Penny Count: Difficulty-Adaptive Self-Consistency for Cost-Efficient Reasoning}; 
+    \emph{AdaCoT: Pareto-Optimal Adaptive Chain-of-Thought Triggering via Reinforcement Learning}\\[-0.1em]
+    \textcolor{Muted}{共同关注：决定是否触发 CoT，或切换到更高计算强度。}
+  \end{block}
+
+  \vspace{0.15em}
+  \begin{columns}[T]
+    \column{0.49\textwidth}
+    \begin{block}{这些工作共同的默认前提}
+      \begin{itemize}
+        \item 存在一个较强的 unified adaptive policy
+        \item 该 policy 可以跨 prompt / domain / model 相对稳定迁移
+        \item 重点通常是 accuracy-cost tradeoff 或 token reduction
+      \end{itemize}
+    \end{block}
+    \column{0.47\textwidth}
+    \begin{block}{本文的不同点}
+      \begin{itemize}
+        \item 研究 \textbf{unified transfer 何时失灵}
+        \item 核心变量是 \textbf{source composition} 与 \textbf{target type}
+        \item 用 \textbf{mixture penalty} 量化结构性损失
+        \item 用 \textbf{tiny target-side calibration} 做最小修复
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{核心发现一：source \& target 的结构决定迁移性}
+  \small
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_source_composition.pdf}
+
+    \vspace{0.15em}
+    \textbf{Source composition}\\
+    \footnotesize S1-only 最弱；保留 S2 才能保住可迁移的 b1 signal
+
+    \column{0.50\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{fig_target_taxonomy.pdf}
+
+    \vspace{0.15em}
+    \textbf{Target taxonomy}\\
+    \footnotesize 只有 T4 是稳定 b1-capture；其余 target 整体偏 b0-fallback
+  \end{columns}
+
+  \vspace{0.15em}
+  \begin{itemize}
+    \item 主线因此不再是“统一 router 更强”，而是：\textbf{source-target structure matters}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{核心发现二：unified transfer 有可量化的 mixture penalty}
+  \small
+  \begin{columns}[T]
+    \column{0.54\textwidth}
+    \includegraphics[width=\linewidth]{fig_mixture_penalty.pdf}
+    \column{0.42\textwidth}
+    \begin{block}{Holdout}
+      \texttt{S2 $\rightarrow$ T4+T6+T7}\\[0.2em]
+      penalty = \textbf{0.026 utility / 0.026 regret}\\
+      95\% CI: \([0.012, 0.040]\)\\
+      paired \(p < 0.001\)
+    \end{block}
+    \begin{block}{Mixed-target}
+      \texttt{S1+S2 $\rightarrow$ T1+T2+T4+T5+T6}\\[0.2em]
+      penalty = \textbf{0.023 / 0.023}\\
+      CI 约为 \([0.013, 0.033]\)
+    \end{block}
+  \end{columns}
+  \vspace{0.15em}
+  \begin{itemize}
+    \item 统一 policy 的失败不是直觉判断，而是可量化、可显著性检验的结构性代价。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{方法：Tiny Target-Side Calibration}
+  \footnotesize
+  \begin{columns}[T]
+    \column{0.53\textwidth}
+    \includegraphics[width=\linewidth]{fig_kshot_calibration_sweep.pdf}
+    \column{0.43\textwidth}
+    \begin{block}{方法定义}
+      只在很小的策略池中选择：
+      \[
+      \texttt{pool2}=\{\texttt{always\_b0},\texttt{always\_b1}\}
+      \]
+      用少量 target calibration 样本决定当前 target 更偏向哪一侧。
+    \end{block}
+    \begin{block}{关键结果}
+      Holdout 协议下：
+      \begin{itemize}
+        \item \(k=8\): utility \(+0.036\)
+        \item \(k=8\): regret \(-0.019\)
+        \item \(k \approx 24\text{--}32\) 接近饱和
+      \end{itemize}
+      Mixed-target 协议下也保持稳定收益。
+    \end{block}
+  \end{columns}
+  \vspace{0.02em}
+  \begin{itemize}
+    \item 这不是复杂 router，而是一个极小但有效的 remedy。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Latest-model broad benchmark：没有统一赢家}
+  \small
+  \begin{columns}[T]
+    \column{0.59\textwidth}
+    \begin{tabular}{lcc}
+      \toprule
+      Method & Macro Utility & Macro Regret \\
+      \midrule
+      Direct & -0.1182 & 0.2582 \\
+      Short-CoT & \textbf{-0.0058} & \textbf{0.1458} \\
+      High-Compute & -0.2932 & 0.4332 \\
+      Difficulty Router & -0.1033 & 0.2433 \\
+      Confidence / Early-stop & -0.0770 & 0.2170 \\
+      Unified Value Transfer & -0.1043 & 0.2443 \\
+      Ours: Tiny Calibration & \textbf{-0.0035} & 0.1477 \\
+      \bottomrule
+    \end{tabular}
+    \vspace{0.35em}
+
+    \footnotesize 15 个 \texttt{dataset × model} cases；模型为 Qwen3-8B / Phi-4-mini / Gemma-3-4B
+    \column{0.37\textwidth}
+    \begin{block}{Win counts}
+      \begin{tabular}{lr}
+      Direct & 5 \\
+      Short-CoT & 4 \\
+      Ours & 3 \\
+      Difficulty Router & 1 \\
+      High-Compute & 1 \\
+      Unified Transfer & 1 \\
+      \end{tabular}
+    \end{block}
+    \begin{block}{解释}
+      \begin{itemize}
+        \item \textbf{Ours} 保持最优 macro utility
+        \item \textbf{Short-CoT} 的 macro regret 略好
+        \item 胜者随 dataset / backbone 翻转
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{当前结论与后续实验工作}
+  \small
+  \begin{block}{当前结论}
+    \begin{itemize}
+      \item 统一 target-agnostic compute policy 在 heterogeneous shift 下不稳
+      \item 关键变量是 \textbf{source composition} 和 \textbf{target type}
+      \item \textbf{Tiny calibration} 的价值在于稳健性，而不是“全场统治”
+    \end{itemize}
+  \end{block}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{当前定位}
+      \begin{itemize}
+        \item \textbf{Shift-robust test-time compute}
+        \item \textbf{Source-target structure matters}
+        \item \textbf{Tiny calibration beats target-agnostic transfer}
+      \end{itemize}
+    \end{block}
+    \column{0.48\textwidth}
+    \begin{block}{后续实验工作}
+      \begin{itemize}
+        \item 将 \textbf{Structure-Aware Tiny Calibration} 接入正式主表与附录
+        \item 用 merged latest-model artifact 更新 broad benchmark，并补 paper-grade 验证
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\end{document}

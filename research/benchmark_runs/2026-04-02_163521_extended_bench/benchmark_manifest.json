@@ -1,0 +1,27 @@
+{
+  "stamp": "2026-04-02_163521_extended_bench",
+  "models": [
+    "qwen3_8b",
+    "phi4_mini"
+  ],
+  "datasets": [
+    "gsm8k",
+    "math500",
+    "strategyqa",
+    "commonsenseqa",
+    "bbh4"
+  ],
+  "cases": [],
+  "skipped_models": [
+    {
+      "model_alias": "qwen3_8b",
+      "model_name": "Qwen/Qwen3-8B",
+      "reason": "remote suite did not complete cleanly"
+    },
+    {
+      "model_alias": "phi4_mini",
+      "model_name": "microsoft/Phi-4-mini-instruct",
+      "reason": "remote suite did not complete cleanly"
+    }
+  ]
+}

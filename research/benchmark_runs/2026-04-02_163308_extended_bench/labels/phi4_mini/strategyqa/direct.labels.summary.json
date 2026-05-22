@@ -1,0 +1,64 @@
+{
+  "total_rows": 192,
+  "total_groups": 64,
+  "complete_budget_coverage_groups": 64,
+  "complete_budget_coverage_rate": 1.0,
+  "mean_group_size": 3.0,
+  "budget_order": [
+    "b0",
+    "b1",
+    "b2"
+  ],
+  "budget_presence_rate": {
+    "b0": 1.0,
+    "b1": 1.0,
+    "b2": 1.0
+  },
+  "utility_mean_by_budget": {
+    "b0": 0.6350781249999999,
+    "b1": 0.6144375,
+    "b2": 0.269859375
+  },
+  "cost_mean_by_budget": {
+    "b0": 52.421875,
+    "b1": 73.0625,
+    "b2": 323.890625
+  },
+  "accuracy_mean_by_budget": {
+    "b0": 0.6875,
+    "b1": 0.6875,
+    "b2": 0.59375
+  },
+  "regret_mean_by_budget": {
+    "b0": 0.039515625,
+    "b1": 0.06015624999999999,
+    "b2": 0.404734375
+  },
+  "oracle_budget_counts": {
+    "b0": 59,
+    "b2": 4,
+    "b1": 1
+  },
+  "oracle_budget_rate": {
+    "b0": 0.921875,
+    "b1": 0.015625,
+    "b2": 0.0625
+  },
+  "mean_oracle_utility": 0.67459375,
+  "mean_oracle_margin": 0.058359374999999984,
+  "budget_slot_coverage_rate": 1.0,
+  "input_files": [
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\raw\\phi4_mini\\strategyqa\\direct.jsonl"
+  ],
+  "group_keys": [
+    "example_id",
+    "environment"
+  ],
+  "field_names": {
+    "budget": "budget",
+    "utility": "utility",
+    "cost": "cost",
+    "correct": "correct"
+  },
+  "cost_weight": 0.001
+}

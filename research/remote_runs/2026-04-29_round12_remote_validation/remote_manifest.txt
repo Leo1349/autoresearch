@@ -1,0 +1,28 @@
+REMOTE_MANIFEST_TIME=2026-04-29 22:15:53 +0800
+HOSTNAME=autodl-container-de4e40b80a-91f69644
+WHOAMI=root
+PWD=/root/autodl-tmp/Auto-claude-code-research-in-sleep
+PYTHON=Python 3.10.8
+CONDA=conda 22.11.1
+GPU=NVIDIA GeForce RTX 4090, 24564, 1, 0;
+DISK=/dev/md0 50G 24G 27G 48% /root/autodl-tmp
+ARTIFACTS_BEGIN
+research/remote_runs/2026-04-29_round12_remote_validation/pip_freeze.stderr.txt	0 bytes
+research/remote_runs/2026-04-29_round12_remote_validation/pip_freeze.txt	4896 bytes
+research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_build_labels.log	1816 bytes
+research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.jsonl	8726 bytes
+research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.labels.jsonl	1288 bytes
+research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.labels.summary.json	1198 bytes
+research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.log	8168 bytes
+research/remote_runs/2026-04-29_round12_remote_validation/remote_manifest.txt	307 bytes
+ARTIFACTS_END
+SHA256_BEGIN
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  research/remote_runs/2026-04-29_round12_remote_validation/pip_freeze.stderr.txt
+d3fe8c28161df481eb7a02c3cf35caa419c1eaf2aaad94d8cd340649f2265c83  research/remote_runs/2026-04-29_round12_remote_validation/pip_freeze.txt
+94c071387811025b08119640085ae95ba3fe75d5bcdf67fdc8ca06ce8e48d234  research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_build_labels.log
+14af3b29801c140a357d628f8884afd192dde5e9cd38f3b88fdd3615bae7abd8  research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.jsonl
+bf7a04f35fe5201d932fb5d7e0f6b4f05234766ddc245971efc6ab6c7eb019b6  research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.labels.jsonl
+07485caddc15b4cccfbe8387a1ca8974eed4802db5187270d071b64bf259a2ae  research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.labels.summary.json
+95b505a559fcfca7ea0eef97a06c2542f3562e93099194741f639cdc3fad105c  research/remote_runs/2026-04-29_round12_remote_validation/qwen3_s1_limit1_smoke.log
+a051242ef01243b51a12bfc066685ea4f93c8ccbd9f3250456480a2afe2ded6f  research/remote_runs/2026-04-29_round12_remote_validation/remote_manifest.txt
+SHA256_END

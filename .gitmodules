@@ -1,0 +1,3 @@
+[submodule "third_party/best-route-llm"]
+	path = third_party/best-route-llm
+	url = https://github.com/microsoft/best-route-llm.git

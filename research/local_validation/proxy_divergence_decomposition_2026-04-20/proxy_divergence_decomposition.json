@@ -1,0 +1,158 @@
+[
+  {
+    "n": 256,
+    "counts": {
+      "gain_only": 53,
+      "regression_only": 0,
+      "both_wrong_different": 189,
+      "both_wrong_same": 12,
+      "both_correct": 2
+    },
+    "rates": {
+      "gain_only": 0.207,
+      "regression_only": 0.0,
+      "both_wrong_different": 0.7383,
+      "both_wrong_same": 0.0469,
+      "both_correct": 0.0078
+    },
+    "accuracy_gap": 0.207,
+    "utility_gap": 0.1184,
+    "cost_gap": 88.6094,
+    "effective_cost_penalty": 0.0886,
+    "divergence_rate": 0.9453,
+    "signal_share_of_divergence": 0.219,
+    "nuisance_share_of_divergence": 0.781,
+    "environment": "T4",
+    "oracle_label": "b1-capture"
+  },
+  {
+    "n": 256,
+    "counts": {
+      "gain_only": 4,
+      "regression_only": 0,
+      "both_wrong_different": 64,
+      "both_wrong_same": 174,
+      "both_correct": 14
+    },
+    "rates": {
+      "gain_only": 0.0156,
+      "regression_only": 0.0,
+      "both_wrong_different": 0.25,
+      "both_wrong_same": 0.6797,
+      "both_correct": 0.0547
+    },
+    "accuracy_gap": 0.0156,
+    "utility_gap": -0.0551,
+    "cost_gap": 70.6836,
+    "effective_cost_penalty": 0.0707,
+    "divergence_rate": 0.2656,
+    "signal_share_of_divergence": 0.0588,
+    "nuisance_share_of_divergence": 0.9412,
+    "environment": "T6",
+    "oracle_label": "b0-fallback"
+  },
+  {
+    "n": 128,
+    "counts": {
+      "gain_only": 7,
+      "regression_only": 0,
+      "both_wrong_different": 119,
+      "both_wrong_same": 2,
+      "both_correct": 0
+    },
+    "rates": {
+      "gain_only": 0.0547,
+      "regression_only": 0.0,
+      "both_wrong_different": 0.9297,
+      "both_wrong_same": 0.0156,
+      "both_correct": 0.0
+    },
+    "accuracy_gap": 0.0547,
+    "utility_gap": -0.0397,
+    "cost_gap": 94.4062,
+    "effective_cost_penalty": 0.0944,
+    "divergence_rate": 0.9844,
+    "signal_share_of_divergence": 0.0556,
+    "nuisance_share_of_divergence": 0.9444,
+    "environment": "T7",
+    "oracle_label": "b0-fallback"
+  },
+  {
+    "n": 128,
+    "counts": {
+      "gain_only": 5,
+      "regression_only": 0,
+      "both_wrong_different": 121,
+      "both_wrong_same": 2,
+      "both_correct": 0
+    },
+    "rates": {
+      "gain_only": 0.0391,
+      "regression_only": 0.0,
+      "both_wrong_different": 0.9453,
+      "both_wrong_same": 0.0156,
+      "both_correct": 0.0
+    },
+    "accuracy_gap": 0.0391,
+    "utility_gap": -0.0569,
+    "cost_gap": 96.0,
+    "effective_cost_penalty": 0.096,
+    "divergence_rate": 0.9844,
+    "signal_share_of_divergence": 0.0397,
+    "nuisance_share_of_divergence": 0.9603,
+    "environment": "T1",
+    "oracle_label": "b0-fallback"
+  },
+  {
+    "n": 128,
+    "counts": {
+      "gain_only": 0,
+      "regression_only": 0,
+      "both_wrong_different": 27,
+      "both_wrong_same": 81,
+      "both_correct": 20
+    },
+    "rates": {
+      "gain_only": 0.0,
+      "regression_only": 0.0,
+      "both_wrong_different": 0.2109,
+      "both_wrong_same": 0.6328,
+      "both_correct": 0.1562
+    },
+    "accuracy_gap": 0.0,
+    "utility_gap": -0.0885,
+    "cost_gap": 88.5,
+    "effective_cost_penalty": 0.0885,
+    "divergence_rate": 0.2109,
+    "signal_share_of_divergence": 0.0,
+    "nuisance_share_of_divergence": 1.0,
+    "environment": "T2",
+    "oracle_label": "b0-fallback"
+  },
+  {
+    "n": 128,
+    "counts": {
+      "gain_only": 6,
+      "regression_only": 1,
+      "both_wrong_different": 117,
+      "both_wrong_same": 4,
+      "both_correct": 0
+    },
+    "rates": {
+      "gain_only": 0.0469,
+      "regression_only": 0.0078,
+      "both_wrong_different": 0.9141,
+      "both_wrong_same": 0.0312,
+      "both_correct": 0.0
+    },
+    "accuracy_gap": 0.0391,
+    "utility_gap": -0.0569,
+    "cost_gap": 96.0,
+    "effective_cost_penalty": 0.096,
+    "divergence_rate": 0.9688,
+    "signal_share_of_divergence": 0.0484,
+    "nuisance_share_of_divergence": 0.9516,
+    "environment": "T5",
+    "oracle_label": "b0-fallback"
+  }
+]

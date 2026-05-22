@@ -1,0 +1,33 @@
+{
+  "stamp": "2026-04-23_194103_extended_bench",
+  "models": [
+    "phi4_mini"
+  ],
+  "datasets": [
+    "bbh4"
+  ],
+  "cases": [
+    {
+      "dataset": "bbh4",
+      "model_alias": "phi4_mini",
+      "model_name": "microsoft/Phi-4-mini-instruct",
+      "model_display_name": "Phi-4-mini",
+      "source_environments": [
+        "BENCH::bbh4::phi4_mini::direct",
+        "BENCH::bbh4::phi4_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::phi4_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\labels\\phi4_mini\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\labels\\phi4_mini\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\labels\\phi4_mini\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\analysis\\phi4_mini\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\analysis\\phi4_mini\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\analysis\\phi4_mini\\bbh4\\target_calibration"
+    }
+  ],
+  "skipped_models": []
+}

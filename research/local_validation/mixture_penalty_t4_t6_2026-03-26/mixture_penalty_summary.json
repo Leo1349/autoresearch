@@ -1,0 +1,51 @@
+{
+  "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_s2only_qwen_l256_t4_t6_sourceaware\\source_target_predictions.jsonl",
+  "title": "T4/T6 Mixture Penalty Report",
+  "best_unified_policy": {
+    "policy": "delta_threshold_b0_b1",
+    "mean_utility": -0.051914062500000004,
+    "mean_regret": 0.128736328125,
+    "mean_accuracy": 0.142578125,
+    "mean_cost": 194.4921875,
+    "oracle_match_rate": 0.1171875,
+    "fallback_rate": 0.0,
+    "count": 512.0
+  },
+  "target_wise_oracle_split": {
+    "mean_utility": -0.024759765625000006,
+    "mean_regret": 0.10158203125000001,
+    "mean_accuracy": 0.134765625,
+    "mean_cost": 159.525390625,
+    "oracle_match_rate": 0.583984375,
+    "fallback_rate": 0.0,
+    "count": 256.0
+  },
+  "mixture_penalty": {
+    "utility_gap": 0.027154296874999997,
+    "regret_gap": 0.027154296874999984,
+    "accuracy_gap": -0.0078125,
+    "cost_gap": -34.966796875
+  },
+  "per_environment_best": {
+    "T4": {
+      "policy": "delta_threshold_b0_b1",
+      "mean_utility": 0.014402343749999994,
+      "mean_regret": 0.1744921875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 200.44140625,
+      "oracle_match_rate": 0.2109375,
+      "fallback_rate": 0.0,
+      "count": 256.0
+    },
+    "T6": {
+      "policy": "always_b0",
+      "mean_utility": -0.063921875,
+      "mean_regret": 0.028671875,
+      "mean_accuracy": 0.0546875,
+      "mean_cost": 118.609375,
+      "oracle_match_rate": 0.95703125,
+      "fallback_rate": 0.0,
+      "count": 256.0
+    }
+  }
+}

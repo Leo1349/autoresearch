@@ -1,0 +1,2 @@
+best_unified_policy,best_unified_utility,best_unified_regret,oracle_split_utility,oracle_split_regret,utility_mixture_penalty,regret_mixture_penalty,environment_best_policy
+always_b1,-0.097436,0.129507,-0.070944,0.103014,0.026492,0.026492,"{'T4': 'always_b1', 'T6': 'always_b0', 'T7': 'always_b0'}"

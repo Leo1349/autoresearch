@@ -1,0 +1,7 @@
+target_signature,source_label,best_unified_policy,mean_utility,mean_regret,best_fixed_policy,best_fixed_utility,best_fixed_regret,gain_vs_fixed,regret_reduction_vs_fixed
+T1+T2+T4+T5,S1+S2,delta_support_guard_b0_b1,-0.07079,0.102278,always_b0,-0.083561,0.115049,0.012771,0.012771
+T1+T2+T4+T5,S1-only,always_b0,-0.083561,0.115049,always_b0,-0.083561,0.115049,0.0,0.0
+T1+T2+T4+T5,S2-only,delta_support_guard_b0_b1,-0.07868,0.110168,always_b0,-0.083561,0.115049,0.004881,0.004881
+T4,S1+S2,always_b1,0.013652,0.175242,always_b1,0.013652,0.175242,0.0,0.0
+T4,S1-only,always_b1,0.013652,0.175242,always_b1,0.013652,0.175242,0.0,0.0
+T4,S2-only,delta_threshold_b0_b1,0.014402,0.174492,always_b1,0.013652,0.175242,0.00075,0.00075

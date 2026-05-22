@@ -1,0 +1,783 @@
+{
+  "manifest": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_192345_extended_bench_confrefresh\\benchmark_manifest.json",
+  "k_shot": 8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cases": {
+    "gsm8k::qwen25_7b": {
+      "Direct": {
+        "utility": -0.11534375000000001,
+        "regret": 0.0565,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.18009375,
+        "regret": 0.12125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.59534375,
+        "regret": 0.5365,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.56834375,
+        "regret": 0.5095,
+        "fallback_safe": 0.03333333333333333,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.18009375,
+        "regret": 0.12125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.11534375000000001,
+        "regret": 0.0565,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.16021666666666667,
+        "regret": 0.09153333333333333,
+        "fallback_safe": 0.6,
+        "capture_rate": 0.2,
+        "count": 24.0
+      }
+    },
+    "math500::qwen25_7b": {
+      "Direct": {
+        "utility": -0.13946875,
+        "regret": 0.0445,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.20421875,
+        "regret": 0.10925,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.55696875,
+        "regret": 0.46199999999999997,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.13946875,
+        "regret": 0.0445,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.13946875,
+        "regret": 0.0445,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.13946875,
+        "regret": 0.0445,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.16180416666666667,
+        "regret": 0.07466666666666666,
+        "fallback_safe": 0.7,
+        "capture_rate": 0.2,
+        "count": 24.0
+      }
+    },
+    "strategyqa::qwen25_7b": {
+      "Direct": {
+        "utility": -0.106125,
+        "regret": 0.19128124999999999,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.043343750000000014,
+        "regret": 0.1285,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.36737499999999995,
+        "regret": 0.45253125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.106125,
+        "regret": 0.19128124999999999,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.05996875000000001,
+        "regret": 0.145125,
+        "fallback_safe": 0.16666666666666666,
+        "capture_rate": 0.875,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.106125,
+        "regret": 0.19128124999999999,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.053958333333333344,
+        "regret": 0.12627916666666666,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 24.0
+      }
+    },
+    "commonsenseqa::qwen25_7b": {
+      "Direct": {
+        "utility": -0.1280625,
+        "regret": 0.044937500000000005,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.1915625,
+        "regret": 0.1084375,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.5768125,
+        "regret": 0.4936875,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.1280625,
+        "regret": 0.044937500000000005,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.1280625,
+        "regret": 0.044937500000000005,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.1280625,
+        "regret": 0.044937500000000005,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.13730416666666667,
+        "regret": 0.06558333333333333,
+        "fallback_safe": 0.9,
+        "capture_rate": 0.1,
+        "count": 24.0
+      }
+    },
+    "bbh4::qwen25_7b": {
+      "Direct": {
+        "utility": -0.1350625,
+        "regret": 0.11303125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.10584375000000001,
+        "regret": 0.08381250000000001,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.4900625,
+        "regret": 0.46803125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.1350625,
+        "regret": 0.11303125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.10584375000000001,
+        "regret": 0.08381250000000001,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.1350625,
+        "regret": 0.11303125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.12352500000000001,
+        "regret": 0.1046875,
+        "fallback_safe": 0.3,
+        "capture_rate": 0.7,
+        "count": 24.0
+      }
+    },
+    "gsm8k::mistral_7b": {
+      "Direct": {
+        "utility": -0.16034375,
+        "regret": 0.13778125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.1938125,
+        "regret": 0.17125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.48409375,
+        "regret": 0.46153125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.16334375,
+        "regret": 0.14078125,
+        "fallback_safe": 0.96,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.19934375000000001,
+        "regret": 0.17678125,
+        "fallback_safe": 0.56,
+        "capture_rate": 0.2857142857142857,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.16034375,
+        "regret": 0.13778125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.17564583333333333,
+        "regret": 0.16793333333333332,
+        "fallback_safe": 0.8,
+        "capture_rate": 0.2,
+        "count": 24.0
+      }
+    },
+    "math500::mistral_7b": {
+      "Direct": {
+        "utility": -0.18728125,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.2825625,
+        "regret": 0.09528125000000001,
+        "fallback_safe": 0.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.66728125,
+        "regret": 0.48,
+        "fallback_safe": 0.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.18728125,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.18728125,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.18728125,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.182125,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 24.0
+      }
+    },
+    "strategyqa::mistral_7b": {
+      "Direct": {
+        "utility": -0.11750000000000001,
+        "regret": 0.610125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": 0.35331250000000003,
+        "regret": 0.1393125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": 0.028249999999999994,
+        "regret": 0.464375,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.07096875,
+        "regret": 0.56359375,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.08695652173913043,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.09009375,
+        "regret": 0.58271875,
+        "fallback_safe": 0.8888888888888888,
+        "capture_rate": 0.043478260869565216,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.11750000000000001,
+        "regret": 0.610125,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": 0.36914166666666665,
+        "regret": 0.13176666666666667,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 24.0
+      }
+    },
+    "commonsenseqa::mistral_7b": {
+      "Direct": {
+        "utility": -0.048718750000000005,
+        "regret": 0.13240625,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.03937500000000001,
+        "regret": 0.12306249999999999,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.3529375,
+        "regret": 0.436625,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.06990625,
+        "regret": 0.15359375,
+        "fallback_safe": 0.8846153846153846,
+        "capture_rate": 0.16666666666666666,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.0450625,
+        "regret": 0.12875,
+        "fallback_safe": 0.34615384615384615,
+        "capture_rate": 0.3333333333333333,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.048718750000000005,
+        "regret": 0.13240625,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.06802916666666667,
+        "regret": 0.1517875,
+        "fallback_safe": 0.6,
+        "capture_rate": 0.4,
+        "count": 24.0
+      }
+    },
+    "bbh4::mistral_7b": {
+      "Direct": {
+        "utility": -0.14875,
+        "regret": 0.21237499999999998,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.031031250000000003,
+        "regret": 0.09465625,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.417625,
+        "regret": 0.48125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.14875,
+        "regret": 0.21237499999999998,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.031031250000000003,
+        "regret": 0.09465625,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.14875,
+        "regret": 0.21237499999999998,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.046233333333333335,
+        "regret": 0.11334166666666667,
+        "fallback_safe": 0.1,
+        "capture_rate": 0.9,
+        "count": 24.0
+      }
+    },
+    "gsm8k::phi35_mini": {
+      "Direct": {
+        "utility": -0.16125,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.2565,
+        "regret": 0.09525,
+        "fallback_safe": 0.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.64125,
+        "regret": 0.48,
+        "fallback_safe": 0.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.2445,
+        "regret": 0.08325,
+        "fallback_safe": 0.125,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.2565,
+        "regret": 0.09525,
+        "fallback_safe": 0.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.16125,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.16138333333333335,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 24.0
+      }
+    },
+    "math500::phi35_mini": {
+      "Direct": {
+        "utility": -0.184,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.28,
+        "regret": 0.096,
+        "fallback_safe": 0.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.664,
+        "regret": 0.48,
+        "fallback_safe": 0.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.187,
+        "regret": 0.003000000000000001,
+        "fallback_safe": 0.96875,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.184,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.184,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.1789,
+        "regret": 0.0,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 24.0
+      }
+    },
+    "strategyqa::phi35_mini": {
+      "Direct": {
+        "utility": -0.116,
+        "regret": 0.5690625,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": 0.38471875,
+        "regret": 0.06834375,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": 0.04975000000000001,
+        "regret": 0.40331249999999996,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": 0.04975000000000001,
+        "regret": 0.40331249999999996,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": 0.38471875,
+        "regret": 0.06834375,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.116,
+        "regret": 0.5690625,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": 0.3556958333333333,
+        "regret": 0.075775,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 24.0
+      }
+    },
+    "commonsenseqa::phi35_mini": {
+      "Direct": {
+        "utility": -0.1439375,
+        "regret": 0.62590625,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": 0.39915625,
+        "regret": 0.0828125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.0234375,
+        "regret": 0.50540625,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": 0.39915625,
+        "regret": 0.0828125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": 0.39915625,
+        "regret": 0.0828125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.1439375,
+        "regret": 0.62590625,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": 0.424925,
+        "regret": 0.07907916666666667,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 24.0
+      }
+    },
+    "bbh4::phi35_mini": {
+      "Direct": {
+        "utility": -0.146625,
+        "regret": 0.23875,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Short-CoT": {
+        "utility": -0.08593750000000001,
+        "regret": 0.1780625,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "High-Compute": {
+        "utility": -0.282875,
+        "regret": 0.375,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 32.0
+      },
+      "Difficulty Router": {
+        "utility": -0.161625,
+        "regret": 0.25375,
+        "fallback_safe": 0.9523809523809523,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.146625,
+        "regret": 0.23875,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.146625,
+        "regret": 0.23875,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 32.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.11419166666666668,
+        "regret": 0.20469166666666666,
+        "fallback_safe": 0.3,
+        "capture_rate": 0.7,
+        "count": 24.0
+      }
+    }
+  }
+}

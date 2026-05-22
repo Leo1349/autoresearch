@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "dataset": "gsm8k",
+      "model_alias": "qwen25_7b",
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-30_source_target_s2only_qwen_l256_t4_t6_t7_balanced_explicit\\source_target_predictions.jsonl"
+    }
+  ]
+}

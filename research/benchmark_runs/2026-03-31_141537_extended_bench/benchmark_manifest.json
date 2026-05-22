@@ -1,0 +1,17 @@
+{
+  "stamp": "2026-03-31_141537_extended_bench",
+  "models": [
+    "llama31_8b"
+  ],
+  "datasets": [
+    "strategyqa"
+  ],
+  "cases": [],
+  "skipped_models": [
+    {
+      "model_alias": "llama31_8b",
+      "model_name": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "reason": "remote suite did not complete cleanly"
+    }
+  ]
+}

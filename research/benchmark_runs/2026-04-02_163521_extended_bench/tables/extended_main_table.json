@@ -1,0 +1,17 @@
+{
+  "manifest": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163521_extended_bench\\benchmark_manifest.json",
+  "k_shot": 8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cases": {}
+}

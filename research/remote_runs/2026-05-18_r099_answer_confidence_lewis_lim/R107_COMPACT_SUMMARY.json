@@ -1,0 +1,100 @@
+{
+  "artifact_root": "research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim",
+  "target_examples": 256,
+  "lewis_lim_answer_confidence": {
+    "count": 256.0,
+    "mean_utility": 0.2253828125,
+    "mean_regret": 0.16948046875000003,
+    "mean_accuracy": 0.42578125,
+    "mean_cost": 200.3984375,
+    "oracle_match_rate": 0.41796875,
+    "best_enabled_budget_accuracy": 0.41796875,
+    "best_enabled_budget_macro_f1": 0.3106713653203217,
+    "fallback_rate": 0.9609375,
+    "high_regret_rate": 0.21875,
+    "catastrophic_underthinking_rate": 0.21875
+  },
+  "selected_budget_counts": {
+    "b1": 253,
+    "b0": 3
+  },
+  "note_suffix_counts": {
+    "fallback=b1": 246,
+    "threshold=0.245": 10
+  },
+  "always_b0": {
+    "count": 256.0,
+    "mean_utility": -0.08613671875000001,
+    "mean_regret": 0.481,
+    "mean_accuracy": 0.01953125,
+    "mean_cost": 105.66796875,
+    "oracle_match_rate": 0.375,
+    "best_enabled_budget_accuracy": 1.0,
+    "best_enabled_budget_macro_f1": 1.0,
+    "fallback_rate": 0.0,
+    "high_regret_rate": 0.625,
+    "catastrophic_underthinking_rate": 0.625
+  },
+  "always_b1": {
+    "count": 256.0,
+    "mean_utility": 0.2242578125,
+    "mean_regret": 0.17060546875000002,
+    "mean_accuracy": 0.42578125,
+    "mean_cost": 201.5234375,
+    "oracle_match_rate": 0.40625,
+    "best_enabled_budget_accuracy": 1.0,
+    "best_enabled_budget_macro_f1": 1.0,
+    "fallback_rate": 0.0,
+    "high_regret_rate": 0.21875,
+    "catastrophic_underthinking_rate": 0.21875
+  },
+  "always_b2": {
+    "count": 256.0,
+    "mean_utility": -0.03488671874999996,
+    "mean_regret": 0.42974999999999997,
+    "mean_accuracy": 0.55078125,
+    "mean_cost": 585.66796875,
+    "oracle_match_rate": 0.21875,
+    "best_enabled_budget_accuracy": 1.0,
+    "best_enabled_budget_macro_f1": 1.0,
+    "fallback_rate": 0.0,
+    "high_regret_rate": 0.78125,
+    "catastrophic_underthinking_rate": 0.0
+  },
+  "enrich_summary": {
+    "model_name": "/root/autodl-tmp/hf_cache/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+    "device": "cuda",
+    "inputs": {
+      "research/benchmark_runs/2026-04-27_105325_extended_bench/raw/qwen3_8b/strategyqa/direct.jsonl": {
+        "output_path": "research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim/enriched_raw/direct.answer_confidence.jsonl",
+        "rows": 768,
+        "scored_rows": 575,
+        "answer_probability_rows": 575,
+        "status_counts": {
+          "scored": 575,
+          "missing": 193
+        }
+      },
+      "research/benchmark_runs/2026-04-27_105325_extended_bench/raw/qwen3_8b/strategyqa/short.jsonl": {
+        "output_path": "research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim/enriched_raw/short.answer_confidence.jsonl",
+        "rows": 768,
+        "scored_rows": 450,
+        "answer_probability_rows": 450,
+        "status_counts": {
+          "scored": 450,
+          "missing": 318
+        }
+      },
+      "research/benchmark_runs/2026-04-27_105325_extended_bench/raw/qwen3_8b/strategyqa/structured.jsonl": {
+        "output_path": "research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim/enriched_raw/structured.answer_confidence.jsonl",
+        "rows": 768,
+        "scored_rows": 350,
+        "answer_probability_rows": 350,
+        "status_counts": {
+          "missing": 418,
+          "scored": 350
+        }
+      }
+    }
+  }
+}

@@ -8,11 +8,36 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+.claude/settings.local.json
 
 # Python
 __pycache__/
 *.pyc
 *.pyo
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Environment
 .env
+
+# Local caches and datasets
+hf_cache/
+hf_cache_testonly/
+data/dataset_cache/
+
+# Local paper backups
+paper-backup-*/
+paper/sections.pre_round*_backup_*/
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv

@@ -1,0 +1,4 @@
+﻿started_at=2026-04-02 16:33:06
+pid=29876
+out_log=research\run_logs\2026-04-02_163306_remote_extended_bench_latest.out.log
+err_log=research\run_logs\2026-04-02_163306_remote_extended_bench_latest.err.log

@@ -1,0 +1,46 @@
+{
+  "case_count": 5,
+  "failures": 0,
+  "results": [
+    {
+      "name": "short_cot_step_values_should_not_override_final_answer",
+      "passed": true,
+      "expected_numeric": "3",
+      "actual_numeric": "3",
+      "expected_answer_key": "3",
+      "actual_answer_key": "3"
+    },
+    {
+      "name": "structured_cot_step_index_should_not_parse_as_answer",
+      "passed": true,
+      "expected_numeric": "3",
+      "actual_numeric": "3",
+      "expected_answer_key": "3",
+      "actual_answer_key": "3"
+    },
+    {
+      "name": "correct_answer_marker_should_override_earlier_number",
+      "passed": true,
+      "expected_numeric": "90000",
+      "actual_numeric": "90000",
+      "expected_answer_key": "90000",
+      "actual_answer_key": "90000"
+    },
+    {
+      "name": "boxed_answer_should_be_normalized",
+      "passed": true,
+      "expected_numeric": "260",
+      "actual_numeric": "260",
+      "expected_answer_key": "260",
+      "actual_answer_key": "260"
+    },
+    {
+      "name": "math_wrapped_final_answer_should_be_normalized",
+      "passed": true,
+      "expected_numeric": "325",
+      "actual_numeric": "325",
+      "expected_answer_key": "325",
+      "actual_answer_key": "325"
+    }
+  ]
+}

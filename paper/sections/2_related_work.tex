@@ -10,8 +10,27 @@ Another line of work predicts difficulty or reasoning value from hidden represen
 \paragraph{Query-level routing and cascaded deployment.}
 The systems literature on cost-aware deployment and early exit likewise shows that simple cascades can offer strong cost-quality tradeoffs \citep{chen2024frugalgpt,chen2024eellm}. Query-level routing work such as BEST-Route \citep{ding2025bestroute} further optimizes which model-budget pair should answer each query. We include a BEST-Route-BO1 adaptation as an external query-level baseline: it follows the official match-reference/choose-cheapest structure, but fixes the model axis and treats our three budgets as BO1 candidate arms because our artifacts do not contain the multi-response reward-model traces required for the full best-of-\(n\) system. Our target-side calibration result is closer in spirit to this line of work than to increasingly elaborate unified routers, but it operates at a different granularity. We do not study cascades as a deployment system in their own right. Instead, we use a deliberately tiny policy pool to isolate a transfer question: once targets differ in budget preference, how much target-side evidence is needed to choose the correct constant policy for a new deployment context?
 
+\begin{table}[t]
+\centering
+\small
+\caption{Information access and reproduction scope for the main comparison families. ``Adapted'' means the method is implemented under this paper's fixed-budget artifacts rather than under the original method's full native traces.}
+\label{tab:baseline_fidelity}
+\begin{tabular}{p{0.24\linewidth} c c c p{0.28\linewidth}}
+\toprule
+Method family & Target labels & Source trained & Native reproduction & Scope \\
+\midrule
+Fixed budgets & no & no & exact & constant-budget controls \\
+Unified value / difficulty / early-stop & no & yes & internal & target-agnostic transfer baselines \\
+BEST-Route-BO1 & no & yes & adapted & budget-only match-reference router, no model or best-of-\(n\) axis \\
+SASC / tiny calibration & yes, \(k=8\) & no & internal & small target-labeled two-policy selector \\
+Target-only best fixed budget & yes, \(k=8\) & no & internal & same-label-budget fairness comparator over fixed budgets \\
+Lewis-Lim-style confidence & no target labels & yes & adapted diagnostic & appendix boundary check, not full confidence-CoT reproduction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Scope of our baseline comparisons.}
-Our empirical baseline suite is designed to stress source-target transfer rather than to reproduce every contemporary hidden-state or reinforcement-learning router. We include fixed budgets, BEST-Route-BO1, prompt-feature difficulty routing, source-trained confidence and early-stop gates, unified value transfer, appendix-only internal router variants, and a same-\(k\) target-labeled fixed-budget comparator. The broad benchmark should therefore be read as evidence about the brittleness of target-agnostic transfer under matched artifacts, not as a claim that our tiny calibration rule dominates the strongest possible query-level router.
+Our empirical baseline suite is designed to stress source-target transfer rather than to reproduce every contemporary hidden-state or reinforcement-learning router. \Cref{tab:baseline_fidelity} makes the information boundary explicit. We include fixed budgets, BEST-Route-BO1, prompt-feature difficulty routing, source-trained confidence and early-stop gates, unified value transfer, appendix-only internal router variants, and a same-\(k\) target-labeled fixed-budget comparator. The broad benchmark should therefore be read as evidence about the brittleness of target-agnostic transfer under matched artifacts, not as a claim that our tiny calibration rule is stronger than the best possible query-level router or a full native implementation of external systems.
 
 \paragraph{Positioning.}
-The closest prior lines of work primarily ask how to make a better target-agnostic compute decision. Our paper instead asks why target-agnostic transfer fails once prompts, domains, and models are mixed, and what minimal adaptation is sufficient after that failure mode is exposed. This shift in emphasis leads us to three paper-specific contributions: source composition as a first-class axis, target taxonomy as an operational diagnosis of budget preference, and mixture penalty as a measurable cost of unified transfer.
+The closest prior lines of work often ask how to make a better compute decision under a fixed evaluation contract. Our paper instead asks why target-agnostic transfer fails once prompts, domains, and models are mixed, and what minimal adaptation is sufficient after that failure mode is exposed. This shift in emphasis leads us to three paper-specific contributions: source composition as a first-class axis, target taxonomy as an operational diagnosis of budget preference, and mixture penalty as a measurable cost of unified transfer.

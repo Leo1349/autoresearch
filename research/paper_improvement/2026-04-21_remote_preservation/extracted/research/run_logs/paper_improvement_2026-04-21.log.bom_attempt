@@ -1,0 +1,5 @@
+research/run_logs/paper_improvement_2026-04-21.sh: line 1: $'\357\273\277set': command not found
+[2026-04-21 10:42:49] START T8 -> 2026-04-21_pilot_t8_qwen25_15b_instruct_vote_l256paperimprove
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:20,  1.68it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:01, 213.69it/s]Loading weights:  52%|█████▏    | 175/338 [00:01<00:00, 191.14it/s]Loading weights:  64%|██████▍   | 218/338 [00:01<00:00, 197.23it/s]Loading weights:  75%|███████▍  | 253/338 [00:01<00:00, 191.74it/s]Loading weights:  83%|████████▎ | 282/338 [00:01<00:00, 176.84it/s]Loading weights:  93%|█████████▎| 314/338 [00:01<00:00, 201.20it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 179.35it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.

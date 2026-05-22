@@ -1,0 +1,10 @@
+{
+  "phase": "collected",
+  "session_running": false,
+  "session_name": "pilot_t4_qwen25_3b_instruct_vote_l128hf",
+  "remote_log_exists": true,
+  "remote_jsonl_exists": true,
+  "remote_log_tail": "`torch_dtype` is deprecated! Use `dtype` instead!\n\rLoading weights:   0%|          | 0/434 [00:00<?, ?it/s]\rLoading weights:   0%|          | 1/434 [00:00<03:37,  1.99it/s]\rLoading weights:  21%|██        | 89/434 [00:00<00:01, 195.69it/s]\rLoading weights:  32%|███▏      | 141/434 [00:00<00:01, 185.26it/s]\rLoading weights:  41%|████      | 177/434 [00:01<00:01, 184.05it/s]\rLoading weights:  47%|████▋     | 206/434 [00:01<00:01, 202.79it/s]\rLoading weights:  54%|█████▍    | 235/434 [00:01<00:01, 182.19it/s]\rLoading weights:  60%|█████▉    | 259/434 [00:01<00:00, 190.66it/s]\rLoading weights:  65%|██████▌   | 283/434 [00:01<00:00, 167.77it/s]\rLoading weights:  70%|███████   | 304/434 [00:01<00:00, 175.44it/s]\rLoading weights:  75%|███████▌  | 327/434 [00:01<00:00, 157.19it/s]\rLoading weights:  81%|████████  | 351/434 [00:02<00:00, 173.52it/s]\rLoading weights:  85%|████████▌ | 371/434 [00:02<00:00, 176.47it/s]\rLoading weights:  90%|█████████ | 391/434 [00:02<00:00, 150.11it/s]\rLoading weights:  95%|█████████▍| 411/434 [00:02<00:00, 157.23it/s]\rLoading weights: 100%|██████████| 434/434 [00:02<00:00, 167.05it/s]\nThe following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\neco_thinker run complete\n- execution mode: pilot\n- environment: T4\n- task: eco_gsm8k_direct\n- docs: 128\n- records: 384\n- output: /root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_pilot_t4_qwen25_3b_instruct_vote_l128hf.jsonl\n- exact accuracy: 0.182\n- avg regret: 0.309\n- high regret rate: 0.469\n- avg cost: 297.9\n- b0: count=128, acc=0.008, regret=0.298\n- b1: count=128, acc=0.211, regret=0.183\n- b2: count=128, acc=0.328, regret=0.447\n",
+  "gpu_status": "NVIDIA GeForce RTX 4090, 1 MiB, 24564 MiB, 0 %",
+  "timestamp": 1774371838.8824549
+}

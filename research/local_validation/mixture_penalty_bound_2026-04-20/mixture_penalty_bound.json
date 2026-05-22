@@ -1,0 +1,84 @@
+[
+  {
+    "protocol": "Holdout: S2 -> T4+T6+T7",
+    "n_envs": 3,
+    "p_b1_capture": 0.3333,
+    "delta_c": 0.1184,
+    "delta_f": 0.0397,
+    "bound_formula": "(1-p)*delta_f = 0.667*0.0397",
+    "theoretical_lower_bound": 0.0265,
+    "best_unified_policy": "always_b1",
+    "best_unified_utility": -0.1027,
+    "oracle_mean_utility": -0.0711,
+    "observed_mixture_penalty": 0.0316,
+    "bound_satisfied": true,
+    "bound_tightness_ratio": 1.193,
+    "per_environment": {
+      "T4": {
+        "b0_mean_utility": -0.1048,
+        "b1_mean_utility": 0.0137,
+        "delta": 0.1184,
+        "oracle_type": "b1-capture"
+      },
+      "T6": {
+        "b0_mean_utility": -0.0639,
+        "b1_mean_utility": -0.119,
+        "delta": -0.0551,
+        "oracle_type": "b0-fallback"
+      },
+      "T7": {
+        "b0_mean_utility": -0.1632,
+        "b1_mean_utility": -0.2029,
+        "delta": -0.0397,
+        "oracle_type": "b0-fallback"
+      }
+    }
+  },
+  {
+    "protocol": "Mixed-target: S1+S2 -> T1+T2+T4+T5+T6",
+    "n_envs": 5,
+    "p_b1_capture": 0.2,
+    "delta_c": 0.1184,
+    "delta_f": 0.0551,
+    "bound_formula": "p*delta_c = 0.200*0.1184",
+    "theoretical_lower_bound": 0.0237,
+    "best_unified_policy": "always_b0",
+    "best_unified_utility": -0.0887,
+    "oracle_mean_utility": -0.065,
+    "observed_mixture_penalty": 0.0237,
+    "bound_satisfied": true,
+    "bound_tightness_ratio": 1.0,
+    "per_environment": {
+      "T1": {
+        "b0_mean_utility": -0.1491,
+        "b1_mean_utility": -0.206,
+        "delta": -0.0569,
+        "oracle_type": "b0-fallback"
+      },
+      "T2": {
+        "b0_mean_utility": 0.0235,
+        "b1_mean_utility": -0.065,
+        "delta": -0.0885,
+        "oracle_type": "b0-fallback"
+      },
+      "T4": {
+        "b0_mean_utility": -0.1048,
+        "b1_mean_utility": 0.0137,
+        "delta": 0.1184,
+        "oracle_type": "b1-capture"
+      },
+      "T5": {
+        "b0_mean_utility": -0.1491,
+        "b1_mean_utility": -0.206,
+        "delta": -0.0569,
+        "oracle_type": "b0-fallback"
+      },
+      "T6": {
+        "b0_mean_utility": -0.0639,
+        "b1_mean_utility": -0.119,
+        "delta": -0.0551,
+        "oracle_type": "b0-fallback"
+      }
+    }
+  }
+]

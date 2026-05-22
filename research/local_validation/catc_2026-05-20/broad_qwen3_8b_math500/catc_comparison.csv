@@ -1,0 +1,3 @@
+protocol,method,policy_pool,confidence_mode,k_max,cases,mean_utility,mean_regret,mean_accuracy,mean_cost,mean_used_k,sign_accuracy,stop_rate,mean_certified_regret_bound,certificate_coverage_rate,over_escalation_rate,under_escalation_rate
+broad_qwen3_8b_math500,CATC hoeffding,fixed2,hoeffding,16,3,-0.027458,0.160889,0.125,152.458333,16.0,1.0,0.0,1.806566,1.0,0.0,0.0
+broad_qwen3_8b_math500,CATC paired_eb,fixed2,paired_eb,16,3,-0.027458,0.160889,0.125,152.458333,16.0,1.0,0.0,5.7568,1.0,0.0,0.0

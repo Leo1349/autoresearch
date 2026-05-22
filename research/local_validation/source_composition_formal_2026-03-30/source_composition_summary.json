@@ -1,0 +1,680 @@
+{
+  "settings": [
+    {
+      "setting_name": "2026-03-26_source_target_qwen_l128_t1_t2_t4_t5_sourceaware",
+      "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_qwen_l128_t1_t2_t4_t5_sourceaware\\source_target_summary.json",
+      "source_environments": [
+        "S1",
+        "S2"
+      ],
+      "source_label": "S1+S2",
+      "target_environments": [
+        "T1",
+        "T2",
+        "T4",
+        "T5"
+      ],
+      "target_signature": "T1+T2+T4+T5",
+      "best_unified_policy": "source_composition_two_stage_b0_b1",
+      "best_unified_metrics": {
+        "mean_utility": -0.064625,
+        "mean_regret": 0.109177734375,
+        "mean_accuracy": 0.1171875,
+        "mean_cost": 181.8125,
+        "oracle_match_rate": 0.474609375,
+        "fallback_rate": 0.470703125
+      },
+      "best_fixed_policy": "always_b0",
+      "best_fixed_metrics": {
+        "mean_utility": -0.072126953125,
+        "mean_regret": 0.1166796875
+      },
+      "gain_vs_best_fixed": 0.007501953125000002,
+      "regret_reduction_vs_best_fixed": 0.007501953125000002,
+      "per_target_best": {
+        "T1": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": -0.14025,
+          "oracle_regret": 0.074875,
+          "selected_policy": "source_composition_two_stage_b0_b1",
+          "selected_utility": -0.145875,
+          "selected_regret": 0.0805
+        },
+        "T2": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": 0.0962421875,
+          "oracle_regret": 0.019249999999999996,
+          "selected_policy": "source_composition_two_stage_b0_b1",
+          "selected_utility": 0.0639921875,
+          "selected_regret": 0.0515
+        },
+        "T4": {
+          "oracle_policy": "always_b1",
+          "oracle_utility": 0.010874999999999996,
+          "oracle_regret": 0.18259375,
+          "selected_policy": "source_composition_two_stage_b0_b1",
+          "selected_utility": -0.030742187500000004,
+          "selected_regret": 0.22421093749999998
+        },
+        "T5": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": -0.14025,
+          "oracle_regret": 0.074875,
+          "selected_policy": "source_composition_two_stage_b0_b1",
+          "selected_utility": -0.145875,
+          "selected_regret": 0.0805
+        }
+      },
+      "delta_vs_s2only": {
+        "utility": 0.0,
+        "regret": 0.0
+      }
+    },
+    {
+      "setting_name": "2026-03-26_source_target_s1only_qwen_l128_t1_t2_t4_t5_sourceaware",
+      "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_s1only_qwen_l128_t1_t2_t4_t5_sourceaware\\source_target_summary.json",
+      "source_environments": [
+        "S1"
+      ],
+      "source_label": "S1-only",
+      "target_environments": [
+        "T1",
+        "T2",
+        "T4",
+        "T5"
+      ],
+      "target_signature": "T1+T2+T4+T5",
+      "best_unified_policy": "always_b0",
+      "best_unified_metrics": {
+        "mean_utility": -0.072126953125,
+        "mean_regret": 0.1166796875,
+        "mean_accuracy": 0.060546875,
+        "mean_cost": 132.673828125,
+        "oracle_match_rate": 0.8359375,
+        "fallback_rate": 0.0
+      },
+      "best_fixed_policy": "always_b0",
+      "best_fixed_metrics": {
+        "mean_utility": -0.072126953125,
+        "mean_regret": 0.1166796875
+      },
+      "gain_vs_best_fixed": 0.0,
+      "regret_reduction_vs_best_fixed": 0.0,
+      "per_target_best": {
+        "T1": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": -0.14025,
+          "oracle_regret": 0.074875,
+          "selected_policy": "always_b0",
+          "selected_utility": -0.14025,
+          "selected_regret": 0.074875
+        },
+        "T2": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": 0.0962421875,
+          "oracle_regret": 0.019249999999999996,
+          "selected_policy": "always_b0",
+          "selected_utility": 0.0962421875,
+          "selected_regret": 0.019249999999999996
+        },
+        "T4": {
+          "oracle_policy": "always_b1",
+          "oracle_utility": 0.010874999999999996,
+          "oracle_regret": 0.18259375,
+          "selected_policy": "always_b0",
+          "selected_utility": -0.10425000000000001,
+          "selected_regret": 0.29771875
+        },
+        "T5": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": -0.14025,
+          "oracle_regret": 0.074875,
+          "selected_policy": "always_b0",
+          "selected_utility": -0.14025,
+          "selected_regret": 0.074875
+        }
+      },
+      "delta_vs_s2only": {
+        "utility": -0.007501953125000002,
+        "regret": 0.007501953125000002
+      }
+    },
+    {
+      "setting_name": "2026-03-26_source_target_s2only_qwen_l128_t1_t2_t4_t5_sourceaware",
+      "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_s2only_qwen_l128_t1_t2_t4_t5_sourceaware\\source_target_summary.json",
+      "source_environments": [
+        "S2"
+      ],
+      "source_label": "S2-only",
+      "target_environments": [
+        "T1",
+        "T2",
+        "T4",
+        "T5"
+      ],
+      "target_signature": "T1+T2+T4+T5",
+      "best_unified_policy": "delta_support_guard_b0_b1",
+      "best_unified_metrics": {
+        "mean_utility": -0.064625,
+        "mean_regret": 0.109177734375,
+        "mean_accuracy": 0.1171875,
+        "mean_cost": 181.8125,
+        "oracle_match_rate": 0.474609375,
+        "fallback_rate": 0.470703125
+      },
+      "best_fixed_policy": "always_b0",
+      "best_fixed_metrics": {
+        "mean_utility": -0.072126953125,
+        "mean_regret": 0.1166796875
+      },
+      "gain_vs_best_fixed": 0.007501953125000002,
+      "regret_reduction_vs_best_fixed": 0.007501953125000002,
+      "per_target_best": {
+        "T1": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": -0.14025,
+          "oracle_regret": 0.074875,
+          "selected_policy": "delta_support_guard_b0_b1",
+          "selected_utility": -0.145875,
+          "selected_regret": 0.0805
+        },
+        "T2": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": 0.0962421875,
+          "oracle_regret": 0.019249999999999996,
+          "selected_policy": "delta_support_guard_b0_b1",
+          "selected_utility": 0.0639921875,
+          "selected_regret": 0.0515
+        },
+        "T4": {
+          "oracle_policy": "value_ridge_b0_b1_b2",
+          "oracle_utility": 0.013874999999999995,
+          "oracle_regret": 0.17959375,
+          "selected_policy": "delta_support_guard_b0_b1",
+          "selected_utility": -0.030742187500000004,
+          "selected_regret": 0.22421093749999998
+        },
+        "T5": {
+          "oracle_policy": "always_b0",
+          "oracle_utility": -0.14025,
+          "oracle_regret": 0.074875,
+          "selected_policy": "delta_support_guard_b0_b1",
+          "selected_utility": -0.145875,
+          "selected_regret": 0.0805
+        }
+      },
+      "delta_vs_s2only": {
+        "utility": 0.0,
+        "regret": 0.0
+      }
+    },
+    {
+      "setting_name": "2026-03-25_source_target_qwen_s1l128_s2l256_t4l256",
+      "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-25_source_target_qwen_s1l128_s2l256_t4l256\\source_target_summary.json",
+      "source_environments": [
+        "S1",
+        "S2"
+      ],
+      "source_label": "S1+S2",
+      "target_environments": [
+        "T4"
+      ],
+      "target_signature": "T4",
+      "best_unified_policy": "always_b1",
+      "best_unified_metrics": {
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 201.19140625,
+        "oracle_match_rate": 0.20703125,
+        "fallback_rate": 0.0
+      },
+      "best_fixed_policy": "always_b1",
+      "best_fixed_metrics": {
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875
+      },
+      "gain_vs_best_fixed": 0.0,
+      "regret_reduction_vs_best_fixed": 0.0,
+      "per_target_best": {
+        "T4": {
+          "oracle_policy": "always_b1",
+          "oracle_utility": 0.013652343749999993,
+          "oracle_regret": 0.1752421875,
+          "selected_policy": "always_b1",
+          "selected_utility": 0.013652343749999993,
+          "selected_regret": 0.1752421875
+        }
+      },
+      "delta_vs_s2only": {
+        "utility": -0.0007500000000000007,
+        "regret": 0.0007500000000000007
+      }
+    },
+    {
+      "setting_name": "2026-03-25_source_target_s1only_qwen_l128_t4_l256",
+      "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-25_source_target_s1only_qwen_l128_t4_l256\\source_target_summary.json",
+      "source_environments": [
+        "S1"
+      ],
+      "source_label": "S1-only",
+      "target_environments": [
+        "T4"
+      ],
+      "target_signature": "T4",
+      "best_unified_policy": "always_b1",
+      "best_unified_metrics": {
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 201.19140625,
+        "oracle_match_rate": 0.20703125,
+        "fallback_rate": 0.0
+      },
+      "best_fixed_policy": "always_b1",
+      "best_fixed_metrics": {
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875
+      },
+      "gain_vs_best_fixed": 0.0,
+      "regret_reduction_vs_best_fixed": 0.0,
+      "per_target_best": {
+        "T4": {
+          "oracle_policy": "always_b1",
+          "oracle_utility": 0.013652343749999993,
+          "oracle_regret": 0.1752421875,
+          "selected_policy": "always_b1",
+          "selected_utility": 0.013652343749999993,
+          "selected_regret": 0.1752421875
+        }
+      },
+      "delta_vs_s2only": {
+        "utility": -0.0007500000000000007,
+        "regret": 0.0007500000000000007
+      }
+    },
+    {
+      "setting_name": "2026-03-25_source_target_s2only_qwen_l256_t4",
+      "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-25_source_target_s2only_qwen_l256_t4\\source_target_summary.json",
+      "source_environments": [
+        "S2"
+      ],
+      "source_label": "S2-only",
+      "target_environments": [
+        "T4"
+      ],
+      "target_signature": "T4",
+      "best_unified_policy": "delta_threshold_b0_b1",
+      "best_unified_metrics": {
+        "mean_utility": 0.014402343749999994,
+        "mean_regret": 0.1744921875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 200.44140625,
+        "oracle_match_rate": 0.2109375,
+        "fallback_rate": 0.0
+      },
+      "best_fixed_policy": "always_b1",
+      "best_fixed_metrics": {
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875
+      },
+      "gain_vs_best_fixed": 0.0007500000000000007,
+      "regret_reduction_vs_best_fixed": 0.0007500000000000007,
+      "per_target_best": {
+        "T4": {
+          "oracle_policy": "delta_threshold_b0_b1",
+          "oracle_utility": 0.014402343749999994,
+          "oracle_regret": 0.1744921875,
+          "selected_policy": "delta_threshold_b0_b1",
+          "selected_utility": 0.014402343749999994,
+          "selected_regret": 0.1744921875
+        }
+      },
+      "delta_vs_s2only": {
+        "utility": 0.0,
+        "regret": 0.0
+      }
+    }
+  ],
+  "grouped_by_target_signature": {
+    "T1+T2+T4+T5": [
+      {
+        "setting_name": "2026-03-26_source_target_qwen_l128_t1_t2_t4_t5_sourceaware",
+        "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_qwen_l128_t1_t2_t4_t5_sourceaware\\source_target_summary.json",
+        "source_environments": [
+          "S1",
+          "S2"
+        ],
+        "source_label": "S1+S2",
+        "target_environments": [
+          "T1",
+          "T2",
+          "T4",
+          "T5"
+        ],
+        "target_signature": "T1+T2+T4+T5",
+        "best_unified_policy": "source_composition_two_stage_b0_b1",
+        "best_unified_metrics": {
+          "mean_utility": -0.064625,
+          "mean_regret": 0.109177734375,
+          "mean_accuracy": 0.1171875,
+          "mean_cost": 181.8125,
+          "oracle_match_rate": 0.474609375,
+          "fallback_rate": 0.470703125
+        },
+        "best_fixed_policy": "always_b0",
+        "best_fixed_metrics": {
+          "mean_utility": -0.072126953125,
+          "mean_regret": 0.1166796875
+        },
+        "gain_vs_best_fixed": 0.007501953125000002,
+        "regret_reduction_vs_best_fixed": 0.007501953125000002,
+        "per_target_best": {
+          "T1": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": -0.14025,
+            "oracle_regret": 0.074875,
+            "selected_policy": "source_composition_two_stage_b0_b1",
+            "selected_utility": -0.145875,
+            "selected_regret": 0.0805
+          },
+          "T2": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": 0.0962421875,
+            "oracle_regret": 0.019249999999999996,
+            "selected_policy": "source_composition_two_stage_b0_b1",
+            "selected_utility": 0.0639921875,
+            "selected_regret": 0.0515
+          },
+          "T4": {
+            "oracle_policy": "always_b1",
+            "oracle_utility": 0.010874999999999996,
+            "oracle_regret": 0.18259375,
+            "selected_policy": "source_composition_two_stage_b0_b1",
+            "selected_utility": -0.030742187500000004,
+            "selected_regret": 0.22421093749999998
+          },
+          "T5": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": -0.14025,
+            "oracle_regret": 0.074875,
+            "selected_policy": "source_composition_two_stage_b0_b1",
+            "selected_utility": -0.145875,
+            "selected_regret": 0.0805
+          }
+        },
+        "delta_vs_s2only": {
+          "utility": 0.0,
+          "regret": 0.0
+        }
+      },
+      {
+        "setting_name": "2026-03-26_source_target_s1only_qwen_l128_t1_t2_t4_t5_sourceaware",
+        "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_s1only_qwen_l128_t1_t2_t4_t5_sourceaware\\source_target_summary.json",
+        "source_environments": [
+          "S1"
+        ],
+        "source_label": "S1-only",
+        "target_environments": [
+          "T1",
+          "T2",
+          "T4",
+          "T5"
+        ],
+        "target_signature": "T1+T2+T4+T5",
+        "best_unified_policy": "always_b0",
+        "best_unified_metrics": {
+          "mean_utility": -0.072126953125,
+          "mean_regret": 0.1166796875,
+          "mean_accuracy": 0.060546875,
+          "mean_cost": 132.673828125,
+          "oracle_match_rate": 0.8359375,
+          "fallback_rate": 0.0
+        },
+        "best_fixed_policy": "always_b0",
+        "best_fixed_metrics": {
+          "mean_utility": -0.072126953125,
+          "mean_regret": 0.1166796875
+        },
+        "gain_vs_best_fixed": 0.0,
+        "regret_reduction_vs_best_fixed": 0.0,
+        "per_target_best": {
+          "T1": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": -0.14025,
+            "oracle_regret": 0.074875,
+            "selected_policy": "always_b0",
+            "selected_utility": -0.14025,
+            "selected_regret": 0.074875
+          },
+          "T2": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": 0.0962421875,
+            "oracle_regret": 0.019249999999999996,
+            "selected_policy": "always_b0",
+            "selected_utility": 0.0962421875,
+            "selected_regret": 0.019249999999999996
+          },
+          "T4": {
+            "oracle_policy": "always_b1",
+            "oracle_utility": 0.010874999999999996,
+            "oracle_regret": 0.18259375,
+            "selected_policy": "always_b0",
+            "selected_utility": -0.10425000000000001,
+            "selected_regret": 0.29771875
+          },
+          "T5": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": -0.14025,
+            "oracle_regret": 0.074875,
+            "selected_policy": "always_b0",
+            "selected_utility": -0.14025,
+            "selected_regret": 0.074875
+          }
+        },
+        "delta_vs_s2only": {
+          "utility": -0.007501953125000002,
+          "regret": 0.007501953125000002
+        }
+      },
+      {
+        "setting_name": "2026-03-26_source_target_s2only_qwen_l128_t1_t2_t4_t5_sourceaware",
+        "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_s2only_qwen_l128_t1_t2_t4_t5_sourceaware\\source_target_summary.json",
+        "source_environments": [
+          "S2"
+        ],
+        "source_label": "S2-only",
+        "target_environments": [
+          "T1",
+          "T2",
+          "T4",
+          "T5"
+        ],
+        "target_signature": "T1+T2+T4+T5",
+        "best_unified_policy": "delta_support_guard_b0_b1",
+        "best_unified_metrics": {
+          "mean_utility": -0.064625,
+          "mean_regret": 0.109177734375,
+          "mean_accuracy": 0.1171875,
+          "mean_cost": 181.8125,
+          "oracle_match_rate": 0.474609375,
+          "fallback_rate": 0.470703125
+        },
+        "best_fixed_policy": "always_b0",
+        "best_fixed_metrics": {
+          "mean_utility": -0.072126953125,
+          "mean_regret": 0.1166796875
+        },
+        "gain_vs_best_fixed": 0.007501953125000002,
+        "regret_reduction_vs_best_fixed": 0.007501953125000002,
+        "per_target_best": {
+          "T1": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": -0.14025,
+            "oracle_regret": 0.074875,
+            "selected_policy": "delta_support_guard_b0_b1",
+            "selected_utility": -0.145875,
+            "selected_regret": 0.0805
+          },
+          "T2": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": 0.0962421875,
+            "oracle_regret": 0.019249999999999996,
+            "selected_policy": "delta_support_guard_b0_b1",
+            "selected_utility": 0.0639921875,
+            "selected_regret": 0.0515
+          },
+          "T4": {
+            "oracle_policy": "value_ridge_b0_b1_b2",
+            "oracle_utility": 0.013874999999999995,
+            "oracle_regret": 0.17959375,
+            "selected_policy": "delta_support_guard_b0_b1",
+            "selected_utility": -0.030742187500000004,
+            "selected_regret": 0.22421093749999998
+          },
+          "T5": {
+            "oracle_policy": "always_b0",
+            "oracle_utility": -0.14025,
+            "oracle_regret": 0.074875,
+            "selected_policy": "delta_support_guard_b0_b1",
+            "selected_utility": -0.145875,
+            "selected_regret": 0.0805
+          }
+        },
+        "delta_vs_s2only": {
+          "utility": 0.0,
+          "regret": 0.0
+        }
+      }
+    ],
+    "T4": [
+      {
+        "setting_name": "2026-03-25_source_target_qwen_s1l128_s2l256_t4l256",
+        "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-25_source_target_qwen_s1l128_s2l256_t4l256\\source_target_summary.json",
+        "source_environments": [
+          "S1",
+          "S2"
+        ],
+        "source_label": "S1+S2",
+        "target_environments": [
+          "T4"
+        ],
+        "target_signature": "T4",
+        "best_unified_policy": "always_b1",
+        "best_unified_metrics": {
+          "mean_utility": 0.013652343749999993,
+          "mean_regret": 0.1752421875,
+          "mean_accuracy": 0.21484375,
+          "mean_cost": 201.19140625,
+          "oracle_match_rate": 0.20703125,
+          "fallback_rate": 0.0
+        },
+        "best_fixed_policy": "always_b1",
+        "best_fixed_metrics": {
+          "mean_utility": 0.013652343749999993,
+          "mean_regret": 0.1752421875
+        },
+        "gain_vs_best_fixed": 0.0,
+        "regret_reduction_vs_best_fixed": 0.0,
+        "per_target_best": {
+          "T4": {
+            "oracle_policy": "always_b1",
+            "oracle_utility": 0.013652343749999993,
+            "oracle_regret": 0.1752421875,
+            "selected_policy": "always_b1",
+            "selected_utility": 0.013652343749999993,
+            "selected_regret": 0.1752421875
+          }
+        },
+        "delta_vs_s2only": {
+          "utility": -0.0007500000000000007,
+          "regret": 0.0007500000000000007
+        }
+      },
+      {
+        "setting_name": "2026-03-25_source_target_s1only_qwen_l128_t4_l256",
+        "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-25_source_target_s1only_qwen_l128_t4_l256\\source_target_summary.json",
+        "source_environments": [
+          "S1"
+        ],
+        "source_label": "S1-only",
+        "target_environments": [
+          "T4"
+        ],
+        "target_signature": "T4",
+        "best_unified_policy": "always_b1",
+        "best_unified_metrics": {
+          "mean_utility": 0.013652343749999993,
+          "mean_regret": 0.1752421875,
+          "mean_accuracy": 0.21484375,
+          "mean_cost": 201.19140625,
+          "oracle_match_rate": 0.20703125,
+          "fallback_rate": 0.0
+        },
+        "best_fixed_policy": "always_b1",
+        "best_fixed_metrics": {
+          "mean_utility": 0.013652343749999993,
+          "mean_regret": 0.1752421875
+        },
+        "gain_vs_best_fixed": 0.0,
+        "regret_reduction_vs_best_fixed": 0.0,
+        "per_target_best": {
+          "T4": {
+            "oracle_policy": "always_b1",
+            "oracle_utility": 0.013652343749999993,
+            "oracle_regret": 0.1752421875,
+            "selected_policy": "always_b1",
+            "selected_utility": 0.013652343749999993,
+            "selected_regret": 0.1752421875
+          }
+        },
+        "delta_vs_s2only": {
+          "utility": -0.0007500000000000007,
+          "regret": 0.0007500000000000007
+        }
+      },
+      {
+        "setting_name": "2026-03-25_source_target_s2only_qwen_l256_t4",
+        "summary_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-25_source_target_s2only_qwen_l256_t4\\source_target_summary.json",
+        "source_environments": [
+          "S2"
+        ],
+        "source_label": "S2-only",
+        "target_environments": [
+          "T4"
+        ],
+        "target_signature": "T4",
+        "best_unified_policy": "delta_threshold_b0_b1",
+        "best_unified_metrics": {
+          "mean_utility": 0.014402343749999994,
+          "mean_regret": 0.1744921875,
+          "mean_accuracy": 0.21484375,
+          "mean_cost": 200.44140625,
+          "oracle_match_rate": 0.2109375,
+          "fallback_rate": 0.0
+        },
+        "best_fixed_policy": "always_b1",
+        "best_fixed_metrics": {
+          "mean_utility": 0.013652343749999993,
+          "mean_regret": 0.1752421875
+        },
+        "gain_vs_best_fixed": 0.0007500000000000007,
+        "regret_reduction_vs_best_fixed": 0.0007500000000000007,
+        "per_target_best": {
+          "T4": {
+            "oracle_policy": "delta_threshold_b0_b1",
+            "oracle_utility": 0.014402343749999994,
+            "oracle_regret": 0.1744921875,
+            "selected_policy": "delta_threshold_b0_b1",
+            "selected_utility": 0.014402343749999994,
+            "selected_regret": 0.1744921875
+          }
+        },
+        "delta_vs_s2only": {
+          "utility": 0.0,
+          "regret": 0.0
+        }
+      }
+    ]
+  }
+}

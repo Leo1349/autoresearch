@@ -1,0 +1,46 @@
+{
+  "environment": "T9",
+  "source_raw_jsonl": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\paper_improvement\\2026-04-21_e2b_t9_qwen25_05b_instruct_vote_l256e2b\\remote_pilot_t9_qwen25_05b_instruct_vote_l256e2b.jsonl",
+  "cost_weight": 0.001,
+  "pool2_margin": 0.02,
+  "n_examples": 256,
+  "by_budget": {
+    "b0": {
+      "n": 256,
+      "alpha_exact": 0.0,
+      "alpha_loose": 0.0,
+      "utility_exact": -0.11258203125,
+      "utility_loose": -0.11258203125,
+      "mean_cost": 112.58203125
+    },
+    "b1": {
+      "n": 256,
+      "alpha_exact": 0.03125,
+      "alpha_loose": 0.05078125,
+      "utility_exact": -0.17733203125,
+      "utility_loose": -0.15780078125,
+      "mean_cost": 208.58203125
+    },
+    "b2": {
+      "n": 256,
+      "alpha_exact": 0.03125,
+      "alpha_loose": 0.09375,
+      "utility_exact": -0.56133203125,
+      "utility_loose": -0.49883203125,
+      "mean_cost": 592.58203125
+    }
+  },
+  "delta": {
+    "delta_alpha_exact": 0.03125,
+    "delta_alpha_loose": 0.05078125,
+    "delta_u_exact": -0.06474999999999999,
+    "delta_u_loose": -0.04521874999999999,
+    "delta_c": 96.0,
+    "lambda_delta_c": 0.096
+  },
+  "pool2_label_exact": "b0_fallback",
+  "pool2_label_loose": "b0_fallback",
+  "universal_condition_predicts_b0_fallback": true,
+  "observed_b0_fallback_or_mixed": true,
+  "universal_condition_consistent_loose": true
+}

@@ -1,0 +1,50 @@
+{
+  "spec": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/qwen3_strategyqa_full64_spec.json",
+  "model": "Qwen/Qwen3-8B",
+  "device": "cuda:0",
+  "torch_dtype": "float16",
+  "execution_mode": "benchmark",
+  "job_count": 3,
+  "row_count": 576,
+  "jobs": [
+    {
+      "job_index": 1,
+      "name": "strategyqa_direct",
+      "task": "eco_strategyqa_direct",
+      "environment": "BENCH::strategyqa::qwen3_8b::direct",
+      "limit": 64,
+      "offset": 0,
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/direct.jsonl",
+      "row_count": 192,
+      "example_count": 64,
+      "mean_utility": 0.21449479166666663,
+      "mean_regret": 0.3067708333333333
+    },
+    {
+      "job_index": 2,
+      "name": "strategyqa_short",
+      "task": "eco_strategyqa_short_cot",
+      "environment": "BENCH::strategyqa::qwen3_8b::short",
+      "limit": 64,
+      "offset": 0,
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/short.jsonl",
+      "row_count": 192,
+      "example_count": 64,
+      "mean_utility": 0.06349479166666665,
+      "mean_regret": 0.32958333333333334
+    },
+    {
+      "job_index": 3,
+      "name": "strategyqa_structured",
+      "task": "eco_strategyqa_structured_cot",
+      "environment": "BENCH::strategyqa::qwen3_8b::structured",
+      "limit": 64,
+      "offset": 0,
+      "output_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/structured.jsonl",
+      "row_count": 192,
+      "example_count": 64,
+      "mean_utility": -0.0011302083333333264,
+      "mean_regret": 0.3418333333333334
+    }
+  ]
+}

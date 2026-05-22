@@ -1,0 +1,36 @@
+{
+  "model_name": "/root/autodl-tmp/hf_cache/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "device": "cuda",
+  "inputs": {
+    "research/benchmark_runs/2026-04-27_105325_extended_bench/raw/qwen3_8b/strategyqa/direct.jsonl": {
+      "output_path": "research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim/enriched_raw/direct.answer_confidence.jsonl",
+      "rows": 768,
+      "scored_rows": 575,
+      "answer_probability_rows": 575,
+      "status_counts": {
+        "scored": 575,
+        "missing": 193
+      }
+    },
+    "research/benchmark_runs/2026-04-27_105325_extended_bench/raw/qwen3_8b/strategyqa/short.jsonl": {
+      "output_path": "research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim/enriched_raw/short.answer_confidence.jsonl",
+      "rows": 768,
+      "scored_rows": 450,
+      "answer_probability_rows": 450,
+      "status_counts": {
+        "scored": 450,
+        "missing": 318
+      }
+    },
+    "research/benchmark_runs/2026-04-27_105325_extended_bench/raw/qwen3_8b/strategyqa/structured.jsonl": {
+      "output_path": "research/remote_runs/2026-05-18_r099_answer_confidence_lewis_lim/enriched_raw/structured.answer_confidence.jsonl",
+      "rows": 768,
+      "scored_rows": 350,
+      "answer_probability_rows": 350,
+      "status_counts": {
+        "missing": 418,
+        "scored": 350
+      }
+    }
+  }
+}

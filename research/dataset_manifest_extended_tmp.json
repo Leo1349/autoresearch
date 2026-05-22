@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-03-31T10:50:48.910338+00:00",
+  "config_path": "eco_thinker\\configs\\dataset_prep.yaml",
+  "cache_dir": "data\\dataset_cache",
+  "datasets": [
+    "strategyqa",
+    "commonsenseqa"
+  ],
+  "bbh_subsets": [],
+  "entries": [
+    {
+      "key": "strategyqa",
+      "hf_path": "tasksource/strategy-qa",
+      "hf_name": null,
+      "source_splits": [
+        {
+          "name": "train",
+          "rows": 2290,
+          "path": "data\\dataset_cache\\prepared\\strategyqa\\train"
+        }
+      ],
+      "save_path": "data\\dataset_cache\\prepared\\strategyqa",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 2290
+      }
+    },
+    {
+      "key": "commonsenseqa",
+      "hf_path": "tau/commonsense_qa",
+      "hf_name": null,
+      "source_splits": [
+        {
+          "name": "train",
+          "rows": 9741,
+          "path": "data\\dataset_cache\\prepared\\commonsenseqa\\train"
+        },
+        {
+          "name": "validation",
+          "rows": 1221,
+          "path": "data\\dataset_cache\\prepared\\commonsenseqa\\validation"
+        },
+        {
+          "name": "test",
+          "rows": 1140,
+          "path": "data\\dataset_cache\\prepared\\commonsenseqa\\test"
+        }
+      ],
+      "save_path": "data\\dataset_cache\\prepared\\commonsenseqa",
+      "metadata": {
+        "num_splits": 3,
+        "total_rows": 12102
+      }
+    }
+  ]
+}

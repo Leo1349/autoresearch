@@ -1,0 +1,17 @@
+setting,k,environment,freq_always_b0,freq_always_b1,utility_gain_vs_best_unified,regret_reduction_vs_best_unified,oracle_policy,best_unified_policy
+holdout_pool2,8,T4,0.08,0.92,-0.011192,-0.009781,always_b1,always_b1
+holdout_pool2,8,T6,0.94,0.06,0.051474,0.051386,always_b0,always_b1
+holdout_pool2,8,T7,0.62,0.38,0.02177,0.022942,always_b0,always_b1
+holdout_pool2,32,T4,0.06,0.94,-0.00983,-0.007205,always_b1,always_b1
+holdout_pool2,32,T6,0.98,0.02,0.053669,0.053059,always_b0,always_b1
+holdout_pool2,32,T7,0.88,0.12,0.032635,0.033704,always_b0,always_b1
+mixed_pool2,8,T1,0.72,0.28,-0.017764,-0.017661,always_b0,always_b0
+mixed_pool2,8,T2,1.0,0.0,-0.000867,-0.000141,always_b0,always_b0
+mixed_pool2,8,T4,0.1,0.9,0.106371,0.105951,always_b1,always_b0
+mixed_pool2,8,T5,0.64,0.36,-0.023035,-0.022261,always_b0,always_b0
+mixed_pool2,8,T6,0.94,0.06,-0.003449,-0.003877,always_b0,always_b0
+mixed_pool2,32,T1,0.96,0.04,-0.003233,-0.00409,always_b0,always_b0
+mixed_pool2,32,T2,1.0,0.0,0.000804,0.000379,always_b0,always_b0
+mixed_pool2,32,T4,0.02,0.98,0.116643,0.116314,always_b1,always_b0
+mixed_pool2,32,T5,0.98,0.02,-0.001593,-0.001347,always_b0,always_b0
+mixed_pool2,32,T6,1.0,0.0,-0.000339,-8.8e-05,always_b0,always_b0

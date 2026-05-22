@@ -1,0 +1,109 @@
+{
+  "proxies": {
+    "utility": {
+      "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\logprob_holdout_smoke_2026-04-21_legacy_v2\\source_target_holdout\\source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "utility",
+      "best_unified_policy": {
+        "policy": "always_b1",
+        "mean_utility": -0.09743619791666668,
+        "mean_regret": 0.12950651041666666,
+        "mean_accuracy": 0.11848958333333333,
+        "mean_cost": 215.92578125,
+        "oracle_match_rate": 0.09765625,
+        "count": 768.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.05274375,
+        "mean_regret": 0.1013984375,
+        "mean_accuracy": 0.1078125,
+        "mean_cost": 160.55625,
+        "oracle_match_rate": 0.6359375,
+        "count": 230.4
+      },
+      "by_k": {
+        "8": {
+          "mean_utility": -0.0762435064935065,
+          "mean_regret": 0.12525487012987013,
+          "utility_gain_vs_best_unified": 0.021192691423160173,
+          "regret_reduction_vs_best_unified": 0.004251640286796532,
+          "utility_recovery_fraction": 0.4741895423288508,
+          "regret_recovery_fraction": 0.15126046881269917
+        }
+      }
+    },
+    "log_prob": {
+      "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\logprob_holdout_smoke_2026-04-21_legacy_v2\\source_target_holdout\\source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "log_prob",
+      "best_unified_policy": {
+        "policy": "always_b1",
+        "mean_utility": -0.09743619791666668,
+        "mean_regret": 0.12950651041666666,
+        "mean_accuracy": 0.11848958333333333,
+        "mean_cost": 215.92578125,
+        "oracle_match_rate": 0.09765625,
+        "count": 768.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.05274375,
+        "mean_regret": 0.1013984375,
+        "mean_accuracy": 0.1078125,
+        "mean_cost": 160.55625,
+        "oracle_match_rate": 0.6359375,
+        "count": 230.4
+      },
+      "by_k": {
+        "8": {
+          "mean_utility": -0.07400243506493506,
+          "mean_regret": 0.12301379870129871,
+          "utility_gain_vs_best_unified": 0.023433762851731613,
+          "regret_reduction_vs_best_unified": 0.0064927117153679575,
+          "utility_recovery_fraction": 0.5243338403711091,
+          "regret_recovery_fraction": 0.23099099445974847
+        }
+      }
+    },
+    "prompt_complexity": {
+      "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\logprob_holdout_smoke_2026-04-21_legacy_v2\\source_target_holdout\\source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "prompt_complexity",
+      "best_unified_policy": {
+        "policy": "always_b1",
+        "mean_utility": -0.09743619791666668,
+        "mean_regret": 0.12950651041666666,
+        "mean_accuracy": 0.11848958333333333,
+        "mean_cost": 215.92578125,
+        "oracle_match_rate": 0.09765625,
+        "count": 768.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.05274375,
+        "mean_regret": 0.1013984375,
+        "mean_accuracy": 0.1078125,
+        "mean_cost": 160.55625,
+        "oracle_match_rate": 0.6359375,
+        "count": 230.4
+      },
+      "by_k": {
+        "8": {
+          "mean_utility": -0.10252353896103897,
+          "mean_regret": 0.1515349025974026,
+          "utility_gain_vs_best_unified": -0.005087341044372293,
+          "regret_reduction_vs_best_unified": -0.022028392180735934,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        }
+      }
+    }
+  },
+  "best_unified_policy": {
+    "policy": "always_b1",
+    "mean_utility": -0.09743619791666668,
+    "mean_regret": 0.12950651041666666,
+    "mean_accuracy": 0.11848958333333333,
+    "mean_cost": 215.92578125,
+    "oracle_match_rate": 0.09765625,
+    "count": 768.0
+  }
+}

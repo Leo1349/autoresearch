@@ -1,0 +1,96 @@
+{
+  "created_at_utc": "2026-03-24T02:11:40.776821+00:00",
+  "cache_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\hf_cache_testonly",
+  "datasets": {
+    "gsm8k": [
+      {
+        "dataset_id": "openai/gsm8k",
+        "config": "main",
+        "split": "test",
+        "num_rows": 1319,
+        "columns": [
+          "question",
+          "answer"
+        ]
+      }
+    ],
+    "bbh": [
+      {
+        "dataset_id": "SaylorTwift/bbh",
+        "config": "boolean_expressions",
+        "split": "test",
+        "num_rows": 250,
+        "columns": [
+          "input",
+          "target"
+        ]
+      },
+      {
+        "dataset_id": "SaylorTwift/bbh",
+        "config": "object_counting",
+        "split": "test",
+        "num_rows": 250,
+        "columns": [
+          "input",
+          "target"
+        ]
+      },
+      {
+        "dataset_id": "SaylorTwift/bbh",
+        "config": "logical_deduction_three_objects",
+        "split": "test",
+        "num_rows": 250,
+        "columns": [
+          "input",
+          "target"
+        ]
+      },
+      {
+        "dataset_id": "SaylorTwift/bbh",
+        "config": "web_of_lies",
+        "split": "test",
+        "num_rows": 250,
+        "columns": [
+          "input",
+          "target"
+        ]
+      },
+      {
+        "dataset_id": "SaylorTwift/bbh",
+        "config": "dyck_languages",
+        "split": "test",
+        "num_rows": 250,
+        "columns": [
+          "input",
+          "target"
+        ]
+      },
+      {
+        "dataset_id": "SaylorTwift/bbh",
+        "config": "word_sorting",
+        "split": "test",
+        "num_rows": 250,
+        "columns": [
+          "input",
+          "target"
+        ]
+      }
+    ],
+    "math500": [
+      {
+        "dataset_id": "HuggingFaceH4/MATH-500",
+        "config": "default",
+        "split": "test",
+        "num_rows": 500,
+        "columns": [
+          "problem",
+          "solution",
+          "answer",
+          "subject",
+          "level",
+          "unique_id"
+        ]
+      }
+    ]
+  }
+}

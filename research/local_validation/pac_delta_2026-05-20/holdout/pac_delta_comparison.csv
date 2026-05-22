@@ -1,0 +1,21 @@
+protocol,method,proxy_field,k,cases,mean_utility,mean_regret,mean_accuracy,mean_cost,sign_accuracy,proxy_use_rate,mean_ci_width,over_escalation_rate,under_escalation_rate,utility_delta_vs_target_only_ci,regret_delta_vs_target_only_ci,sign_accuracy_delta_vs_target_only_ci,ci_width_delta_vs_target_only_ci
+holdout,PAC cost_only_proxy,cost_only_proxy,2,15,-0.110499,0.140476,0.020997,131.496163,0.666667,1.0,0.437333,0.0,0.333333,0.0,0.0,0.0,-0.018259
+holdout,PAC cost_only_proxy,cost_only_proxy,4,15,-0.110647,0.14031,0.0209,131.546791,0.666667,1.0,0.336457,0.0,0.333333,0.0,0.0,0.0,-0.018741
+holdout,PAC cost_only_proxy,cost_only_proxy,8,15,-0.110874,0.140623,0.020699,131.572993,0.666667,0.933333,0.239785,0.0,0.333333,0.0,0.0,0.0,-0.013178
+holdout,PAC cost_only_proxy,cost_only_proxy,16,15,-0.095534,0.126333,0.047778,143.311984,0.8,1.0,0.158017,0.0,0.2,0.0,0.0,0.0,-0.011506
+holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,2,15,-0.110499,0.140476,0.020997,131.496163,0.666667,0.533333,0.455592,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,4,15,-0.110647,0.14031,0.0209,131.546791,0.666667,0.333333,0.355198,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,8,15,-0.110874,0.140623,0.020699,131.572993,0.666667,0.2,0.252963,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC prompt_chars_only_proxy,prompt_chars_only_proxy,16,15,-0.095534,0.126333,0.047778,143.311984,0.8,0.066667,0.169523,0.0,0.2,0.0,0.0,0.0,0.0
+holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,2,15,-0.110499,0.140476,0.020997,131.496163,0.666667,0.533333,0.455592,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,4,15,-0.110647,0.14031,0.0209,131.546791,0.666667,0.333333,0.355198,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,8,15,-0.110874,0.140623,0.020699,131.572993,0.666667,0.2,0.252963,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC prompt_tokens_only_proxy,prompt_tokens_only_proxy,16,15,-0.095534,0.126333,0.047778,143.311984,0.8,0.066667,0.169523,0.0,0.2,0.0,0.0,0.0,0.0
+holdout,PAC target-only CI,target_only,2,15,-0.110499,0.140476,0.020997,131.496163,0.666667,0.0,0.455592,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC target-only CI,target_only,4,15,-0.110647,0.14031,0.0209,131.546791,0.666667,0.0,0.355198,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC target-only CI,target_only,8,15,-0.110874,0.140623,0.020699,131.572993,0.666667,0.0,0.252963,0.0,0.333333,0.0,0.0,0.0,0.0
+holdout,PAC target-only CI,target_only,16,15,-0.095534,0.126333,0.047778,143.311984,0.8,0.0,0.169523,0.0,0.2,0.0,0.0,0.0,0.0
+holdout,SASC target-only point,target_only_point,2,15,-0.091231,0.121207,0.06273,153.960205,0.8,0.0,0.455592,0.066667,0.133333,0.019268,-0.019269,0.133333,0.0
+holdout,SASC target-only point,target_only_point,4,15,-0.086521,0.116184,0.079681,166.202065,0.8,0.0,0.355198,0.133333,0.066667,0.024126,-0.024126,0.133333,0.0
+holdout,SASC target-only point,target_only_point,8,15,-0.092227,0.121975,0.086613,178.83948,0.666667,0.0,0.252963,0.266667,0.066667,0.018647,-0.018648,0.0,0.0
+holdout,SASC target-only point,target_only_point,16,15,-0.090586,0.121385,0.06492,155.506706,0.8,0.0,0.169523,0.066667,0.133333,0.004948,-0.004948,0.0,0.0

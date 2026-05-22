@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-04-01 17:20:54",
+  "root_dir": "E:\\hf_models",
+  "models": [
+    {
+      "repo_id": "Qwen/Qwen3-8B",
+      "target_dir": "E:\\hf_models\\Qwen3-8B",
+      "started_at": "2026-04-01 17:20:54",
+      "status": "running"
+    }
+  ]
+}

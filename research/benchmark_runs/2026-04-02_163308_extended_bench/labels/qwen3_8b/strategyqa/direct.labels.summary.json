@@ -1,0 +1,64 @@
+{
+  "total_rows": 192,
+  "total_groups": 64,
+  "complete_budget_coverage_groups": 64,
+  "complete_budget_coverage_rate": 1.0,
+  "mean_group_size": 3.0,
+  "budget_order": [
+    "b0",
+    "b1",
+    "b2"
+  ],
+  "budget_presence_rate": {
+    "b0": 1.0,
+    "b1": 1.0,
+    "b2": 1.0
+  },
+  "utility_mean_by_budget": {
+    "b0": 0.468640625,
+    "b1": 0.296015625,
+    "b2": -0.10554687500000004
+  },
+  "cost_mean_by_budget": {
+    "b0": 62.609375,
+    "b1": 157.109375,
+    "b2": 543.046875
+  },
+  "accuracy_mean_by_budget": {
+    "b0": 0.53125,
+    "b1": 0.453125,
+    "b2": 0.4375
+  },
+  "regret_mean_by_budget": {
+    "b0": 0.077,
+    "b1": 0.24962499999999999,
+    "b2": 0.6511875
+  },
+  "oracle_budget_counts": {
+    "b0": 56,
+    "b2": 6,
+    "b1": 2
+  },
+  "oracle_budget_rate": {
+    "b0": 0.875,
+    "b1": 0.03125,
+    "b2": 0.09375
+  },
+  "mean_oracle_utility": 0.545640625,
+  "mean_oracle_margin": 0.230375,
+  "budget_slot_coverage_rate": 1.0,
+  "input_files": [
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\raw\\qwen3_8b\\strategyqa\\direct.jsonl"
+  ],
+  "group_keys": [
+    "example_id",
+    "environment"
+  ],
+  "field_names": {
+    "budget": "budget",
+    "utility": "utility",
+    "cost": "cost",
+    "correct": "correct"
+  },
+  "cost_weight": 0.001
+}

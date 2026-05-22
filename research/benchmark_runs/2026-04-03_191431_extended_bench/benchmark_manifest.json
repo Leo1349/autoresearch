@@ -1,0 +1,21 @@
+{
+  "stamp": "2026-04-03_191431_extended_bench",
+  "models": [
+    "gemma3_4b"
+  ],
+  "datasets": [
+    "gsm8k",
+    "math500",
+    "strategyqa",
+    "commonsenseqa",
+    "bbh4"
+  ],
+  "cases": [],
+  "skipped_models": [
+    {
+      "model_alias": "gemma3_4b",
+      "model_name": "google/gemma-3-4b-it",
+      "reason": "remote suite did not complete cleanly"
+    }
+  ]
+}

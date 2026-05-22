@@ -1,0 +1,374 @@
+{
+  "created_at": "2026-03-26T14:51:24",
+  "input_label_files": [
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-25_pilot_s2_qwen25_7b_instruct_vote_l256\\remote_pilot_s2_qwen25_7b_instruct_vote_l256.labels.jsonl",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\remote_runs\\2026-03-25_pilot_t4_qwen25_3b_instruct_vote_l256hf\\remote_pilot_t4_qwen25_3b_instruct_vote_l256hf.labels.jsonl"
+  ],
+  "allowed_execution_modes": [
+    "pilot"
+  ],
+  "source_environments": [
+    "S2"
+  ],
+  "target_environments": [
+    "T4"
+  ],
+  "source_example_count": 256,
+  "target_example_count": 256,
+  "source_environment_counts": {
+    "S2": 256
+  },
+  "target_environment_counts": {
+    "T4": 256
+  },
+  "warnings": [],
+  "notes": [
+    "This is a fixed source-target protocol: policies are fit on source environments only and then frozen for target evaluation.",
+    "environment-aware routers are intentionally excluded from the main table because they are not deployable under unseen-environment shift.",
+    "Input labels use vote-based pilot labels generated after the new B2 selector."
+  ],
+  "overall": {
+    "always_b0": {
+      "count": 256.0,
+      "mean_utility": -0.10476953125,
+      "mean_regret": 0.2936640625,
+      "mean_accuracy": 0.0078125,
+      "mean_cost": 112.58203125,
+      "oracle_match_rate": 0.6015625,
+      "best_enabled_budget_accuracy": 1.0,
+      "best_enabled_budget_macro_f1": 1.0,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.3984375,
+      "catastrophic_underthinking_rate": 0.3984375
+    },
+    "always_b1": {
+      "count": 256.0,
+      "mean_utility": 0.013652343749999993,
+      "mean_regret": 0.1752421875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 201.19140625,
+      "oracle_match_rate": 0.20703125,
+      "best_enabled_budget_accuracy": 1.0,
+      "best_enabled_budget_macro_f1": 1.0,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.19140625,
+      "catastrophic_underthinking_rate": 0.19140625
+    },
+    "always_b2": {
+      "count": 256.0,
+      "mean_utility": -0.24105078125,
+      "mean_regret": 0.4299453125,
+      "mean_accuracy": 0.34375,
+      "mean_cost": 584.80078125,
+      "oracle_match_rate": 0.19140625,
+      "best_enabled_budget_accuracy": 1.0,
+      "best_enabled_budget_macro_f1": 1.0,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.8046875,
+      "catastrophic_underthinking_rate": 0.0
+    },
+    "prompt_style_rule_b0_b1": {
+      "count": 256.0,
+      "mean_utility": -0.10514453125,
+      "mean_regret": 0.2940390625,
+      "mean_accuracy": 0.0078125,
+      "mean_cost": 112.95703125,
+      "oracle_match_rate": 0.59765625,
+      "best_enabled_budget_accuracy": 0.7890625,
+      "best_enabled_budget_macro_f1": 0.4410480349344978,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.3984375,
+      "catastrophic_underthinking_rate": 0.3984375
+    },
+    "delta_ridge_b0_b1": {
+      "count": 256.0,
+      "mean_utility": 0.013652343749999993,
+      "mean_regret": 0.1752421875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 201.19140625,
+      "oracle_match_rate": 0.20703125,
+      "best_enabled_budget_accuracy": 0.20703125,
+      "best_enabled_budget_macro_f1": 0.1715210355987055,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.19140625,
+      "catastrophic_underthinking_rate": 0.19140625
+    },
+    "delta_threshold_b0_b1": {
+      "count": 256.0,
+      "mean_utility": 0.014402343749999994,
+      "mean_regret": 0.1744921875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 200.44140625,
+      "oracle_match_rate": 0.2109375,
+      "best_enabled_budget_accuracy": 0.21484375,
+      "best_enabled_budget_macro_f1": 0.1823945340430603,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.19140625,
+      "catastrophic_underthinking_rate": 0.19140625
+    },
+    "group_robust_delta_threshold_b0_b1": {
+      "count": 256.0,
+      "mean_utility": 0.014402343749999994,
+      "mean_regret": 0.1744921875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 200.44140625,
+      "oracle_match_rate": 0.2109375,
+      "best_enabled_budget_accuracy": 0.21484375,
+      "best_enabled_budget_macro_f1": 0.1823945340430603,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.19140625,
+      "catastrophic_underthinking_rate": 0.19140625
+    },
+    "delta_support_guard_b0_b1": {
+      "count": 256.0,
+      "mean_utility": -0.025746093750000004,
+      "mean_regret": 0.214640625,
+      "mean_accuracy": 0.14453125,
+      "mean_cost": 170.27734375,
+      "oracle_match_rate": 0.33984375,
+      "best_enabled_budget_accuracy": 0.4140625,
+      "best_enabled_budget_macro_f1": 0.40224159402241594,
+      "fallback_rate": 0.34765625,
+      "high_regret_rate": 0.26171875,
+      "catastrophic_underthinking_rate": 0.26171875
+    },
+    "source_composition_two_stage_b0_b1": {
+      "count": 256.0,
+      "mean_utility": -0.025746093750000004,
+      "mean_regret": 0.214640625,
+      "mean_accuracy": 0.14453125,
+      "mean_cost": 170.27734375,
+      "oracle_match_rate": 0.33984375,
+      "best_enabled_budget_accuracy": 0.4140625,
+      "best_enabled_budget_macro_f1": 0.40224159402241594,
+      "fallback_rate": 0.34765625,
+      "high_regret_rate": 0.26171875,
+      "catastrophic_underthinking_rate": 0.26171875
+    },
+    "value_ridge_b0_b1_b2": {
+      "count": 256.0,
+      "mean_utility": 0.00027343749999999336,
+      "mean_regret": 0.18862109375,
+      "mean_accuracy": 0.2109375,
+      "mean_cost": 210.6640625,
+      "oracle_match_rate": 0.21484375,
+      "best_enabled_budget_accuracy": 0.21484375,
+      "best_enabled_budget_macro_f1": 0.14326370304291802,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.21875,
+      "catastrophic_underthinking_rate": 0.19140625
+    },
+    "value_risk_fallback": {
+      "count": 256.0,
+      "mean_utility": 0.00027343749999999336,
+      "mean_regret": 0.18862109375,
+      "mean_accuracy": 0.2109375,
+      "mean_cost": 210.6640625,
+      "oracle_match_rate": 0.21484375,
+      "best_enabled_budget_accuracy": 0.21484375,
+      "best_enabled_budget_macro_f1": 0.14326370304291802,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.21875,
+      "catastrophic_underthinking_rate": 0.19140625
+    },
+    "group_robust_value_risk_fallback": {
+      "count": 256.0,
+      "mean_utility": 0.00027343749999999336,
+      "mean_regret": 0.18862109375,
+      "mean_accuracy": 0.2109375,
+      "mean_cost": 210.6640625,
+      "oracle_match_rate": 0.21484375,
+      "best_enabled_budget_accuracy": 0.21484375,
+      "best_enabled_budget_macro_f1": 0.14326370304291802,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.21875,
+      "catastrophic_underthinking_rate": 0.19140625
+    },
+    "global_mean_utility": {
+      "count": 256.0,
+      "mean_utility": 0.013652343749999993,
+      "mean_regret": 0.1752421875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 201.19140625,
+      "oracle_match_rate": 0.20703125,
+      "best_enabled_budget_accuracy": 0.20703125,
+      "best_enabled_budget_macro_f1": 0.11434735706580366,
+      "fallback_rate": 0.0,
+      "high_regret_rate": 0.19140625,
+      "catastrophic_underthinking_rate": 0.19140625
+    }
+  },
+  "per_environment": {
+    "T4": {
+      "always_b0": {
+        "count": 256.0,
+        "mean_utility": -0.10476953125,
+        "mean_regret": 0.2936640625,
+        "mean_accuracy": 0.0078125,
+        "mean_cost": 112.58203125,
+        "oracle_match_rate": 0.6015625,
+        "best_enabled_budget_accuracy": 1.0,
+        "best_enabled_budget_macro_f1": 1.0,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.3984375,
+        "catastrophic_underthinking_rate": 0.3984375
+      },
+      "always_b1": {
+        "count": 256.0,
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 201.19140625,
+        "oracle_match_rate": 0.20703125,
+        "best_enabled_budget_accuracy": 1.0,
+        "best_enabled_budget_macro_f1": 1.0,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.19140625,
+        "catastrophic_underthinking_rate": 0.19140625
+      },
+      "always_b2": {
+        "count": 256.0,
+        "mean_utility": -0.24105078125,
+        "mean_regret": 0.4299453125,
+        "mean_accuracy": 0.34375,
+        "mean_cost": 584.80078125,
+        "oracle_match_rate": 0.19140625,
+        "best_enabled_budget_accuracy": 1.0,
+        "best_enabled_budget_macro_f1": 1.0,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.8046875,
+        "catastrophic_underthinking_rate": 0.0
+      },
+      "prompt_style_rule_b0_b1": {
+        "count": 256.0,
+        "mean_utility": -0.10514453125,
+        "mean_regret": 0.2940390625,
+        "mean_accuracy": 0.0078125,
+        "mean_cost": 112.95703125,
+        "oracle_match_rate": 0.59765625,
+        "best_enabled_budget_accuracy": 0.7890625,
+        "best_enabled_budget_macro_f1": 0.4410480349344978,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.3984375,
+        "catastrophic_underthinking_rate": 0.3984375
+      },
+      "delta_ridge_b0_b1": {
+        "count": 256.0,
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 201.19140625,
+        "oracle_match_rate": 0.20703125,
+        "best_enabled_budget_accuracy": 0.20703125,
+        "best_enabled_budget_macro_f1": 0.1715210355987055,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.19140625,
+        "catastrophic_underthinking_rate": 0.19140625
+      },
+      "delta_threshold_b0_b1": {
+        "count": 256.0,
+        "mean_utility": 0.014402343749999994,
+        "mean_regret": 0.1744921875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 200.44140625,
+        "oracle_match_rate": 0.2109375,
+        "best_enabled_budget_accuracy": 0.21484375,
+        "best_enabled_budget_macro_f1": 0.1823945340430603,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.19140625,
+        "catastrophic_underthinking_rate": 0.19140625
+      },
+      "group_robust_delta_threshold_b0_b1": {
+        "count": 256.0,
+        "mean_utility": 0.014402343749999994,
+        "mean_regret": 0.1744921875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 200.44140625,
+        "oracle_match_rate": 0.2109375,
+        "best_enabled_budget_accuracy": 0.21484375,
+        "best_enabled_budget_macro_f1": 0.1823945340430603,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.19140625,
+        "catastrophic_underthinking_rate": 0.19140625
+      },
+      "delta_support_guard_b0_b1": {
+        "count": 256.0,
+        "mean_utility": -0.025746093750000004,
+        "mean_regret": 0.214640625,
+        "mean_accuracy": 0.14453125,
+        "mean_cost": 170.27734375,
+        "oracle_match_rate": 0.33984375,
+        "best_enabled_budget_accuracy": 0.4140625,
+        "best_enabled_budget_macro_f1": 0.40224159402241594,
+        "fallback_rate": 0.34765625,
+        "high_regret_rate": 0.26171875,
+        "catastrophic_underthinking_rate": 0.26171875
+      },
+      "source_composition_two_stage_b0_b1": {
+        "count": 256.0,
+        "mean_utility": -0.025746093750000004,
+        "mean_regret": 0.214640625,
+        "mean_accuracy": 0.14453125,
+        "mean_cost": 170.27734375,
+        "oracle_match_rate": 0.33984375,
+        "best_enabled_budget_accuracy": 0.4140625,
+        "best_enabled_budget_macro_f1": 0.40224159402241594,
+        "fallback_rate": 0.34765625,
+        "high_regret_rate": 0.26171875,
+        "catastrophic_underthinking_rate": 0.26171875
+      },
+      "value_ridge_b0_b1_b2": {
+        "count": 256.0,
+        "mean_utility": 0.00027343749999999336,
+        "mean_regret": 0.18862109375,
+        "mean_accuracy": 0.2109375,
+        "mean_cost": 210.6640625,
+        "oracle_match_rate": 0.21484375,
+        "best_enabled_budget_accuracy": 0.21484375,
+        "best_enabled_budget_macro_f1": 0.14326370304291802,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.21875,
+        "catastrophic_underthinking_rate": 0.19140625
+      },
+      "value_risk_fallback": {
+        "count": 256.0,
+        "mean_utility": 0.00027343749999999336,
+        "mean_regret": 0.18862109375,
+        "mean_accuracy": 0.2109375,
+        "mean_cost": 210.6640625,
+        "oracle_match_rate": 0.21484375,
+        "best_enabled_budget_accuracy": 0.21484375,
+        "best_enabled_budget_macro_f1": 0.14326370304291802,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.21875,
+        "catastrophic_underthinking_rate": 0.19140625
+      },
+      "group_robust_value_risk_fallback": {
+        "count": 256.0,
+        "mean_utility": 0.00027343749999999336,
+        "mean_regret": 0.18862109375,
+        "mean_accuracy": 0.2109375,
+        "mean_cost": 210.6640625,
+        "oracle_match_rate": 0.21484375,
+        "best_enabled_budget_accuracy": 0.21484375,
+        "best_enabled_budget_macro_f1": 0.14326370304291802,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.21875,
+        "catastrophic_underthinking_rate": 0.19140625
+      },
+      "global_mean_utility": {
+        "count": 256.0,
+        "mean_utility": 0.013652343749999993,
+        "mean_regret": 0.1752421875,
+        "mean_accuracy": 0.21484375,
+        "mean_cost": 201.19140625,
+        "oracle_match_rate": 0.20703125,
+        "best_enabled_budget_accuracy": 0.20703125,
+        "best_enabled_budget_macro_f1": 0.11434735706580366,
+        "fallback_rate": 0.0,
+        "high_regret_rate": 0.19140625,
+        "catastrophic_underthinking_rate": 0.19140625
+      }
+    }
+  }
+}

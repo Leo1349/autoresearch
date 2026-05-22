@@ -1,0 +1,74 @@
+[
+  {
+    "n": 256,
+    "b0_accuracy": 0.0078,
+    "b1_accuracy": 0.2148,
+    "b1_minus_b0_accuracy": 0.207,
+    "b0_b1_divergence_rate": 0.9453,
+    "environment": "T4",
+    "oracle_label": "b1-capture",
+    "divergence_proxy_prediction": "b1-capture",
+    "divergence_proxy_correct": true,
+    "quadrant": "A: b1-capture + high-divergence (proxy works)"
+  },
+  {
+    "n": 256,
+    "b0_accuracy": 0.0547,
+    "b1_accuracy": 0.0703,
+    "b1_minus_b0_accuracy": 0.0156,
+    "b0_b1_divergence_rate": 0.2656,
+    "environment": "T6",
+    "oracle_label": "b0-fallback",
+    "divergence_proxy_prediction": "b0-fallback",
+    "divergence_proxy_correct": true,
+    "quadrant": "B: b0-fallback + low-divergence (proxy works)"
+  },
+  {
+    "n": 128,
+    "b0_accuracy": 0.0,
+    "b1_accuracy": 0.0547,
+    "b1_minus_b0_accuracy": 0.0547,
+    "b0_b1_divergence_rate": 0.9844,
+    "environment": "T7",
+    "oracle_label": "b0-fallback",
+    "divergence_proxy_prediction": "b1-capture",
+    "divergence_proxy_correct": false,
+    "quadrant": "C: b0-fallback + high-divergence (proxy FAILS)"
+  },
+  {
+    "n": 128,
+    "b0_accuracy": 0.0,
+    "b1_accuracy": 0.0391,
+    "b1_minus_b0_accuracy": 0.0391,
+    "b0_b1_divergence_rate": 0.9844,
+    "environment": "T1",
+    "oracle_label": "b0-fallback",
+    "divergence_proxy_prediction": "b1-capture",
+    "divergence_proxy_correct": false,
+    "quadrant": "C: b0-fallback + high-divergence (proxy FAILS)"
+  },
+  {
+    "n": 128,
+    "b0_accuracy": 0.1562,
+    "b1_accuracy": 0.1562,
+    "b1_minus_b0_accuracy": 0.0,
+    "b0_b1_divergence_rate": 0.2109,
+    "environment": "T2",
+    "oracle_label": "b0-fallback",
+    "divergence_proxy_prediction": "b0-fallback",
+    "divergence_proxy_correct": true,
+    "quadrant": "B: b0-fallback + low-divergence (proxy works)"
+  },
+  {
+    "n": 128,
+    "b0_accuracy": 0.0078,
+    "b1_accuracy": 0.0469,
+    "b1_minus_b0_accuracy": 0.0391,
+    "b0_b1_divergence_rate": 0.9688,
+    "environment": "T5",
+    "oracle_label": "b0-fallback",
+    "divergence_proxy_prediction": "b1-capture",
+    "divergence_proxy_correct": false,
+    "quadrant": "C: b0-fallback + high-divergence (proxy FAILS)"
+  }
+]

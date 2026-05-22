@@ -1,0 +1,161 @@
+{
+  "created_at": "2026-03-24T02:17:17.174481+00:00",
+  "config_path": "eco_thinker\\configs\\dataset_prep.yaml",
+  "cache_dir": "hf_cache",
+  "datasets": [
+    "gsm8k",
+    "bbh",
+    "math500"
+  ],
+  "bbh_subsets": [
+    "boolean_expressions",
+    "object_counting",
+    "logical_deduction_three_objects",
+    "web_of_lies",
+    "dyck_languages",
+    "word_sorting"
+  ],
+  "entries": [
+    {
+      "key": "gsm8k",
+      "hf_path": "openai/gsm8k",
+      "hf_name": "main",
+      "source_splits": [
+        {
+          "name": "train",
+          "rows": 7473,
+          "path": "hf_cache\\prepared\\gsm8k\\train"
+        },
+        {
+          "name": "test",
+          "rows": 1319,
+          "path": "hf_cache\\prepared\\gsm8k\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\gsm8k",
+      "metadata": {
+        "num_splits": 2,
+        "total_rows": 8792
+      }
+    },
+    {
+      "key": "bbh/boolean_expressions",
+      "hf_path": "SaylorTwift/bbh",
+      "hf_name": "boolean_expressions",
+      "source_splits": [
+        {
+          "name": "test",
+          "rows": 250,
+          "path": "hf_cache\\prepared\\bbh\\boolean_expressions\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\bbh\\boolean_expressions",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 250
+      }
+    },
+    {
+      "key": "bbh/object_counting",
+      "hf_path": "SaylorTwift/bbh",
+      "hf_name": "object_counting",
+      "source_splits": [
+        {
+          "name": "test",
+          "rows": 250,
+          "path": "hf_cache\\prepared\\bbh\\object_counting\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\bbh\\object_counting",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 250
+      }
+    },
+    {
+      "key": "bbh/logical_deduction_three_objects",
+      "hf_path": "SaylorTwift/bbh",
+      "hf_name": "logical_deduction_three_objects",
+      "source_splits": [
+        {
+          "name": "test",
+          "rows": 250,
+          "path": "hf_cache\\prepared\\bbh\\logical_deduction_three_objects\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\bbh\\logical_deduction_three_objects",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 250
+      }
+    },
+    {
+      "key": "bbh/web_of_lies",
+      "hf_path": "SaylorTwift/bbh",
+      "hf_name": "web_of_lies",
+      "source_splits": [
+        {
+          "name": "test",
+          "rows": 250,
+          "path": "hf_cache\\prepared\\bbh\\web_of_lies\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\bbh\\web_of_lies",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 250
+      }
+    },
+    {
+      "key": "bbh/dyck_languages",
+      "hf_path": "SaylorTwift/bbh",
+      "hf_name": "dyck_languages",
+      "source_splits": [
+        {
+          "name": "test",
+          "rows": 250,
+          "path": "hf_cache\\prepared\\bbh\\dyck_languages\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\bbh\\dyck_languages",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 250
+      }
+    },
+    {
+      "key": "bbh/word_sorting",
+      "hf_path": "SaylorTwift/bbh",
+      "hf_name": "word_sorting",
+      "source_splits": [
+        {
+          "name": "test",
+          "rows": 250,
+          "path": "hf_cache\\prepared\\bbh\\word_sorting\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\bbh\\word_sorting",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 250
+      }
+    },
+    {
+      "key": "math500",
+      "hf_path": "HuggingFaceH4/MATH-500",
+      "hf_name": "default",
+      "source_splits": [
+        {
+          "name": "test",
+          "rows": 500,
+          "path": "hf_cache\\prepared\\math500\\test"
+        }
+      ],
+      "save_path": "hf_cache\\prepared\\math500",
+      "metadata": {
+        "num_splits": 1,
+        "total_rows": 500
+      }
+    }
+  ]
+}

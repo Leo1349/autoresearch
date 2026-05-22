@@ -1,0 +1,44 @@
+{
+  "environment": "S2",
+  "source_file": "E:/pi0421/research/remote_runs/2026-04-21_pilot_s2_qwen25_7b_instruct_vote_l256logprob/remote_2026-04-21_pilot_s2_qwen25_7b_instruct_vote_l256logprob.jsonl",
+  "n_examples": 256,
+  "by_budget": {
+    "b0": {
+      "n": 256,
+      "alpha_exact": 0.0,
+      "alpha_loose": 0.0,
+      "utility_exact": -0.12658203125,
+      "utility_loose": -0.12658203125,
+      "mean_cost": 126.58203125
+    },
+    "b1": {
+      "n": 256,
+      "alpha_exact": 0.046875,
+      "alpha_loose": 0.5703125,
+      "utility_exact": -0.17570703125,
+      "utility_loose": 0.34773046875,
+      "mean_cost": 222.58203125
+    },
+    "b2": {
+      "n": 256,
+      "alpha_exact": 0.046875,
+      "alpha_loose": 0.61328125,
+      "utility_exact": -0.55970703125,
+      "utility_loose": 0.006699218750000011,
+      "mean_cost": 606.58203125
+    }
+  },
+  "delta": {
+    "delta_alpha_loose": 0.5703125,
+    "delta_alpha_exact": 0.046875,
+    "delta_u_loose": 0.4743125,
+    "delta_u_exact": -0.049125,
+    "delta_c": 96.0,
+    "lambda_delta_c": 0.096
+  },
+  "pool2_label_exact": "b0_fallback",
+  "pool2_label_loose": "target_b1_capture",
+  "universal_condition_predicts_b0_fallback": false,
+  "observed_b0_fallback_or_mixed": false,
+  "universal_condition_consistent_loose": true
+}

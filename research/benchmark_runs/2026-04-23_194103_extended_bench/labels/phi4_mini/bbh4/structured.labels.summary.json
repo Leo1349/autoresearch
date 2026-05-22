@@ -1,0 +1,67 @@
+{
+  "total_rows": 768,
+  "total_groups": 256,
+  "complete_budget_coverage_groups": 256,
+  "complete_budget_coverage_rate": 1.0,
+  "mean_group_size": 3.0,
+  "budget_order": [
+    "b0",
+    "b1",
+    "b2"
+  ],
+  "budget_presence_rate": {
+    "b0": 1.0,
+    "b1": 1.0,
+    "b2": 1.0
+  },
+  "utility_mean_by_budget": {
+    "b0": -0.10148046875,
+    "b1": 0.11281640624999999,
+    "b2": -0.24221875
+  },
+  "cost_mean_by_budget": {
+    "b0": 132.73046875,
+    "b1": 195.77734375,
+    "b2": 566.4375
+  },
+  "accuracy_mean_by_budget": {
+    "b0": 0.03125,
+    "b1": 0.30859375,
+    "b2": 0.32421875
+  },
+  "regret_mean_by_budget": {
+    "b0": 0.32723437499999997,
+    "b1": 0.1129375,
+    "b2": 0.46797265625
+  },
+  "oracle_budget_counts": {
+    "b1": 72,
+    "b0": 159,
+    "b2": 25
+  },
+  "oracle_budget_rate": {
+    "b0": 0.62109375,
+    "b1": 0.28125,
+    "b2": 0.09765625
+  },
+  "mean_oracle_utility": 0.22575390625,
+  "mean_oracle_margin": 0.2501640625,
+  "budget_slot_coverage_rate": 1.0,
+  "input_files": [
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\raw\\phi4_mini\\bbh4\\boolean_expressions__structured.jsonl",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\raw\\phi4_mini\\bbh4\\logical_deduction_three_objects__structured.jsonl",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\raw\\phi4_mini\\bbh4\\object_counting__structured.jsonl",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-23_194103_extended_bench\\raw\\phi4_mini\\bbh4\\web_of_lies__structured.jsonl"
+  ],
+  "group_keys": [
+    "example_id",
+    "environment"
+  ],
+  "field_names": {
+    "budget": "budget",
+    "utility": "utility",
+    "cost": "cost",
+    "correct": "correct"
+  },
+  "cost_weight": 0.001
+}

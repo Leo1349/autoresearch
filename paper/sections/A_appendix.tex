@@ -5,29 +5,29 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Environment inventory. The \textbf{Ceiling?} column marks whether $\alpha_e(b_0) \geq \alpha^* = 0.904$ (theoretical $b_0$-fallback threshold from \Cref{prop:ceiling}). Every environment above the ceiling is $b_0$-fallback ($\Delta u < 0$); environments below the ceiling are $b_1$-capture ($\Delta u > 0$). The two main-study environments below the ceiling (\texttt{S2} and \texttt{T4}) are the only ones where $b_1$ routing is beneficial in the high-accuracy regime. The low-accuracy-holdout addition (\texttt{T8}, Qwen2.5-1.5B-Instruct) sits far below the ceiling yet is still $b_0$-fallback, because $\Delta\alpha = 0.019 \leq \lambda\Delta c = 0.077$; this is the first main-study-protocol environment on which \Cref{prop:ceiling} is silent but \Cref{rem:two_regimes}'s general condition carries the classification.}
+\caption{Environment inventory with the quantities used by the utility boundary. $\alpha(b)$ is actual answer accuracy for budget $b$; the oracle-$b_0$ rate is shown separately because it measures how often $b_0$ is utility-optimal, not how often $b_0$ answers correctly. $\lambda_{\mathrm{flip}}=\Delta\alpha/\Delta c$ gives the cost weight at which $b_0$ and $b_1$ tie; the final column reports the observed two-policy type at the paper's $\lambda=0.001$.}
 \label{tab:env_inventory}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l l l l l r r r r c}
+\begin{tabular}{l l l l l r r r r r r l}
 \toprule
-Env & Dataset & Shift type & Prompt & Canonical target model & Groups & $\alpha(b_0)$ & Oracle $b_1$ & $\Delta u(b_1-b_0)$ & Ceiling? \\
+Env & Dataset & Shift type & Prompt & Canonical target model & Groups & $\alpha(b_0)$ & $\alpha(b_1)$ & Oracle $b_0$ & $\Delta u$ & $\lambda_{\mathrm{flip}}$ & Type \\
 \midrule
-S1 & GSM8K & source control & Direct & Meta-Llama-3-8B-Instruct & 256 & 0.891 & 0.070 & -0.015 & \checkmark \\
-S2 & GSM8K & source positive & Short-CoT & Meta-Llama-3-8B-Instruct & 256 & 0.375 & 0.434 & +0.352 & \\
-T1 & GSM8K & prompt & Structured-CoT & Meta-Llama-3-8B-Instruct & 256 & 0.891 & 0.043 & -0.057 & \checkmark \\
-T2 & MATH-500 & domain & Direct & Meta-Llama-3-8B-Instruct & 256 & 0.965 & 0.004 & -0.085 & \checkmark \\
-T4 & GSM8K & model target & Direct & Qwen2.5-3B-Instruct & 256 & 0.602 & 0.207 & +0.118 & \\
-T5 & GSM8K & model+prompt & Structured-CoT & Qwen2.5-7B-Instruct & 256 & 0.891 & 0.043 & -0.057 & \checkmark \\
-T6 & GSM8K & cross-family model & Direct & Mistral-7B-Instruct-v0.3 & 256 & 0.957 & 0.016 & -0.055 & \checkmark \\
-T7 & GSM8K & cross-family+prompt & Structured-CoT & Mistral-7B-Instruct-v0.3 & 256 & 0.852 & 0.070 & -0.024 & \checkmark \\
-T8 & GSM8K & smaller model (floor) & Direct & Qwen2.5-1.5B-Instruct & 256 & 0.004 & 0.020 & -0.057 & \\
+S1 & GSM8K & source control & Direct & Meta-Llama-3-8B-Instruct & 256 & 0.270 & 0.305 & 0.891 & -0.015 & 0.000705 & b0-fall \\
+S2 & GSM8K & source positive & Short-CoT & Meta-Llama-3-8B-Instruct & 256 & 0.000 & 0.434 & 0.375 & +0.352 & 0.005284 & b1-cap \\
+T1 & GSM8K & prompt & Structured-CoT & Meta-Llama-3-8B-Instruct & 256 & 0.004 & 0.043 & 0.891 & -0.057 & 0.000407 & b0-fall \\
+T2 & MATH-500 & domain & Direct & Meta-Llama-3-8B-Instruct & 256 & 0.188 & 0.191 & 0.965 & -0.085 & 0.000044 & b0-fall \\
+T4 & GSM8K & model target & Direct & Qwen2.5-3B-Instruct & 256 & 0.008 & 0.215 & 0.602 & +0.118 & 0.002336 & b1-cap \\
+T5 & GSM8K & model+prompt & Structured-CoT & Qwen2.5-7B-Instruct & 256 & 0.004 & 0.043 & 0.891 & -0.057 & 0.000407 & b0-fall \\
+T6 & GSM8K & cross-family model & Direct & Mistral-7B-Instruct-v0.3 & 256 & 0.055 & 0.070 & 0.957 & -0.055 & 0.000221 & b0-fall \\
+T7 & GSM8K & cross-family+prompt & Structured-CoT & Mistral-7B-Instruct-v0.3 & 256 & 0.000 & 0.070 & 0.852 & -0.024 & 0.000742 & b0-fall \\
+T8 & GSM8K & smaller model (floor) & Direct & Qwen2.5-1.5B-Instruct & 256 & 0.004 & 0.023 & 0.941 & -0.057 & 0.000254 & b0-fall \\
 \bottomrule
 \end{tabular}
 }
 \end{table*}
 
 \noindent\emph{Note on T8.}
-The T8 row is drawn from the low-accuracy holdout protocol \texttt{S2}$\rightarrow$\texttt{T4+T6+T7+T8} (256 examples per environment, exact-match accuracy, same per-environment budget as the main study) used to stress-test Remark 1; it should be read jointly with \Cref{tab:lowacc_robustness,tab:lowacc_tightness}. The main-study headline tables (source composition, mixture penalty, and tiny calibration) are unchanged by the T8 addition, because the low-accuracy holdout is reported as a robustness check rather than as an additional main-protocol target.
+The T8 row is drawn from the low-accuracy holdout protocol \texttt{S2}$\rightarrow$\texttt{T4+T6+T7+T8} (256 examples per environment, exact-match accuracy, same per-environment budget as the main study) used to stress-test Remark 1; it should be read jointly with \Cref{tab:lowacc_robustness,tab:lowacc_tightness}. The high oracle-$b_0$ rates in this table should not be confused with high $\alpha(b_0)$: they indicate that $b_0$ is often the utility-optimal budget, even when direct-answer accuracy is low. The main-study headline tables (source composition, mixture penalty, and tiny calibration) are unchanged by the T8 addition, because the low-accuracy holdout is reported as a robustness check rather than as an additional main-protocol target.
 
 \subsection{Theory note: why mixture penalty and small calibration arise}
 
@@ -94,7 +94,7 @@ Since $\alpha_e(b_1) \leq 1$ always, we have $\alpha_e(b_1) - \alpha_e(b_0) \leq
 The right side is non-positive whenever $\alpha_e(b_0) \geq 1 - \lambda\,\Delta c$, which is exactly condition \eqref{eq:ceiling_threshold}. Therefore $\Delta u(b_1-b_0) \leq 0$ and the environment is $b_0$-fallback. $\square$
 
 \paragraph{Empirical calibration of $\alpha^*$.}
-With $\lambda=0.001$ and $\Delta c \approx 96$ tokens (mean b0$\to$b1 cost increase on our GSM8K environments), the theoretical threshold is $\alpha^* = 1 - 0.001 \times 96 = 0.904$. The tightest-margin $b_0$-fallback target in our data is \texttt{T7} with $\alpha(b_0)=0.852$, which is below $\alpha^*$ but nonetheless $b_0$-fallback ($\Delta u = -0.024$). This is not a contradiction: \Cref{prop:ceiling} gives a \emph{sufficient} condition, not a necessary one. The empirical threshold at which $\Delta u$ changes sign may be lower than $\alpha^*$ if the $b_1$ accuracy gain is smaller than the bound $1-\alpha(b_0)$ (i.e., $b_1$ does not correct all $b_0$ errors). In practice, we treat $\alpha^* \approx 0.85$ as a conservative empirical threshold that covers all $b_0$-fallback targets in our inventory.
+With $\lambda=0.001$ and $\Delta c \approx 96$ tokens (mean b0$\to$b1 cost increase on our GSM8K environments), the theoretical threshold is $\alpha^* = 1 - 0.001 \times 96 = 0.904$. In the current main and low-accuracy artifacts, the observed target accuracies $\alpha(b_0)$ are far below this threshold, so the ceiling proposition does not by itself certify the main fallback cases. Their classification instead follows from the measured utility-boundary condition $\Delta\alpha\leq\lambda\Delta c$ in \Cref{tab:env_inventory,tab:lambda_sensitivity_main}. This distinction matters: a high oracle-$b_0$ rate means $b_0$ often maximizes utility, but it is not the same object as high $b_0$ answer accuracy.
 
 \paragraph{Two-regime validation on the broad benchmark (\Cref{rem:two_regimes}).}
 The general $b_0$-fallback condition is $\Delta\alpha_e \triangleq \alpha_e(b_1)-\alpha_e(b_0) \leq \lambda\Delta c$, which follows directly from \eqref{eq:util_decomp}. \Cref{prop:ceiling} establishes that high $\alpha_e(b_0)$ is sufficient to force this inequality by bounding $\Delta\alpha_e \leq 1 - \alpha_e(b_0)$. The broad benchmark provides an orthogonal validation. For all 15 external-benchmark cases (5 datasets $\times$ 3 model families), the structured-target prompt format yields $\alpha_e(b_0) \in [0, 0.125]$---all well below $\alpha^* \approx 0.904$. \Cref{prop:ceiling} therefore cannot shortcut calibration for any of these cases, and the $b_0$/$b_1$ classification must be done via calibration or via direct $\Delta\alpha_e$ estimation.
@@ -104,7 +104,7 @@ The case-level results from the broad benchmark label files are reported below. 
 \begin{table}[h]
 \centering
 \small
-\caption{Broad benchmark per-case accuracy and cost data. All environments have $\alpha(b_0) \ll \alpha^* = 0.904$. The $b_0$-fallback classification is driven entirely by $\Delta\alpha \leq \lambda\Delta c$; all 15 cases are correctly classified.}
+\caption{Broad benchmark per-case accuracy and cost data. All environments have $\alpha(b_0) \ll \alpha^* = 0.904$. The $b_0$-fallback classification is driven entirely by $\Delta\alpha \leq \lambda\Delta c$; the boundary agrees with all 15 evaluated case labels.}
 \label{tab:broad_two_regime}
 \begin{tabular}{l r r r r l}
 \toprule
@@ -129,7 +129,7 @@ Gemma-3-4B / BBH-4     & 0.047 & 0.328 & 0.281 & 0.096 & b1-cap \\
 \end{tabular}
 \end{table}
 
-The threshold $\Delta\alpha = \lambda\Delta c$ correctly separates all 15 cases without exception. The two $b_0$-fallback task types (MATH-500, CsQA) correspond to tasks where the structured-prompt CoT format provides minimal additional problem-solving gain: for MATH-500, short CoT is insufficient for olympiad-level reasoning; for CsQA, direct and CoT answers are similarly unreliable. The task-specific $\lambda\Delta c$ values range from 0.046 (Phi-4-mini / StrategyQA, where $b_1$ generates notably shorter CoT) to 0.096 (Qwen3-8B / all tasks, Gemma-3-4B / all tasks), confirming that the threshold tracks actual cost structure. Combined with the 8 main-study environments, the general condition achieves 23/23 correct b0-fallback/b1-capture classifications across both regimes; including the 5-environment low-accuracy robustness holdout from \Cref{tab:lowacc_robustness} raises the cumulative count to \textbf{28/28}, and the classification is preserved under both exact-match and parser-based loose accuracy on the 5 new environments.
+The boundary $\Delta\alpha = \lambda\Delta c$ separates the observed point estimates for all 15 evaluated cases in this suite. The two $b_0$-fallback task types (MATH-500, CsQA) correspond to tasks where the structured-prompt CoT format provides minimal additional problem-solving gain: for MATH-500, short CoT is insufficient for olympiad-level reasoning; for CsQA, direct and CoT answers are similarly unreliable. The task-specific $\lambda\Delta c$ values range from 0.046 (Phi-4-mini / StrategyQA, where $b_1$ generates notably shorter CoT) to 0.096 (Qwen3-8B / all tasks, Gemma-3-4B / all tasks), confirming that the threshold tracks actual cost structure. Together with the main-study environments and the low-accuracy robustness holdout from \Cref{tab:lowacc_robustness}, this table should be read as utility-boundary accounting over measured accuracies rather than as an independent held-out classifier.
 
 \paragraph{Broad benchmark calibration difficulty vs.\ $|\Delta u|$ (\Cref{prop:sample_complexity}).}
 \Cref{prop:sample_complexity} predicts that targets with smaller $|\Delta_e|$ require larger $k$ for reliable classification. The broad benchmark provides an additional test: with fixed $k=8$ across 15 cases and 10 seeds each, the per-case sign-error rate (fraction of seeds choosing the wrong policy) should increase as $|\Delta u|$ decreases.
@@ -165,19 +165,19 @@ Gemma-3-4B / GSM8K    & $+0.013$ & 2/10 (20\%) & smallest \\
 The general pattern holds: cases with $|\Delta u| \geq 0.15$ have sign-error $\leq 10\%$ at $k=8$ (one exception: Phi-4-mini / StrategyQA at $30\%$, which has anomalously short CoT with $\Delta c = 46$ tokens, reducing the per-example signal magnitude). Cases with $|\Delta u| \leq 0.08$ have sign-error $10$--$60\%$. The most challenging case, Phi-4-mini / MATH-500 ($|\Delta u|=0.046$, $60\%$ error), is qualitatively similar to the main study's near-boundary target T7 ($|\Delta u|=0.024$, $38\%$ error). The Gemma-3-4B / GSM8K case ($|\Delta u|=0.013$, $20\%$ error) confirms that near-zero utility gaps produce unreliable classification even at $k=8$.
 
 \paragraph{Proof sketch for \Cref{prop:source_collapse}.}
-For the two-policy pool $\Pi_2 = \{\pi_{b_0}, \pi_{b_1}\}$, the expected source utility of each policy is
+For the two-policy pool $\Pi_2 = \{\pi_{b_0}, \pi_{b_1}\}$, the expected source utility difference is
 \begin{align}
 U_S(\pi_{b_1}) - U_S(\pi_{b_0})
 &= \E_{x \sim S}\bigl[\utility(x, S, b_1) - \utility(x, S, b_0)\bigr] \\
-&= (2q_S - 1)\,\Delta_S + \text{cost terms},
+&= \Delta_S,
 \end{align}
-where $\Delta_S > 0$ is the average per-example utility gain when $b_1$ is the oracle. For small $\lambda$, the cost terms are negligible and the sign of $U_S(\pi_{b_1}) - U_S(\pi_{b_0})$ matches the sign of $q_S - 0.5$. Hence the empirically optimal policy in $\Pi_2$ is $\pi_{b_0}$ whenever $q_S < 0.5$.
+where $\Delta_S$ is the average per-example utility gain of $b_1$ over $b_0$ on the source. Hence the optimal constant policy is $\pi_{b_1}$ iff $\Delta_S>0$ and $\pi_{b_0}$ iff $\Delta_S<0$. The raw oracle rate $q_S$ is informative only under additional symmetry assumptions on wrong-budget gaps and cost differences; without those assumptions, it is a diagnostic summary rather than a sufficient condition.
 
 For richer policy families $\Pi$, we use the same observation only as a diagnostic unless additional learning-theoretic assumptions are imposed. Under a monotone loss and a class-imbalance condition that prevents the learner from assigning substantially more $b_1$ mass than is supported by the source labels, a trained router's ability to produce $b_1$ predictions is bounded by the amount of $b_1$ contrast in the training data. If a policy $\hat{\pi}$ minimizes empirical risk on source $S$ with $q_S = \epsilon \approx 0$ and satisfies this imbalance condition, then the fraction of source inputs on which $\hat{\pi}$ outputs $b_1$ is at most $O(\epsilon)$. On new inputs, absent additional target-side or representation-level evidence, the trained policy therefore behaves like $\pi_{b_0}$ up to a contribution proportional to $\epsilon$: for any target environment $e$,
 \begin{equation}
 U_e(\hat{\pi}) \leq U_e(\pi_{b_0}) + O\!\left(\epsilon \cdot \Delta_{\max}\right),
 \end{equation}
-where $\Delta_{\max}$ is the maximum per-example utility range. When $\epsilon \to 0$, this conditional upper bound converges to $U_e(\pi_{b_0})$. This conditional argument is not the formal content of \Cref{prop:source_collapse}; the strict proposition covers only $\Pi_2$. Its role is to explain why $q_S$ is a useful empirical diagnostic for ERM, hidden-state, or neural routers. In our data, $q_{S1} = 0.070$ places \texttt{S1} firmly in the collapsed regime, whereas $q_{S2} = 0.434$ provides sufficient contrast for a non-trivial discriminative policy.
+where $\Delta_{\max}$ is the maximum per-example utility range. When $\epsilon \to 0$, this conditional upper bound converges to $U_e(\pi_{b_0})$. This conditional argument is not the formal content of \Cref{prop:source_collapse}; the strict proposition covers only the constant-policy utility comparison. Its role is to explain why $q_S$ is a useful empirical diagnostic for ERM, hidden-state, or neural routers. In our data, $q_{S1} = 0.070$ flags \texttt{S1} as nearly collapsed, whereas $q_{S2} = 0.434$ provides enough contrast for a non-trivial discriminative policy when combined with the observed utility gaps.
 
 \paragraph{Empirical confirmation with a richer policy family.}
 To probe whether the same warning sign appears beyond the pool-2 case, we trained a logistic-regression router on each of three source configurations (\texttt{S1-only}, \texttt{S2-only}, \texttt{S1+S2}) using four prompt-derived features (length, line count, numeric density, token count) as inputs. Trained on 256 source examples, the router was then evaluated zero-shot on targets \texttt{T1}, \texttt{T2}, \texttt{T5}, and \texttt{T7}. Under \texttt{S1-only} ($q_S=0.070$), the router predicts $b_1$ for $0\%$--$4\%$ of target inputs; the resulting utility gain versus the pool-2 \texttt{always\_b0} baseline is in $[-0.004, 0.000]$, showing near-complete collapse to \texttt{always\_b0} for this logistic-regression probe. Under \texttt{S2-only} ($q_S=0.434$) and \texttt{S1+S2} ($q_S=0.252$), the router predicts $b_1$ for $34\%$--$100\%$ of inputs and does learn a non-trivial discriminative signal (though not uniformly utility-positive, because the router is applied zero-shot on out-of-distribution targets without any target-side calibration). This supports the diagnostic value of source composition beyond pool-2, but it is empirical evidence for this LR router rather than a theorem for arbitrary richer policy classes.
@@ -200,7 +200,7 @@ The calibration rule estimates $\hat{\Delta}_k = \frac{1}{k}\sum_{i=1}^k D_i$ an
 Hence the probability of choosing the wrong side of the target taxonomy decreases exponentially in $k\Delta_e^2$. This is why a very small calibration budget can already help when the target is clearly \texttt{b1}-capture or clearly \texttt{b0}-fallback.
 
 \paragraph{Proof sketch for \Cref{prop:sample_complexity}.}
-The result follows directly from the Hoeffding sign-error bound established above. For the sign error to be $\leq \varepsilon$, we need $\exp(-k\Delta_e^2/(2R^2)) \leq \varepsilon$, giving $k \geq 2R^2 \log(1/\varepsilon)/\Delta_e^2$. The ceiling-distance connection then follows from the bound $|\Delta_e| \leq (1-\alpha_e(b_0)) - \lambda\Delta c$ (from \Cref{prop:ceiling} applied symmetrically): targets far from the ceiling have larger $|\Delta_e|$ and smaller required $k$. Empirically, the correlation between ceiling distance $|d_e|$ and classification error rate at $k=8$ holds across all eight environments, with T7 ($d_e=+0.052$) showing the highest error (38\%) and T2 ($d_e=-0.061$) showing the lowest (0\%).
+The result follows directly from the Hoeffding sign-error bound established above. For the sign error to be $\leq \varepsilon$, we need $\exp(-k\Delta_e^2/(2R^2)) \leq \varepsilon$, giving $k \geq 2R^2 \log(1/\varepsilon)/\Delta_e^2$. The formal driver is the true utility margin $|\Delta_e|$, not a proxy such as oracle-budget rate. The ceiling bound can identify some easy high-accuracy fallback targets, but in the low-accuracy artifacts used here the relevant empirical predictor is the measured margin $\Delta\alpha-\lambda\Delta c$ or, equivalently, the distance from the $\lambda_{\mathrm{flip}}$ boundary.
 
 \paragraph{Sequential stopping interpretation.}
 The sequential variant simply turns fixed-$k$ calibration into adaptive-$k$ calibration. After observing $t$ calibration samples, it computes the empirical margin $\hat{\Delta}_t$ and stops once either the absolute margin exceeds the preset threshold or the empirical confidence $|\hat{\Delta}_t|/\mathrm{SE}(D_{1:t})$ exceeds $1.96$. Easy targets stop near $k_{\min}$; ambiguous targets keep collecting evidence. This is an efficiency refinement of the same two-policy decision rule rather than a separate heavy controller.
@@ -351,14 +351,14 @@ Two generation-side proxies have been explicitly analyzed with the same proxy-bo
 \subsection{Low-accuracy robustness holdout}
 \label{sec:lowacc_holdout}
 
-To stress-test \Cref{rem:two_regimes}'s accuracy-floor mechanism and \Cref{cor:mixture_penalty_lower_bound}'s tightness inside the main-study infrastructure, we collect a four-target low-accuracy holdout using the source-target protocol \texttt{S2}$\rightarrow$\texttt{T4+T6+T7+T8} with 256 pilot examples per environment. \texttt{T4}, \texttt{T6}, and \texttt{T7} reuse the main-study target models; \texttt{T8} adds a weaker Qwen2.5-1.5B backbone specifically to produce a second floor-regime data point under a single smaller model, parallel to our earlier T4-vs-T8 capability-ceiling comparison.
+To stress-test \Cref{rem:two_regimes}'s accuracy-floor mechanism and \Cref{cor:mixture_penalty_lower_bound}'s tightness inside the main-study infrastructure, we collect a four-target low-accuracy holdout using the source-target protocol \texttt{S2}$\rightarrow$\texttt{T4+T6+T7+T8} with 256 pilot examples per environment. \texttt{T4}, \texttt{T6}, and \texttt{T7} reuse the main-study target models; \texttt{T8} adds a weaker Qwen2.5-1.5B backbone specifically to produce a second floor-regime data point under a single smaller model.
 
 The new holdout is pilot-scale and scored under exact-match accuracy; we also re-score the same raw generations under a parser-based loose-accuracy rule that extracts the first numeric answer in the generated text. Both scoring rules leave the two-regime classification and the mixture-penalty tightness conclusions unchanged.
 
 \begin{table}[h]
 \centering
 \small
-\caption{Low-accuracy robustness holdout \texttt{S2}$\rightarrow$\texttt{T4+T6+T7+T8}. Under either accuracy rule, all 5 environments satisfy the general $b_0$-fallback condition $\Delta\alpha \leq \lambda\Delta c$ on the correct side of the boundary, and the mixture-penalty lower bound is attained exactly ($p\delta_c$ matches the observed mixture penalty to four decimal places). The 5 new environments lift the cumulative two-regime classification count from 23/23 to 28/28. The T8 row adds an independent floor-regime instance in which \Cref{prop:ceiling} does \emph{not} apply ($\alpha(b_0)\ll\alpha^*$) but the general $\Delta\alpha\leq\lambda\Delta c$ condition still correctly predicts $b_0$-fallback, isolating Remark 1 as the operative diagnosis.}
+\caption{Low-accuracy robustness holdout \texttt{S2}$\rightarrow$\texttt{T4+T6+T7+T8}. Under either accuracy rule, the observed utility-boundary side is preserved, and the mixture-penalty lower bound is attained exactly ($p\delta_c$ matches the observed mixture penalty to four decimal places). The T8 row adds an independent floor-regime instance in which \Cref{prop:ceiling} does \emph{not} apply ($\alpha(b_0)\ll\alpha^*$) but the general $\Delta\alpha\leq\lambda\Delta c$ accounting matches the observed $b_0$-fallback label, isolating Remark 1 as the operative diagnosis.}
 \label{tab:lowacc_robustness}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{l r r r r r r r l l}
@@ -390,7 +390,7 @@ parser-based loose & \texttt{always\_b0} & 0.250 & 0.1038 & 0.0260 & 0.0260 (1.0
 \end{tabular}
 \end{table}
 
-The T8 row is notable because it cleanly separates \Cref{prop:ceiling} from \Cref{rem:two_regimes}. T8 runs Qwen2.5-1.5B-Instruct on GSM8K and has $\alpha(b_0)=0.004$, far below the theoretical ceiling $\alpha^*=0.923$ implied by its per-environment cost profile. \Cref{prop:ceiling} therefore makes no prediction about T8. It is the general condition $\Delta\alpha\leq\lambda\Delta c$ ($0.019\leq0.077$ exact; $0.012\leq0.077$ loose) that correctly classifies T8 as $b_0$-fallback. T8 is thus the first main-study-protocol environment in which the ceiling is demonstrably inapplicable and the floor mechanism is independently load-bearing.
+The T8 row is notable because it cleanly separates \Cref{prop:ceiling} from \Cref{rem:two_regimes}. T8 runs Qwen2.5-1.5B-Instruct on GSM8K and has $\alpha(b_0)=0.004$, far below the theoretical ceiling $\alpha^*=0.923$ implied by its per-environment cost profile. \Cref{prop:ceiling} therefore makes no prediction about T8. It is the general condition $\Delta\alpha\leq\lambda\Delta c$ ($0.019\leq0.077$ exact; $0.012\leq0.077$ loose) that agrees with T8's observed $b_0$-fallback label. T8 is thus the first main-study-protocol environment in which the ceiling is demonstrably inapplicable and the floor mechanism is independently load-bearing.
 
 \paragraph{Bootstrap robustness of tightness.}
 To verify that the $1.000\times$ tightness is not an artifact of a single data split, we performed a 50-resample paired bootstrap on \texttt{S2}$\rightarrow$\texttt{T4+T6+T7+T8} (seed 20260424, target-subset fraction 0.25 per resample). Of 50 resamples, 31 yielded a non-trivial lower bound $p\delta_c>0$; the remaining 19 had zero lower bound (all-$b_0$-fallback resample) and are excluded from the ratio distribution as non-informative. Among the 31 finite ratios, $30/31$ (96.8\%) lie in $[0.95,1.05]$; the median ratio is $1.000$, the mean is $1.005$, and the bootstrap 95th percentile is $1.035$. The one outlier (ratio $1.142$) corresponds to a resample in which the sole $b_1$-capture target (\texttt{T4}) receives an anomalously wide margin. These results confirm that the lower bound is structurally tight rather than coincidentally exact on the observed split.
@@ -435,8 +435,8 @@ In the floor regime both $b_0$ and $b_1$ generate mostly incorrect answers, so t
 \paragraph{Relation to the proxy-boundary result.}
 \Cref{prop:logprob_floor_failure} is the log-probability specialization of the generic proxy-boundary statement in the paper: when the correlation between $\tilde\Delta_e$ and $\Delta_e$ is not positive, Hoeffding-style sign-error bounds do not apply. \Cref{prop:proxy_failure,prop:proxy_decomposition} identify a structural failure mode for the answer-disagreement proxy in high-divergence $b_0$-fallback environments. \Cref{prop:logprob_floor_failure} identifies a different, and more systematic, failure mode for the log-probability proxy in the floor regime: the proxy has a non-vanishing positive mean that is \emph{uncorrelated} with target type, so no amount of calibration data can recover the correct sign.
 
-\paragraph{Cross-regime extension.}
-\Cref{prop:logprob_floor_failure} is stated for the accuracy-floor regime, where $\alpha_e(b_0),\alpha_e(b_1)\leq\varepsilon$. To check whether the failure extends to the high-accuracy regime, we reuse the raw generations from the main-study environments \texttt{S2} ($\alpha(b_0)=0.375$) and \texttt{T4} ($\alpha(b_0)=0.602$), both well above the floor. The sample-level Pearson correlation between $\Delta\text{LP}$ and $\Delta u$ is $+0.193$ on \texttt{S2} and $-0.184$ on \texttt{T4}---both well below the $|r|>0.4$ threshold that would indicate meaningful proxy discrimination. The \texttt{lp\_proxy} policy correspondingly loses $-0.017$ utility on \texttt{S2} and $-0.012$ on \texttt{T4} relative to \texttt{best\_unified}. While the theoretical mechanism in the high-accuracy regime differs from the entropy-gap argument of \Cref{prop:logprob_floor_failure} (the floor condition no longer applies), the empirical outcome is the same: the log-probability proxy is not an effective target-type detector regardless of accuracy regime. The inadmissibility conclusion should therefore be read as cross-regime rather than floor-regime specific.
+\paragraph{Additional main-artifact check.}
+\Cref{prop:logprob_floor_failure} is stated for the accuracy-floor regime, where $\alpha_e(b_0),\alpha_e(b_1)\leq\varepsilon$. We also check the main-study raw generations for the two positive-side environments \texttt{S2} and \texttt{T4}, whose actual $b_0$ accuracies are low but whose $b_1$ utility gaps are positive. The sample-level Pearson correlation between $\Delta\text{LP}$ and $\Delta u$ is $+0.193$ on \texttt{S2} and $-0.184$ on \texttt{T4}---both well below the $|r|>0.4$ threshold that would indicate meaningful proxy discrimination. The \texttt{lp\_proxy} policy correspondingly loses $-0.017$ utility on \texttt{S2} and $-0.012$ on \texttt{T4} relative to \texttt{best\_unified}. This does not establish a high-accuracy-regime theorem; it shows that the current log-probability statistic is too weak even on the positive side of the main utility-boundary split.
 
 \subsection{Bootstrap significance tables}
 
@@ -525,6 +525,34 @@ mixed & \texttt{b2\_vote\_margin} & -0.087 & 0.116 & -0.008 & -0.019 \\
 \end{tabular}
 }
 \end{table*}
+
+\subsection{Offline target-structure inference stress test}
+\label{sec:tacit_stress_test}
+
+The main text reports simple proxy failures because the paper's deployable method, SASC, uses a few labeled target examples. We also ran a stronger offline stress test inspired by target-aware calibration by inference over traces (TACIT): reconstruct budget-level traces from the available artifacts, aggregate them into environment fingerprints, predict target type in a leave-one-target-out setting, and use unlabeled-looking anchor heuristics to choose a small calibration subset before applying the same two-policy decision.
+
+This experiment is a \emph{go/no-go} check, not a new main method. The current artifacts are aggregate budget traces and fixed-policy rows, not raw semantic answer-transition traces; several useful diagnostics are label-derived and are therefore treated only as upper-bound sanity checks. The target sets are also small and contain only one main-protocol positive \texttt{b1}-capture environment, so leave-one-target prediction is deliberately harsh. A viable label-free claim would need to beat random tiny calibration despite these constraints.
+
+\begin{table*}[h]
+\centering
+\small
+\caption{Offline TACIT-style target-structure inference stress test. Fingerprint accuracy is nearest-centroid leave-one-target target-type prediction over environment fingerprints. Scalar floor uses the accuracy-floor heuristic; oracle sign is the label-derived sign of $\Delta u(b_1-b_0)$ and is not deployable. Active utility compares the best deterministic active-anchor selector at $k=8$ with random-k sampling at $k=8$.}
+\label{tab:tacit_stress_test}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c l}
+\toprule
+Setting & Fingerprint acc. & Scalar floor acc. & Oracle sign acc. & Best active utility & Random-k utility & Decision \\
+\midrule
+mixed main & $0/5$ & $4/5$ & $5/5$ & $-0.086$ (\texttt{margin}) & $-0.078$ & negative \\
+holdout & $0/3$ & $2/3$ & $3/3$ & $-0.107$ (\texttt{cluster}) & $-0.093$ & negative \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+The result is negative on all deployable criteria. Nearest-centroid fingerprints predict the wrong side in every leave-one-target case. The scalar accuracy-floor heuristic correctly identifies most fallback environments but misses the single positive \texttt{b1}-capture target, which is exactly the target type that a useful router must preserve. The oracle $\Delta u$ sign is perfect, confirming that the taxonomy is recoverable from labels, but it is not a label-free signal.
+
+The active-anchor simulation also does not clear the label-efficiency criterion. On the mixed protocol, the best deterministic active selector at $k=8$ reaches utility $-0.086$, below random-k's $-0.078$; on holdout, the best deterministic selector reaches $-0.107$, below random-k's $-0.093$. Lower-confidence-bound risk control reduces some over-escalation cases, but it does so by defaulting too often to \texttt{b0}, which loses recall on \texttt{T4}-like capture targets. Thus the correct conclusion is not that target-structure inference is impossible, but that the current fingerprint and active-anchor features are insufficient. Future attempts should use richer raw answer-transition traces, semantic-equivalence or contradiction features, hidden-state shift features, and more positive \texttt{b1}-capture targets before being promoted beyond an appendix stress test.
 
 \subsection{Selection behavior}
 
@@ -649,6 +677,35 @@ Dataset & Method & Qwen3-8B & Phi-4-mini & Gemma-3-4B \\
 \bottomrule
 \end{tabular}
 }
+\end{table*}
+
+\paragraph{External and adapted baseline scope.}
+\Cref{tab:external_baseline_scope} records which baseline rows are exact
+internal controls, which are external-method adaptations, and which are only
+diagnostic probes. This prevents the broad benchmark and appendix checks from
+overstating reproduction fidelity: the goal is to compare against the closest
+available decision structure under the paper's fixed three-budget artifacts, not
+to claim full reproduction when the original method requires missing traces such
+as per-response reward labels, model-routing arms, or hidden-state training data.
+
+\begin{table*}[p]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Scope of external and adapted baselines. Main-table rows are those whose inputs match the paper's budget-label artifacts. Appendix/boundary rows test nearby external ideas but are not claimed as exact reproductions of the original systems.}
+\label{tab:external_baseline_scope}
+\begin{tabular}{p{0.18\textwidth} p{0.19\textwidth} p{0.23\textwidth} p{0.28\textwidth}}
+\toprule
+Baseline family & Placement & What is reproduced & Boundary of the claim \\
+\midrule
+Fixed budgets and target-only best fixed budget & Main/broad tables & Exact fixed-policy controls over $\{b_0,b_1,b_2\}$; target-only uses the same $k=8$ target split as tiny calibration & Internal controls, not external-method reproductions \\
+BEST-Route-BO1 & Main/broad tables & Match-reference and choose-cheapest decision structure, with $b_0/b_1/b_2$ treated as BO1 budget candidates and $b_2$ as the reference arm & Budget-only adaptation; does not reproduce model routing, best-of-$n$ sampling, or per-response reward/proxy traces \\
+Lewis-Lim log-prob proxy & Appendix/broad diagnostic & Source-trained confidence-style gate using existing mean-token log-probability features & Proxy only; mean-token log-probability is not the original answer-confidence instrumentation and is structurally analyzed as a failure mode in the floor regime \\
+Lewis-Lim answer-confidence CoT (R106/R107) & Appendix/boundary check & Closed-option answer-probability enrichment followed by the same source-target router protocol; R107 runs on the paper-grade Qwen3-8B StrategyQA T12 artifacts & Lewis-Lim-style adaptation; sparse target-side confidence coverage causes frequent fallback to the CoT budget (\texttt{b1}), so it is not a full reproduction of every original confidence-CoT variant \\
+DiffAdapt-style hidden-state probe & Diagnostic only & A single-target representation probe inspired by hidden-state adaptation & Not table-eligible: no official DiffAdapt training recipe, multi-target evaluation, or comparable artifact contract is reproduced \\
+Confidence / Early-stop & Broad appendix table & Internal low-confidence escalation/early-stop controls under the same budget menu & Internal routing family; included to check that the broad result is not caused by omitting simple confidence heuristics \\
+\bottomrule
+\end{tabular}
 \end{table*}
 
 \paragraph{Appendix-only baseline definitions.}
@@ -785,6 +842,74 @@ $k$ & Mean Utility & Std Utility & Mean Regret & Std Regret & Gain vs.\ Unified 
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Appendix-only answer-confidence baseline checks}
+\label{sec:appendix_answer_confidence}
+
+R106 and R107 are included only as boundary checks for confidence-gated CoT
+baselines. They do not replace the paper-grade T12 evidence in
+\Cref{sec:t12_validation}, and they are not used in the main result table. Both
+runs enrich existing Qwen3-8B StrategyQA artifacts with closed-option answer
+probabilities and then rerun the fixed
+\texttt{direct+short}$\rightarrow$\texttt{structured} source-target router
+protocol. This makes the Lewis-Lim-style baseline stronger than the older
+mean-token log-probability proxy, while still keeping the comparison transparent
+because the original artifacts were not generated with the full confidence
+instrumentation of the prior work.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Appendix-only R106 answer-confidence Lewis-Lim check on the Round14 Qwen3-8B StrategyQA full64 target. The answer-confidence gate improves over the legacy log-prob proxy by escalating all target examples to \texttt{b1}, but 62/64 target decisions are missing-confidence fallbacks because closed-option target-side \texttt{b0} confidence coverage is sparse. The result is therefore supporting baseline-boundary evidence, not a main paper claim.}
+\label{tab:r106_answer_confidence}
+\begin{tabular}{l r r r r r}
+\toprule
+Policy & Utility & Regret & Accuracy & Cost & Fallback \\
+\midrule
+Lewis-Lim answer-confidence CoT & $0.157$ & $0.183$ & $0.359$ & $201.9$ & $0.969$ \\
+Always \texttt{b0} & $-0.106$ & $0.447$ & $0.000$ & $106.0$ & $0.000$ \\
+Always \texttt{b1} & $0.157$ & $0.183$ & $0.359$ & $201.9$ & $0.000$ \\
+Always \texttt{b2} & $-0.055$ & $0.396$ & $0.531$ & $586.0$ & $0.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The enriched R106 run scored 141/192 direct rows, 103/192 short-CoT rows, and
+93/192 structured rows after closed-option filtering. On the structured target,
+only 2/64 \texttt{b0} rows had usable answer-probability confidence, so the
+tuned gate selected \texttt{b1} for all 64 target examples.
+
+R107 repeats the same Lewis-Lim-style answer-confidence check on the paper-grade
+R099/T12 Qwen3-8B StrategyQA artifacts with 256 target examples. It is the
+stronger appendix boundary check because it uses the same scale as
+\Cref{sec:t12_validation}. The enriched run scored 575/768 direct rows, 450/768
+short-CoT rows, and 350/768 structured rows. On the structured target, the
+answer-confidence gate selected \texttt{b1} for 253 examples and \texttt{b0} for
+3 examples; 246/256 decisions were missing-confidence fallbacks to \texttt{b1}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Appendix-only R107 answer-confidence Lewis-Lim-style check on the paper-grade R099/T12 Qwen3-8B StrategyQA target ($n=256$). The answer-confidence gate is effectively an \texttt{always\_b1} policy on this target, with a small utility/regret edge from selecting \texttt{b0} on three examples.}
+\label{tab:r107_answer_confidence}
+\begin{tabular}{l r r r r r}
+\toprule
+Policy & Utility & Regret & Accuracy & Cost & Fallback \\
+\midrule
+Lewis-Lim answer-confidence CoT & $0.225$ & $0.169$ & $0.426$ & $200.4$ & $0.961$ \\
+Always \texttt{b0} & $-0.086$ & $0.481$ & $0.020$ & $105.7$ & $0.000$ \\
+Always \texttt{b1} & $0.224$ & $0.171$ & $0.426$ & $201.5$ & $0.000$ \\
+Always \texttt{b2} & $-0.035$ & $0.430$ & $0.551$ & $585.7$ & $0.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Together, R106 and R107 are useful stress tests for the baseline suite: in these
+two StrategyQA boundary checks, the answer-confidence adaptation improves over
+the older log-prob proxy but mostly behaves like \texttt{always\_b1} because of
+missing-confidence fallback. It therefore does not change the paper's main
+conclusion that robust deployment depends on target-side structure and explicit
+calibration rather than a universal source-trained confidence gate.
 
 \subsection{Mixture penalty residuals across all subsets}
 \label{sec:appendix_mp_residuals}

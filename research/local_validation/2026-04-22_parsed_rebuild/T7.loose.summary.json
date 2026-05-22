@@ -1,0 +1,44 @@
+{
+  "environment": "T7",
+  "source_file": "E:/pi0421/research/remote_runs/2026-04-21_pilot_t7_mistral_7b_instruct_v03_vote_l256logprob/remote_2026-04-21_pilot_t7_mistral_7b_instruct_v03_vote_l256logprob.jsonl",
+  "n_examples": 256,
+  "by_budget": {
+    "b0": {
+      "n": 256,
+      "alpha_exact": 0.0,
+      "alpha_loose": 0.0,
+      "utility_exact": -0.1625625,
+      "utility_loose": -0.1625625,
+      "mean_cost": 162.5625
+    },
+    "b1": {
+      "n": 256,
+      "alpha_exact": 0.0703125,
+      "alpha_loose": 0.08203125,
+      "utility_exact": -0.18698046875000002,
+      "utility_loose": -0.17526171875000002,
+      "mean_cost": 257.29296875
+    },
+    "b2": {
+      "n": 256,
+      "alpha_exact": 0.1328125,
+      "alpha_loose": 0.18359375,
+      "utility_exact": -0.508796875,
+      "utility_loose": -0.45801562500000004,
+      "mean_cost": 641.609375
+    }
+  },
+  "delta": {
+    "delta_alpha_loose": 0.08203125,
+    "delta_alpha_exact": 0.0703125,
+    "delta_u_loose": -0.012699218750000019,
+    "delta_u_exact": -0.02441796875000002,
+    "delta_c": 94.73046875,
+    "lambda_delta_c": 0.09473046875
+  },
+  "pool2_label_exact": "b0_fallback",
+  "pool2_label_loose": "target_mixed",
+  "universal_condition_predicts_b0_fallback": true,
+  "observed_b0_fallback_or_mixed": true,
+  "universal_condition_consistent_loose": true
+}

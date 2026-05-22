@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-04-02 10:20:09",
+  "root_dir": "E:\\hf_models",
+  "models": [
+    {
+      "repo_id": "ibm-granite/granite-3.3-8b-instruct",
+      "target_dir": "E:\\hf_models\\granite-3.3-8b-instruct",
+      "started_at": "2026-04-02 10:20:09",
+      "status": "running"
+    }
+  ]
+}

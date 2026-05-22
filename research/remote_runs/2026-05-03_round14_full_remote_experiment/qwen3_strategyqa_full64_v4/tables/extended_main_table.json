@@ -1,0 +1,83 @@
+{
+  "manifest": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/benchmark_manifest.json",
+  "k_shot": 8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cases": {
+    "strategyqa::qwen3_8b": {
+      "Direct": {
+        "utility": -0.106046875,
+        "regret": 0.44675,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Short-CoT": {
+        "utility": 0.157453125,
+        "regret": 0.18325000000000002,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 64.0
+      },
+      "High-Compute": {
+        "utility": -0.05479687499999997,
+        "regret": 0.39549999999999996,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 64.0
+      },
+      "BEST-Route-BO1": {
+        "utility": -0.106046875,
+        "regret": 0.44675,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Difficulty Router": {
+        "utility": -0.106046875,
+        "regret": 0.44675,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Confidence / Early-stop": {
+        "utility": -0.106046875,
+        "regret": 0.44675,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.106046875,
+        "regret": 0.44675,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Target-Only Best Fixed Budget": {
+        "utility": 0.16965892857142856,
+        "regret": 0.18185714285714288,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 56.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": 0.16965892857142856,
+        "regret": 0.18185714285714288,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 56.0
+      }
+    }
+  }
+}

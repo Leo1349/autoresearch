@@ -1,0 +1,4 @@
+protocol,method,policy_pool,confidence_mode,k_max,cases,mean_utility,mean_regret,mean_accuracy,mean_cost,mean_used_k,sign_accuracy,stop_rate,mean_certified_regret_bound,certificate_coverage_rate,over_escalation_rate,under_escalation_rate
+extended_fixed2,CATC empirical_bernstein,fixed2,empirical_bernstein,16,25,0.020644,0.121544,0.203286,182.641762,16.0,0.92,0.0,6.00468,1.0,0.08,0.0
+extended_fixed2,CATC hoeffding,fixed2,hoeffding,16,25,0.020644,0.121544,0.203286,182.641762,16.0,0.92,0.0,1.803685,1.0,0.08,0.0
+extended_fixed2,CATC paired_eb,fixed2,paired_eb,16,25,0.020644,0.121544,0.203286,182.641762,16.0,0.92,0.0,5.840594,1.0,0.08,0.0

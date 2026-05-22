@@ -1,0 +1,345 @@
+\section{Appendix}
+
+\subsection{Environment inventory}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Environment inventory used in the finalized paper-grade package. All environments are evaluated with the same three-budget menu $\{b_0,b_1,b_2\}$ and the same utility definition from \Cref{sec:setup}. The last column reports $\Delta u(b_1-b_0)$, the scalar we use to separate \texttt{b1}-capture targets from \texttt{b0}-fallback targets.}
+\label{tab:env_inventory}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l l l l r r r r}
+\toprule
+Env & Dataset & Shift type & Prompt & Canonical target model & Groups & Oracle $b_0$ & Oracle $b_1$ & $\Delta u(b_1-b_0)$ \\
+\midrule
+S1 & GSM8K & source control & Direct & Meta-Llama-3-8B-Instruct & 256 & 0.891 & 0.070 & -0.015 \\
+S2 & GSM8K & source positive & Short-CoT & Meta-Llama-3-8B-Instruct & 256 & 0.375 & 0.434 & 0.352 \\
+T1 & GSM8K & prompt & Structured-CoT & Meta-Llama-3-8B-Instruct & 256 & 0.891 & 0.043 & -0.057 \\
+T2 & MATH-500 & domain & Direct & Meta-Llama-3-8B-Instruct & 256 & 0.965 & 0.004 & -0.085 \\
+T4 & GSM8K & model target & Direct & Qwen2.5-3B-Instruct & 256 & 0.602 & 0.207 & 0.118 \\
+T5 & GSM8K & model+prompt & Structured-CoT & Qwen2.5-7B-Instruct & 256 & 0.891 & 0.043 & -0.057 \\
+T6 & GSM8K & cross-family model & Direct & Mistral-7B-Instruct-v0.3 & 256 & 0.957 & 0.016 & -0.055 \\
+T7 & GSM8K & cross-family+prompt & Structured-CoT & Mistral-7B-Instruct-v0.3 & 256 & 0.852 & 0.070 & -0.024 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{Theory note: why mixture penalty and small calibration arise}
+
+We use the same utility definition as the main text and write
+\begin{equation}
+U_e(\policy)=\E_{x\sim e}[\utility(x,e,\policy)]
+\end{equation}
+for the expected utility of policy $\policy$ on target environment $e$.
+
+\paragraph{Proof sketch for \Cref{prop:mixture_penalty}.}
+Suppose the target set contains at least two positive-weight environments whose strict maximizers in the candidate family $\Pi$ are different. Let $\policy_{\text{uni}}$ be the best unified policy and $\policy_e^*$ the per-environment maximizer. Since $\policy_{\text{uni}}$ is a single policy, it cannot equal every strict maximizer simultaneously. Therefore at least one positive-weight environment satisfies
+\begin{equation}
+U_e(\policy_e^*) - U_e(\policy_{\text{uni}}) > 0.
+\end{equation}
+Summing these nonnegative gaps over target environments yields
+\begin{equation}
+\sum_e w_e \max_{\policy\in\Pi} U_e(\policy)
+-
+\max_{\policy\in\Pi}\sum_e w_e U_e(\policy)
+> 0,
+\end{equation}
+which is exactly the utility mixture penalty. The result is the familiar non-commutativity of ``max then average'' and ``average then max'' once heterogeneous target optima are present.
+
+\paragraph{Sign-error bound for two-policy calibration.}
+In the paper's minimal calibration pool $\Pi_2=\{\pi_{b0},\pi_{b1}\}$, define the true target-side utility gap
+\begin{equation}
+\Delta_e = U_e(\pi_{b1}) - U_e(\pi_{b0}),
+\end{equation}
+and paired calibration differences
+\begin{equation}
+D_i = \utility(x_i,e,\pi_{b1}) - \utility(x_i,e,\pi_{b0}).
+\end{equation}
+The calibration rule estimates $\hat{\Delta}_k = \frac{1}{k}\sum_{i=1}^k D_i$ and chooses the sign of $\hat{\Delta}_k$. If $D_i\in[-R,R]$ are i.i.d., Hoeffding's inequality gives
+\begin{equation}
+\Pr(\mathrm{sign}(\hat{\Delta}_k)\neq \mathrm{sign}(\Delta_e))
+\le
+\exp\!\left(-\frac{k\Delta_e^2}{2R^2}\right).
+\end{equation}
+Hence the probability of choosing the wrong side of the target taxonomy decreases exponentially in $k\Delta_e^2$. This is why a very small calibration budget can already help when the target is clearly \texttt{b1}-capture or clearly \texttt{b0}-fallback.
+
+\paragraph{Sequential stopping interpretation.}
+The sequential variant simply turns fixed-$k$ calibration into adaptive-$k$ calibration. After observing $t$ calibration samples, it computes the empirical margin $\hat{\Delta}_t$ and stops once either the absolute margin exceeds the preset threshold or the empirical confidence $|\hat{\Delta}_t|/\mathrm{SE}(D_{1:t})$ exceeds $1.96$. Easy targets stop near $k_{\min}$; ambiguous targets keep collecting evidence. This is an efficiency refinement of the same two-policy decision rule rather than a separate heavy controller.
+
+\paragraph{Proxy boundary.}
+When true utility is not observable, calibration can instead use a proxy score $s(x,e,b)$ and proxy gap $\tilde{\Delta}_e=\E[s(x,e,b_1)-s(x,e,b_0)]$. If $\tilde{\Delta}_e$ is positively correlated with $\Delta_e$ and the proxy noise is bounded, proxy calibration can still act as a conservative target-type detector. But this guarantee is directional rather than oracle-level. The paper's negative cost and prompt-complexity results are therefore consistent with the theory: weak proxies can fail even when labeled utility calibration succeeds.
+
+\subsection{Bootstrap significance tables}
+
+\begin{table*}[h]
+\centering
+\small
+\caption{Bootstrap significance summary for the paper's primary claims. Holdout refers to \texttt{S2 $\rightarrow$ T4+T6+T7}; mixed refers to \texttt{S1+S2 $\rightarrow$ T1+T2+T4+T5+T6}. Positive utility gains and regret reductions are better.}
+\label{tab:bootstrap}
+\begin{tabular}{l l r r r r}
+\toprule
+Section & Setting & Mean & CI low & CI high & $p$ \\
+\midrule
+Mixture penalty & holdout utility gap & 0.0255 & 0.0119 & 0.0398 & 0.0003 \\
+Mixture penalty & holdout regret gap & 0.0255 & 0.0122 & 0.0398 & 0.0002 \\
+Mixture penalty & mixed utility gap & 0.0227 & 0.0132 & 0.0327 & 0.0000 \\
+Mixture penalty & mixed regret gap & 0.0227 & 0.0133 & 0.0323 & 0.0000 \\
+Calibration & holdout $k=8$ utility gain & 0.0360 & 0.0319 & 0.0395 & 0.0000 \\
+Calibration & holdout $k=8$ regret reduction & 0.0194 & 0.0151 & 0.0230 & 0.0000 \\
+Calibration & mixed $k=8$ utility gain & 0.0162 & 0.0124 & 0.0196 & 0.0000 \\
+Calibration & mixed $k=8$ regret reduction & 0.0053 & 0.0016 & 0.0087 & 0.0052 \\
+Calibration & holdout $k=32$ utility gain & 0.0421 & 0.0384 & 0.0453 & 0.0000 \\
+Calibration & holdout $k=32$ regret reduction & 0.0232 & 0.0189 & 0.0266 & 0.0000 \\
+Calibration & mixed $k=32$ utility gain & 0.0273 & 0.0253 & 0.0291 & 0.0000 \\
+Calibration & mixed $k=32$ regret reduction & 0.0130 & 0.0109 & 0.0145 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Calibration sweep and pool ablation}
+
+\begin{table*}[h]
+\centering
+\small
+\caption{Structure-aware sequential calibration sweep over 50 seeds. The holdout pool compares against the best target-agnostic choice within $\{\texttt{always\_b0}, \texttt{always\_b1}\}$ on \texttt{T4+T6+T7}; the mixed pool does the same on \texttt{T1+T2+T4+T5+T6}. Sequential settings are $k_{\min}=8$, step size $4$, margin threshold $0.03$, and confidence threshold $1.96$. Gains become stable around $k=8$ and are close to saturation by $k=16$ to $32$.}
+\label{tab:calibration_sweep}
+\begin{tabular}{l r r r r r}
+\toprule
+Setting & $k$ & Utility & Regret & Utility gain & Regret reduction \\
+\midrule
+holdout\_pool2 & 8 & -0.061 & 0.110 & 0.036 & 0.019 \\
+holdout\_pool2 & 16 & -0.059 & 0.109 & 0.038 & 0.020 \\
+holdout\_pool2 & 32 & -0.057 & 0.108 & 0.040 & 0.021 \\
+\midrule
+mixed\_pool2 & 8 & -0.063 & 0.092 & 0.016 & 0.005 \\
+mixed\_pool2 & 16 & -0.063 & 0.093 & 0.017 & 0.005 \\
+mixed\_pool2 & 32 & -0.061 & 0.093 & 0.019 & 0.004 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Pool ablation.}
+In both the held-out and mixed-target analyses, enlarging the policy pool beyond \texttt{pool2} does not produce a stable additional gain. The results are consistent with the view that the main benefit comes from identifying whether a target lies on the conservative \texttt{b0} side or the positive-transfer \texttt{b1} side, rather than from searching over a more complicated pool.
+
+\subsection{Proxy and label-free ablations}
+
+\begin{table*}[h]
+\centering
+\small
+\caption{Proxy ablation at $k=8$ for structure-aware sequential calibration. Utility and negative regret are label-derived upper-bound signals. Negative cost and prompt complexity are the closest label-free proxies in the current artifacts; both fail to match labeled calibration and often underperform the best target-agnostic policy from the same two-policy pool.}
+\label{tab:proxy_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l r r r r}
+\toprule
+Setting & Proxy & Utility & Regret & Utility gain & Regret reduction \\
+\midrule
+holdout & utility & -0.061 & 0.110 & 0.036 & 0.019 \\
+holdout & \texttt{negative\_regret} & -0.061 & 0.110 & 0.036 & 0.019 \\
+holdout & accuracy & -0.078 & 0.127 & 0.019 & 0.003 \\
+holdout & \texttt{best\_enabled\_budget\_correct} & -0.075 & 0.123 & 0.023 & 0.006 \\
+holdout & \texttt{budget\_agreement} & -0.093 & 0.141 & 0.005 & -0.012 \\
+holdout & \texttt{negative\_cost} & -0.100 & 0.149 & -0.002 & -0.019 \\
+holdout & \texttt{prompt\_complexity\_agreement} & -0.107 & 0.155 & -0.009 & -0.026 \\
+holdout & \texttt{b2\_vote\_agreement} & -0.100 & 0.149 & -0.002 & -0.019 \\
+holdout & \texttt{b2\_vote\_margin} & -0.100 & 0.149 & -0.002 & -0.019 \\
+\midrule
+mixed & utility & -0.063 & 0.092 & 0.016 & 0.005 \\
+mixed & \texttt{negative\_regret} & -0.063 & 0.092 & 0.016 & 0.005 \\
+mixed & accuracy & -0.097 & 0.126 & -0.018 & -0.029 \\
+mixed & \texttt{best\_enabled\_budget\_correct} & -0.097 & 0.126 & -0.018 & -0.029 \\
+mixed & \texttt{budget\_agreement} & -0.085 & 0.115 & -0.006 & -0.017 \\
+mixed & \texttt{negative\_cost} & -0.087 & 0.116 & -0.008 & -0.019 \\
+mixed & \texttt{prompt\_complexity\_agreement} & -0.096 & 0.125 & -0.016 & -0.027 \\
+mixed & \texttt{b2\_vote\_agreement} & -0.087 & 0.116 & -0.008 & -0.019 \\
+mixed & \texttt{b2\_vote\_margin} & -0.087 & 0.116 & -0.008 & -0.019 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{Selection behavior}
+
+\begin{table*}[h]
+\centering
+\small
+\caption{Selection behavior for \texttt{pool2} calibration. Frequencies report the fraction of 50 seeds that select \texttt{always\_b0} or \texttt{always\_b1} for each target. These frequencies are consistent with the view that calibration works by tracking target type rather than by approximating a more complex unified router.}
+\label{tab:selection_behavior}
+\begin{tabular}{l r l r r r r}
+\toprule
+Setting & $k$ & Env & Freq.\ $b_0$ & Freq.\ $b_1$ & Oracle policy & Best unified policy \\
+\midrule
+holdout\_pool2 & 8 & T4 & 0.08 & 0.92 & always\_b1 & always\_b1 \\
+holdout\_pool2 & 8 & T6 & 0.94 & 0.06 & always\_b0 & always\_b1 \\
+holdout\_pool2 & 8 & T7 & 0.62 & 0.38 & always\_b0 & always\_b1 \\
+holdout\_pool2 & 32 & T4 & 0.06 & 0.94 & always\_b1 & always\_b1 \\
+holdout\_pool2 & 32 & T6 & 0.98 & 0.02 & always\_b0 & always\_b1 \\
+holdout\_pool2 & 32 & T7 & 0.88 & 0.12 & always\_b0 & always\_b1 \\
+\midrule
+mixed\_pool2 & 8 & T1 & 0.72 & 0.28 & always\_b0 & always\_b0 \\
+mixed\_pool2 & 8 & T2 & 1.00 & 0.00 & always\_b0 & always\_b0 \\
+mixed\_pool2 & 8 & T4 & 0.10 & 0.90 & always\_b1 & always\_b0 \\
+mixed\_pool2 & 8 & T5 & 0.64 & 0.36 & always\_b0 & always\_b0 \\
+mixed\_pool2 & 8 & T6 & 0.94 & 0.06 & always\_b0 & always\_b0 \\
+mixed\_pool2 & 32 & T1 & 0.96 & 0.04 & always\_b0 & always\_b0 \\
+mixed\_pool2 & 32 & T2 & 1.00 & 0.00 & always\_b0 & always\_b0 \\
+mixed\_pool2 & 32 & T4 & 0.02 & 0.98 & always\_b1 & always\_b0 \\
+mixed\_pool2 & 32 & T5 & 0.98 & 0.02 & always\_b0 & always\_b0 \\
+mixed\_pool2 & 32 & T6 & 1.00 & 0.00 & always\_b0 & always\_b0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Broad benchmark extension}
+
+\begin{table*}[h]
+\centering
+\small
+\caption{Broad-benchmark macro averages by model family. Each cell reports `utility / regret`, macro-averaged across \texttt{GSM8K}, \texttt{MATH-500}, \texttt{StrategyQA}, \texttt{CommonsenseQA}, and \texttt{BBH-4}. All broad-benchmark aggregates reported here use the same utility definition, the same three-budget menu, 32 held-out target examples per dataset-model case, and the three completed modern open-weight families: Qwen3-8B, Phi-4-mini, and Gemma-3-4B. The purpose of the table is not to declare a universal winner, but to show that the preferred budget behavior changes materially across model families.}
+\label{tab:broad_macro_by_model}
+\begin{tabular}{lccc}
+\toprule
+Method & Qwen3-8B & Phi-4-mini & Gemma-3-4B \\
+\midrule
+Direct & -0.097 / 0.323 & -0.127 / 0.262 & -0.131 / 0.189 \\
+Short-CoT & 0.076 / 0.151 & -0.035 / 0.170 & -0.058 / 0.116 \\
+High-Compute & -0.215 / 0.441 & -0.254 / 0.390 & -0.411 / 0.469 \\
+Difficulty Router & -0.097 / 0.323 & -0.148 / 0.283 & -0.065 / 0.123 \\
+Confidence / Early-stop & -0.069 / 0.295 & -0.117 / 0.252 & -0.045 / 0.103 \\
+Unified Value Transfer & -0.097 / 0.323 & -0.127 / 0.262 & -0.089 / 0.147 \\
+Ours: Tiny Calibration & 0.085 / 0.150 & -0.043 / 0.182 & -0.052 / 0.111 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Full broad-benchmark main table. Each cell reports `utility / regret / fallback-safe / capture-rate` on the same held-out target splits used for the benchmark evaluation. Every dataset-model case uses the same budget menu, the same utility definition, direct and short-CoT source environments, one structured target environment, and 32 held-out target examples; tiny calibration uses \texttt{pool2}, $k=8$, and seeds 0--9. The suite covers five datasets and three modern open-weight model families. Repeated values for \texttt{Direct}, \texttt{Difficulty Router}, and \texttt{Unified Value Transfer} indicate cases where conservative low-budget routing dominates, not a table-construction error.}
+\label{tab:broad_full}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Dataset & Method & Qwen3-8B & Phi-4-mini & Gemma-3-4B \\
+\midrule
+\multirow{7}{*}{GSM8K}
+& Direct & -0.148 / 0.329 / 1.000 / 0.000 & -0.144 / 0.308 / 1.000 / 0.000 & -0.153 / 0.115 / 1.000 / 0.000 \\
+& Short-CoT & 0.085 / 0.097 / 0.000 / 1.000 & 0.048 / 0.116 / 0.000 / 1.000 & -0.140 / 0.102 / 0.000 / 1.000 \\
+& High-Compute & -0.237 / 0.419 / 0.000 / 1.000 & -0.256 / 0.420 / 0.000 / 1.000 & -0.493 / 0.455 / 0.000 / 1.000 \\
+& Difficulty Router & -0.148 / 0.329 / 1.000 / 0.000 & -0.249 / 0.413 / 0.050 / 0.958 & -0.122 / 0.084 / 0.218 / 1.000 \\
+& Confidence / Early-stop & -0.007 / 0.188 / 0.128 / 0.720 & 0.003 / 0.161 / 0.175 / 0.750 & -0.140 / 0.102 / 0.000 / 1.000 \\
+& Unified Value Transfer & -0.148 / 0.329 / 1.000 / 0.000 & -0.144 / 0.308 / 1.000 / 0.000 & -0.153 / 0.115 / 1.000 / 0.000 \\
+& Ours: Tiny Calibration & 0.098 / 0.093 / 0.000 / 1.000 & 0.044 / 0.116 / 0.000 / 1.000 & -0.144 / 0.109 / 0.200 / 0.800 \\
+\midrule
+\multirow{7}{*}{MATH-500}
+& Direct & -0.029 / 0.142 / 1.000 / 0.000 & -0.152 / 0.085 / 1.000 / 0.000 & -0.159 / 0.036 / 1.000 / 0.000 \\
+& Short-CoT & -0.063 / 0.175 / 0.000 / 1.000 & -0.198 / 0.131 / 0.000 / 1.000 & -0.224 / 0.101 / 0.000 / 1.000 \\
+& High-Compute & -0.384 / 0.497 / 0.000 / 1.000 & -0.519 / 0.453 / 0.000 / 1.000 & -0.592 / 0.469 / 0.000 / 1.000 \\
+& Difficulty Router & -0.029 / 0.142 / 1.000 / 0.000 & -0.152 / 0.085 / 1.000 / 0.000 & -0.159 / 0.036 / 1.000 / 0.000 \\
+& Confidence / Early-stop & -0.029 / 0.142 / 1.000 / 0.000 & -0.207 / 0.141 / 0.071 / 0.875 & -0.159 / 0.036 / 1.000 / 0.000 \\
+& Unified Value Transfer & -0.029 / 0.142 / 1.000 / 0.000 & -0.152 / 0.085 / 1.000 / 0.000 & -0.159 / 0.036 / 1.000 / 0.000 \\
+& Ours: Tiny Calibration & -0.044 / 0.163 / 0.600 / 0.400 & -0.186 / 0.117 / 0.400 / 0.600 & -0.192 / 0.065 / 0.600 / 0.400 \\
+\midrule
+\multirow{7}{*}{StrategyQA}
+& Direct & -0.106 / 0.422 / 1.000 / 0.000 & -0.106 / 0.421 / 1.000 / 0.000 & -0.114 / 0.416 / 1.000 / 0.000 \\
+& Short-CoT & 0.157 / 0.159 / 0.000 / 1.000 & 0.051 / 0.264 / 0.000 / 1.000 & 0.197 / 0.106 / 0.000 / 1.000 \\
+& High-Compute & -0.149 / 0.465 / 0.000 / 1.000 & 0.055 / 0.260 / 0.000 / 1.000 & -0.219 / 0.521 / 0.000 / 1.000 \\
+& Difficulty Router & -0.106 / 0.422 / 1.000 / 0.000 & -0.106 / 0.421 / 1.000 / 0.000 & 0.094 / 0.208 / 0.188 / 0.719 \\
+& Confidence / Early-stop & -0.106 / 0.422 / 1.000 / 0.000 & 0.051 / 0.264 / 0.000 / 1.000 & 0.197 / 0.106 / 0.000 / 1.000 \\
+& Unified Value Transfer & -0.106 / 0.422 / 1.000 / 0.000 & -0.106 / 0.421 / 1.000 / 0.000 & -0.114 / 0.416 / 1.000 / 0.000 \\
+& Ours: Tiny Calibration & 0.170 / 0.159 / 0.000 / 1.000 & -0.002 / 0.326 / 0.300 / 0.700 & 0.194 / 0.106 / 0.000 / 1.000 \\
+\midrule
+\multirow{7}{*}{CommonsenseQA}
+& Direct & -0.113 / 0.255 / 1.000 / 0.000 & -0.129 / 0.187 / 1.000 / 0.000 & -0.137 / 0.022 / 1.000 / 0.000 \\
+& Short-CoT & -0.053 / 0.195 / 0.000 / 1.000 & -0.161 / 0.219 / 0.000 / 1.000 & -0.217 / 0.103 / 0.000 / 1.000 \\
+& High-Compute & -0.265 / 0.407 / 0.000 / 1.000 & -0.328 / 0.386 / 0.000 / 1.000 & -0.601 / 0.487 / 0.000 / 1.000 \\
+& Difficulty Router & -0.113 / 0.255 / 1.000 / 0.000 & -0.129 / 0.187 / 1.000 / 0.000 & -0.217 / 0.103 / 0.000 / 1.000 \\
+& Confidence / Early-stop & -0.113 / 0.255 / 1.000 / 0.000 & -0.328 / 0.386 / 0.000 / 1.000 & -0.217 / 0.103 / 0.000 / 1.000 \\
+& Unified Value Transfer & -0.113 / 0.255 / 1.000 / 0.000 & -0.129 / 0.187 / 1.000 / 0.000 & -0.137 / 0.022 / 1.000 / 0.000 \\
+& Ours: Tiny Calibration & -0.068 / 0.212 / 0.200 / 0.800 & -0.141 / 0.204 / 0.700 / 0.300 & -0.146 / 0.033 / 0.900 / 0.100 \\
+\midrule
+\multirow{7}{*}{BBH-4}
+& Direct & -0.089 / 0.469 / 1.000 / 0.000 & -0.102 / 0.310 / 1.000 / 0.000 & -0.093 / 0.356 / 1.000 / 0.000 \\
+& Short-CoT & 0.253 / 0.127 / 0.000 / 1.000 & 0.086 / 0.122 / 0.000 / 1.000 & 0.092 / 0.170 / 0.000 / 1.000 \\
+& High-Compute & -0.038 / 0.417 / 0.000 / 1.000 & -0.221 / 0.429 / 0.000 / 1.000 & -0.151 / 0.414 / 0.000 / 1.000 \\
+& Difficulty Router & -0.089 / 0.469 / 1.000 / 0.000 & -0.102 / 0.310 / 1.000 / 0.000 & 0.078 / 0.184 / 0.000 / 0.966 \\
+& Confidence / Early-stop & -0.089 / 0.469 / 1.000 / 0.000 & -0.102 / 0.310 / 1.000 / 0.000 & 0.092 / 0.170 / 0.000 / 1.000 \\
+& Unified Value Transfer & -0.089 / 0.469 / 1.000 / 0.000 & -0.102 / 0.310 / 1.000 / 0.000 & 0.116 / 0.146 / 0.343 / 0.862 \\
+& Ours: Tiny Calibration & 0.267 / 0.124 / 0.000 / 1.000 & 0.072 / 0.146 / 0.100 / 0.900 & 0.028 / 0.243 / 0.300 / 0.700 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Broad-benchmark auxiliary baselines. These are the internal appendix-only policy families evaluated on the same five datasets and three modern open-weight models. Each cell reports `utility / regret / fallback-safe / capture-rate`. The table is not used to claim a new overall winner; it is included to show that the main paper story is not an artifact of omitting internal routing variants.}
+\label{tab:broad_aux}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Dataset & Method & Qwen3-8B & Phi-4-mini & Gemma-3-4B \\
+\midrule
+\multirow{6}{*}{GSM8K}
+& Prompt Rule & 0.085 / 0.097 / 0.000 / 1.000 & 0.048 / 0.116 / 0.000 / 1.000 & -0.140 / 0.102 / 0.000 / 1.000 \\
+& Delta Ridge & -0.148 / 0.329 / 1.000 / 0.000 & 0.048 / 0.116 / 0.000 / 1.000 & -0.140 / 0.102 / 0.000 / 1.000 \\
+& Delta Threshold & -0.148 / 0.329 / 1.000 / 0.000 & 0.048 / 0.116 / 0.000 / 1.000 & -0.140 / 0.102 / 0.000 / 1.000 \\
+& Source-Aware Two-Stage & -0.148 / 0.329 / 1.000 / 0.000 & 0.012 / 0.151 / 0.475 / 0.583 & -0.112 / 0.074 / 0.491 / 0.778 \\
+& Value Ridge & -0.148 / 0.329 / 1.000 / 0.000 & -0.043 / 0.207 / 0.000 / 1.000 & -0.140 / 0.102 / 0.000 / 1.000 \\
+& Value+Risk Fallback & -0.148 / 0.329 / 1.000 / 0.000 & -0.134 / 0.297 / 0.475 / 0.333 & -0.140 / 0.102 / 0.000 / 1.000 \\
+\midrule
+\multirow{6}{*}{MATH-500}
+& Prompt Rule & -0.063 / 0.175 / 0.000 / 1.000 & -0.198 / 0.131 / 0.000 / 1.000 & -0.224 / 0.101 / 0.000 / 1.000 \\
+& Delta Ridge & -0.029 / 0.142 / 1.000 / 0.000 & -0.155 / 0.088 / 0.500 / 0.875 & -0.171 / 0.048 / 0.885 / 0.333 \\
+& Delta Threshold & -0.029 / 0.142 / 1.000 / 0.000 & -0.148 / 0.081 / 0.875 / 0.125 & -0.162 / 0.039 / 0.984 / 0.333 \\
+& Source-Aware Two-Stage & -0.029 / 0.142 / 1.000 / 0.000 & -0.152 / 0.085 / 1.000 / 0.000 & -0.159 / 0.036 / 1.000 / 0.000 \\
+& Value Ridge & -0.029 / 0.142 / 1.000 / 0.000 & -0.148 / 0.082 / 0.750 / 0.625 & -0.174 / 0.051 / 0.836 / 0.000 \\
+& Value+Risk Fallback & -0.029 / 0.142 / 1.000 / 0.000 & -0.153 / 0.087 / 0.982 / 0.000 & -0.163 / 0.041 / 0.951 / 0.000 \\
+\midrule
+\multirow{6}{*}{StrategyQA}
+& Prompt Rule & 0.157 / 0.159 / 0.000 / 1.000 & 0.051 / 0.264 / 0.000 / 1.000 & 0.197 / 0.106 / 0.000 / 1.000 \\
+& Delta Ridge & -0.106 / 0.422 / 1.000 / 0.000 & 0.051 / 0.264 / 0.000 / 1.000 & 0.197 / 0.106 / 0.000 / 1.000 \\
+& Delta Threshold & -0.108 / 0.424 / 0.966 / 0.000 & 0.051 / 0.264 / 0.000 / 1.000 & 0.197 / 0.106 / 0.000 / 1.000 \\
+& Source-Aware Two-Stage & -0.106 / 0.422 / 1.000 / 0.000 & -0.106 / 0.421 / 1.000 / 0.000 & -0.114 / 0.416 / 1.000 / 0.000 \\
+& Value Ridge & -0.115 / 0.431 / 0.793 / 0.000 & 0.054 / 0.262 / 0.103 / 0.971 & 0.198 / 0.104 / 0.031 / 1.000 \\
+& Value+Risk Fallback & -0.108 / 0.424 / 0.966 / 0.000 & -0.008 / 0.324 / 0.414 / 0.543 & 0.201 / 0.101 / 0.062 / 0.969 \\
+\midrule
+\multirow{6}{*}{CommonsenseQA}
+& Prompt Rule & -0.053 / 0.195 / 0.000 / 1.000 & -0.161 / 0.219 / 0.000 / 1.000 & -0.217 / 0.103 / 0.000 / 1.000 \\
+& Delta Ridge & -0.113 / 0.255 / 1.000 / 0.000 & -0.161 / 0.219 / 0.000 / 1.000 & -0.217 / 0.103 / 0.000 / 1.000 \\
+& Delta Threshold & -0.113 / 0.255 / 1.000 / 0.000 & -0.161 / 0.219 / 0.000 / 1.000 & -0.217 / 0.103 / 0.000 / 1.000 \\
+& Source-Aware Two-Stage & -0.113 / 0.255 / 1.000 / 0.000 & -0.129 / 0.187 / 1.000 / 0.000 & -0.137 / 0.022 / 1.000 / 0.000 \\
+& Value Ridge & -0.113 / 0.255 / 1.000 / 0.000 & -0.160 / 0.218 / 0.000 / 0.950 & -0.217 / 0.103 / 0.000 / 1.000 \\
+& Value+Risk Fallback & -0.113 / 0.255 / 1.000 / 0.000 & -0.160 / 0.218 / 0.000 / 0.950 & -0.217 / 0.103 / 0.000 / 1.000 \\
+\midrule
+\multirow{6}{*}{BBH-4}
+& Prompt Rule & 0.253 / 0.127 / 0.000 / 1.000 & 0.086 / 0.122 / 0.000 / 1.000 & 0.092 / 0.170 / 0.000 / 1.000 \\
+& Delta Ridge & -0.089 / 0.469 / 1.000 / 0.000 & -0.115 / 0.323 / 0.725 / 0.000 & 0.092 / 0.170 / 0.000 / 1.000 \\
+& Delta Threshold & -0.089 / 0.469 / 1.000 / 0.000 & -0.112 / 0.320 / 0.800 / 0.000 & 0.092 / 0.170 / 0.000 / 1.000 \\
+& Source-Aware Two-Stage & -0.089 / 0.469 / 1.000 / 0.000 & -0.102 / 0.310 / 1.000 / 0.000 & 0.116 / 0.146 / 0.343 / 0.862 \\
+& Value Ridge & -0.089 / 0.469 / 1.000 / 0.000 & -0.091 / 0.299 / 0.650 / 0.208 & 0.086 / 0.176 / 0.000 / 1.000 \\
+& Value+Risk Fallback & -0.089 / 0.469 / 1.000 / 0.000 & -0.106 / 0.314 / 0.925 / 0.000 & 0.086 / 0.176 / 0.000 / 1.000 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{Extended figure captions}
+
+\paragraph{Figure~\ref{fig:source_composition}.}
+This figure should be read as a ranking of where transferable signal comes from, not as a claim that one source configuration dominates all others by a large margin. The robust statement is that \texttt{S1-only} is weak, \texttt{S2} carries the useful \texttt{b1} signal, and mixed sources help only when they preserve that signal.
+
+\paragraph{Figure~\ref{fig:target_taxonomy}.}
+The taxonomy is operational: we define a target by its observed budget preference rather than by semantic labels alone. This is why \texttt{T4} and \texttt{T6/T7} can all involve model changes yet still fall into different compute regimes.
+
+\paragraph{Figure~\ref{fig:mixture_penalty}.}
+The mixture penalty is the paper's central diagnosis. A non-zero penalty means that even the best unified transfer policy pays a measurable cost because the target set is heterogeneous in budget preference.
+
+\paragraph{Figure~\ref{fig:kshot_calibration}.}
+This sweep is intentionally small-scale. The point is not to approach the oracle with more target data, but to show that a tiny amount of target evidence already recovers much of the loss from target-agnostic transfer.
+
+\paragraph{Figure~\ref{fig:selection_behavior}.}
+Selection frequencies provide the paper's main ``why it works'' explanation. Calibration improves because it flips the true \texttt{b1}-capture target while leaving conservative targets on the \texttt{b0} side.

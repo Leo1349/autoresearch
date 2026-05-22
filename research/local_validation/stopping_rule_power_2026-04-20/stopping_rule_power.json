@@ -1,0 +1,91 @@
+{
+  "mu": 0.118,
+  "sigma": 0.412,
+  "snr": 0.28640776699029125,
+  "margin_threshold": 0.03,
+  "z_threshold": 1.645,
+  "confidence_threshold": 1.96,
+  "n_trials": 1000,
+  "theoretical_n_star": 129,
+  "results": [
+    {
+      "k": 4,
+      "margin_power": 0.662,
+      "z_power": 0.137,
+      "conf_power": 0.156
+    },
+    {
+      "k": 8,
+      "margin_power": 0.722,
+      "z_power": 0.202,
+      "conf_power": 0.173
+    },
+    {
+      "k": 12,
+      "margin_power": 0.785,
+      "z_power": 0.274,
+      "conf_power": 0.214
+    },
+    {
+      "k": 16,
+      "margin_power": 0.798,
+      "z_power": 0.297,
+      "conf_power": 0.224
+    },
+    {
+      "k": 20,
+      "margin_power": 0.843,
+      "z_power": 0.371,
+      "conf_power": 0.276
+    },
+    {
+      "k": 24,
+      "margin_power": 0.849,
+      "z_power": 0.41,
+      "conf_power": 0.307
+    },
+    {
+      "k": 32,
+      "margin_power": 0.897,
+      "z_power": 0.498,
+      "conf_power": 0.384
+    }
+  ],
+  "analytical": [
+    {
+      "k": 4,
+      "margin_power_analytical": 0.6654,
+      "z_power_analytical": 0.1418
+    },
+    {
+      "k": 8,
+      "margin_power_analytical": 0.7271,
+      "z_power_analytical": 0.2019
+    },
+    {
+      "k": 12,
+      "margin_power_analytical": 0.7703,
+      "z_power_analytical": 0.2569
+    },
+    {
+      "k": 16,
+      "margin_power_analytical": 0.8035,
+      "z_power_analytical": 0.3088
+    },
+    {
+      "k": 20,
+      "margin_power_analytical": 0.8303,
+      "z_power_analytical": 0.3579
+    },
+    {
+      "k": 24,
+      "margin_power_analytical": 0.8523,
+      "z_power_analytical": 0.4044
+    },
+    {
+      "k": 32,
+      "margin_power_analytical": 0.8865,
+      "z_power_analytical": 0.4901
+    }
+  ]
+}

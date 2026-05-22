@@ -1,0 +1,59 @@
+{
+  "protocol": "S2 -> T4+T6+T7+T8",
+  "target_environments": [
+    "T4",
+    "T6",
+    "T7",
+    "T8"
+  ],
+  "b1_capture_environments": [
+    "T4"
+  ],
+  "p_b1_capture": 0.25,
+  "best_unified_policy": "always_b0",
+  "best_unified_utility": -0.10969726562500003,
+  "best_unified_regret": 0.078775390625,
+  "oracle_split_utility": -0.10620605468750004,
+  "oracle_split_regret": 0.0752841796875,
+  "mixture_penalty_utility": 0.003491210937499989,
+  "mixture_penalty_regret": 0.0034912109375000028,
+  "delta_c_min": 0.01396484374999997,
+  "delta_f_min": 0.024417968749999797,
+  "lower_bound": 0.0034912109374999924,
+  "bound_formula": "p*delta_c = 0.250*0.0140",
+  "bound_tightness_ratio": 0.999999999999999,
+  "per_environment": {
+    "T4": {
+      "always_b0_utility": -0.10476953125000005,
+      "always_b1_utility": -0.09080468750000008,
+      "always_b0_regret": 0.14153125,
+      "always_b1_regret": 0.12756640625,
+      "delta_u_b1_minus_b0": 0.01396484374999997,
+      "oracle_policy": "always_b1"
+    },
+    "T6": {
+      "always_b0_utility": -0.06392187499999993,
+      "always_b1_utility": -0.11898046874999998,
+      "always_b0_regret": 0.028671875,
+      "always_b1_regret": 0.08373046875000006,
+      "delta_u_b1_minus_b0": -0.05505859375000005,
+      "oracle_policy": "always_b0"
+    },
+    "T7": {
+      "always_b0_utility": -0.1625625000000001,
+      "always_b1_utility": -0.1869804687499999,
+      "always_b0_regret": 0.10703515624999999,
+      "always_b1_regret": 0.13145312499999987,
+      "delta_u_b1_minus_b0": -0.024417968749999797,
+      "oracle_policy": "always_b0"
+    },
+    "T8": {
+      "always_b0_utility": -0.10753515625000004,
+      "always_b1_utility": -0.16500781250000002,
+      "always_b0_regret": 0.03786328125,
+      "always_b1_regret": 0.09533593750000005,
+      "delta_u_b1_minus_b0": -0.057472656249999976,
+      "oracle_policy": "always_b0"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "stamp": "2026-03-31_141044_extended_bench",
+  "models": [
+    "phi35_mini"
+  ],
+  "datasets": [
+    "gsm8k",
+    "math500",
+    "strategyqa",
+    "commonsenseqa",
+    "bbh4"
+  ],
+  "cases": [],
+  "skipped_models": [
+    {
+      "model_alias": "phi35_mini",
+      "model_name": "microsoft/Phi-3.5-mini-instruct",
+      "reason": "remote suite did not complete cleanly"
+    }
+  ]
+}

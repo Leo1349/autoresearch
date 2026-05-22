@@ -1,0 +1,22 @@
+{
+  "timestamp": 1776769460.4714122,
+  "phase": "done",
+  "session_name": "e2b_t9_qwen25_05b_instruct_vote_l256e2b",
+  "session_running": false,
+  "remote_log_exists": true,
+  "remote_jsonl_exists": true,
+  "gpu_status": "",
+  "remote_log_tail": "",
+  "local_run_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\paper_improvement\\2026-04-21_e2b_t9_qwen25_05b_instruct_vote_l256e2b",
+  "remote_log_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_pilot_t9_qwen25_05b_instruct_vote_l256e2b.log",
+  "remote_jsonl_path": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/remote_pilot_t9_qwen25_05b_instruct_vote_l256e2b.jsonl",
+  "downloaded": true,
+  "analyzed": true,
+  "shutdown_requested": true,
+  "shutdown_confirmed": true,
+  "notes": [
+    "Exact labels: E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\paper_improvement\\2026-04-21_e2b_t9_qwen25_05b_instruct_vote_l256e2b\\remote_pilot_t9_qwen25_05b_instruct_vote_l256e2b.labels.jsonl",
+    "Loose summary: E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\paper_improvement\\2026-04-21_e2b_t9_qwen25_05b_instruct_vote_l256e2b\\loose_analysis\\t9.loose.summary.json",
+    "Loose report: E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\paper_improvement\\2026-04-21_e2b_t9_qwen25_05b_instruct_vote_l256e2b\\loose_analysis\\t9.candidate_report.md"
+  ]
+}

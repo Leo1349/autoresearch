@@ -1,0 +1,16 @@
+﻿{
+    "repo_id":  "google/gemma-3-4b-it",
+    "files":  [
+                  {
+                      "finished_at":  "2026-04-02 16:03:02",
+                      "status":  "failed",
+                      "error":  "curl exit code 22",
+                      "filename":  "model-00001-of-00002.safetensors",
+                      "started_at":  "2026-04-02 16:02:12"
+                  }
+              ],
+    "transport":  "curl",
+    "output_dir":  "E:\\hf_models\\gemma-3-4b-it",
+    "endpoint":  "https://hf-mirror.com",
+    "started_at":  "2026-04-02 16:02:12"
+}

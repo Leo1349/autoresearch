@@ -1,0 +1,584 @@
+{
+  "source_composition": {
+    "target_signatures": {
+      "T1+T2+T4+T5": {
+        "settings": {
+          "S1+S2": {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 512,
+            "utility": {
+              "mean": -0.06462500000000002,
+              "ci_low": -0.0923927734375,
+              "ci_high": -0.034732421875
+            },
+            "regret": {
+              "mean": 0.109177734375,
+              "ci_low": 0.09232587890625002,
+              "ci_high": 0.126715380859375
+            }
+          },
+          "S1-only": {
+            "policy": "always_b0",
+            "count": 512,
+            "utility": {
+              "mean": -0.072126953125,
+              "ci_low": -0.09296098632812501,
+              "ci_high": -0.049812255859375
+            },
+            "regret": {
+              "mean": 0.11667968750000002,
+              "ci_low": 0.093736279296875,
+              "ci_high": 0.141559033203125
+            }
+          },
+          "S2-only": {
+            "policy": "delta_support_guard_b0_b1",
+            "count": 512,
+            "utility": {
+              "mean": -0.06462500000000002,
+              "ci_low": -0.092922314453125,
+              "ci_high": -0.035025146484375005
+            },
+            "regret": {
+              "mean": 0.109177734375,
+              "ci_low": 0.092191015625,
+              "ci_high": 0.126851708984375
+            }
+          }
+        },
+        "comparisons": {
+          "S2-only_vs_S1-only": {
+            "count": 512,
+            "utility_delta": {
+              "mean": 0.007501953125000002,
+              "ci_low": -0.011357568359374999,
+              "ci_high": 0.027953271484375
+            },
+            "utility_pvalue": 0.455977201139943,
+            "regret_reduction": {
+              "mean": 0.007501953125000002,
+              "ci_low": -0.011336035156249997,
+              "ci_high": 0.028130908203125
+            },
+            "regret_pvalue": 0.4568271586420679
+          },
+          "S2-only_vs_S1+S2": {
+            "count": 512,
+            "utility_delta": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "utility_pvalue": 1.0,
+            "regret_reduction": {
+              "mean": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "regret_pvalue": 1.0
+          }
+        }
+      },
+      "T4": {
+        "settings": {
+          "S1+S2": {
+            "policy": "always_b1",
+            "count": 256,
+            "utility": {
+              "mean": 0.013652343749999993,
+              "ci_low": -0.036890722656250007,
+              "ci_high": 0.06670703124999994
+            },
+            "regret": {
+              "mean": 0.1752421875,
+              "ci_low": 0.14836328125000003,
+              "ci_high": 0.20298066406250004
+            }
+          },
+          "S1-only": {
+            "policy": "always_b1",
+            "count": 256,
+            "utility": {
+              "mean": 0.013652343749999993,
+              "ci_low": -0.038586523437500006,
+              "ci_high": 0.06582031249999999
+            },
+            "regret": {
+              "mean": 0.1752421875,
+              "ci_low": 0.14891386718750002,
+              "ci_high": 0.20339072265625005
+            }
+          },
+          "S2-only": {
+            "policy": "delta_threshold_b0_b1",
+            "count": 256,
+            "utility": {
+              "mean": 0.014402343749999992,
+              "ci_low": -0.035954980468749995,
+              "ci_high": 0.06639072265624998
+            },
+            "regret": {
+              "mean": 0.1744921875,
+              "ci_low": 0.14806611328125,
+              "ci_high": 0.202036328125
+            }
+          }
+        },
+        "comparisons": {
+          "S2-only_vs_S1-only": {
+            "count": 256,
+            "utility_delta": {
+              "mean": 0.0007499999999999999,
+              "ci_low": 0.0,
+              "ci_high": 0.001875
+            },
+            "utility_pvalue": 0.5017249137543123,
+            "regret_reduction": {
+              "mean": 0.0007499999999999998,
+              "ci_low": 0.0,
+              "ci_high": 0.0018749999999999995
+            },
+            "regret_pvalue": 0.4967751612419379
+          },
+          "S2-only_vs_S1+S2": {
+            "count": 256,
+            "utility_delta": {
+              "mean": 0.0007499999999999999,
+              "ci_low": 0.0,
+              "ci_high": 0.001875
+            },
+            "utility_pvalue": 0.4998750062496875,
+            "regret_reduction": {
+              "mean": 0.0007499999999999998,
+              "ci_low": 0.0,
+              "ci_high": 0.0018749999999999995
+            },
+            "regret_pvalue": 0.503924803759812
+          }
+        }
+      }
+    }
+  },
+  "mixture_penalty": {
+    "holdout": {
+      "label": "holdout",
+      "best_unified_policy": "delta_support_guard_b0_b1",
+      "per_environment_oracle_policy": {
+        "T4": "delta_threshold_b0_b1",
+        "T6": "always_b0",
+        "T7": "group_robust_value_risk_fallback"
+      },
+      "count": 640,
+      "unified": {
+        "utility": {
+          "mean": -0.0751578125,
+          "ci_low": -0.09824765625,
+          "ci_high": -0.05123375000000002
+        },
+        "regret": {
+          "mean": 0.12644531250000002,
+          "ci_low": 0.10997964843750001,
+          "ci_high": 0.1439000390625
+        },
+        "reported_metrics": {
+          "mean_utility": -0.0751578125,
+          "mean_regret": 0.1264453125
+        }
+      },
+      "oracle_split": {
+        "utility": {
+          "mean": -0.0468203125,
+          "ci_low": -0.0723772265625,
+          "ci_high": -0.020635390625000007
+        },
+        "regret": {
+          "mean": 0.0981078125,
+          "ci_low": 0.083607578125,
+          "ci_high": 0.113311171875
+        }
+      },
+      "utility_gap": {
+        "mean": 0.028337499999999998,
+        "ci_low": 0.014394570312499999,
+        "ci_high": 0.043506484375,
+        "pvalue": 9.99950002499875e-05
+      },
+      "regret_gap": {
+        "mean": 0.028337499999999998,
+        "ci_low": 0.014526562500000001,
+        "ci_high": 0.042822304687499986,
+        "pvalue": 0.00014999250037498125
+      }
+    },
+    "mixed": {
+      "label": "mixed",
+      "best_unified_policy": "source_composition_two_stage_b0_b1",
+      "per_environment_oracle_policy": {
+        "T1": "always_b0",
+        "T2": "always_b0",
+        "T4": "always_b1",
+        "T5": "always_b0",
+        "T6": "always_b0"
+      },
+      "count": 640,
+      "unified": {
+        "utility": {
+          "mean": -0.06872968750000001,
+          "ci_low": -0.093109453125,
+          "ci_high": -0.04385976562500002
+        },
+        "regret": {
+          "mean": 0.09857968749999999,
+          "ci_low": 0.0847967578125,
+          "ci_high": 0.11290656249999999
+        },
+        "reported_metrics": {
+          "mean_utility": -0.0687296875,
+          "mean_regret": 0.0985796875
+        }
+      },
+      "oracle_split": {
+        "utility": {
+          "mean": -0.045728125,
+          "ci_low": -0.06870996093750001,
+          "ci_high": -0.021436210937500044
+        },
+        "regret": {
+          "mean": 0.075578125,
+          "ci_low": 0.0603091015625,
+          "ci_high": 0.0914125390625
+        }
+      },
+      "utility_gap": {
+        "mean": 0.0230015625,
+        "ci_low": 0.0084696484375,
+        "ci_high": 0.0367096484375,
+        "pvalue": 0.0009499525023748813
+      },
+      "regret_gap": {
+        "mean": 0.0230015625,
+        "ci_low": 0.008925664062500003,
+        "ci_high": 0.0369925,
+        "pvalue": 0.0010999450027498626
+      }
+    }
+  },
+  "calibration": {
+    "holdout_pool2": {
+      "label": "holdout_pool2",
+      "best_unified_policy": "always_b1",
+      "best_unified_mean_utility": -0.07634375000000002,
+      "best_unified_mean_regret": 0.12763125,
+      "ks": {
+        "2": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.07662870662460569,
+            "ci_low": -0.09089354100946373,
+            "ci_high": -0.06240393927444796
+          },
+          "mean_regret": {
+            "mean": 0.12817902208201892,
+            "ci_low": 0.11403186119873816,
+            "ci_high": 0.1423845425867508
+          },
+          "utility_gain_vs_unified": {
+            "mean": -0.0002849566246056701,
+            "ci_low": -0.014530863564668763,
+            "ci_high": 0.01395938880126184,
+            "pvalue": 0.8538073096345182
+          },
+          "regret_reduction_vs_unified": {
+            "mean": -0.0005477720820189269,
+            "ci_low": -0.014747996845425873,
+            "ci_high": 0.013647022870662462,
+            "pvalue": 0.7571621418929053
+          }
+        },
+        "4": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.0658468152866242,
+            "ci_low": -0.07810375000000001,
+            "ci_high": -0.054932149681528666
+          },
+          "mean_regret": {
+            "mean": 0.11681544585987261,
+            "ci_low": 0.10510489251592356,
+            "ci_high": 0.12949601910828026
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.010496934713375808,
+            "ci_low": -0.0017163375796178221,
+            "ci_high": 0.021103662420382172,
+            "pvalue": 0.1717914104294785
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.010815804140127387,
+            "ci_low": -0.0020435907643312186,
+            "ci_high": 0.0225652428343949,
+            "pvalue": 0.1717914104294785
+          }
+        },
+        "8": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.056064123376623386,
+            "ci_low": -0.061006185064935076,
+            "ci_high": -0.052853238636363646
+          },
+          "mean_regret": {
+            "mean": 0.10760698051948052,
+            "ci_low": 0.10474159902597402,
+            "ci_high": 0.11220381493506495
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.020279626623376637,
+            "ci_low": 0.01542865259740261,
+            "ci_high": 0.02346017857142858,
+            "pvalue": 0.00199990000499975
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.020024269480519476,
+            "ci_low": 0.015327008928571419,
+            "ci_high": 0.02291428571428571,
+            "pvalue": 0.0020998950052497373
+          }
+        },
+        "16": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.05501114864864866,
+            "ci_low": -0.06043433277027027,
+            "ci_high": -0.0515636570945946
+          },
+          "mean_regret": {
+            "mean": 0.10817820945945947,
+            "ci_low": 0.10528067989864864,
+            "ci_high": 0.11255075168918918
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.02133260135135136,
+            "ci_low": 0.015909408783783798,
+            "ci_high": 0.024818940033783793,
+            "pvalue": 0.0033498325083745812
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.019453040540540544,
+            "ci_low": 0.014954370777027036,
+            "ci_high": 0.02233838260135135,
+            "pvalue": 0.0023998800059997
+          }
+        },
+        "24": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.052767605633802825,
+            "ci_low": -0.05795672535211268,
+            "ci_high": -0.04877153169014085
+          },
+          "mean_regret": {
+            "mean": 0.1082429577464789,
+            "ci_low": 0.10560176056338029,
+            "ci_high": 0.11203224031690143
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.023576144366197194,
+            "ci_low": 0.01843705545774649,
+            "ci_high": 0.027569176936619727,
+            "pvalue": 0.002449877506124694
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.01938829225352113,
+            "ci_low": 0.015589273767605633,
+            "ci_high": 0.0220215801056338,
+            "pvalue": 0.0023998800059997
+          }
+        },
+        "32": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.05443180147058825,
+            "ci_low": -0.06012977941176471,
+            "ci_high": -0.04982166819852941
+          },
+          "mean_regret": {
+            "mean": 0.10883639705882353,
+            "ci_low": 0.10604519761029411,
+            "ci_high": 0.11281388327205882
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.021911948529411772,
+            "ci_low": 0.016130450367647067,
+            "ci_high": 0.02647770220588236,
+            "pvalue": 0.002449877506124694
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.018794852941176467,
+            "ci_low": 0.014774816176470588,
+            "ci_high": 0.021625739889705883,
+            "pvalue": 0.0026498675066246686
+          }
+        }
+      }
+    },
+    "mixed_pool2": {
+      "label": "mixed_pool2",
+      "best_unified_policy": "always_b0",
+      "best_unified_mean_utility": -0.068753125,
+      "best_unified_mean_regret": 0.098603125,
+      "ks": {
+        "2": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.06346079365079366,
+            "ci_low": -0.06972439682539683,
+            "ci_high": -0.05696028968253969
+          },
+          "mean_regret": {
+            "mean": 0.09351555555555555,
+            "ci_low": 0.08645241269841268,
+            "ci_high": 0.10023711111111111
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.0052923313492063435,
+            "ci_low": -0.000830295634920642,
+            "ci_high": 0.011773942460317455,
+            "pvalue": 0.2040897955102245
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.005087569444444448,
+            "ci_low": -0.0017987797619047606,
+            "ci_high": 0.012150426587301593,
+            "pvalue": 0.24993750312484375
+          }
+        },
+        "4": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.06420935483870968,
+            "ci_low": -0.07236614112903228,
+            "ci_high": -0.0562740685483871
+          },
+          "mean_regret": {
+            "mean": 0.09455983870967742,
+            "ci_low": 0.08642516129032259,
+            "ci_high": 0.10297790322580644
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.004543770161290315,
+            "ci_low": -0.0034269838709677504,
+            "ci_high": 0.012686302419354834,
+            "pvalue": 0.31418429078546073
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.004043286290322581,
+            "ci_low": -0.004182681451612901,
+            "ci_high": 0.012110866935483869,
+            "pvalue": 0.3925303734813259
+          }
+        },
+        "8": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.05417283333333334,
+            "ci_low": -0.0599475625,
+            "ci_high": -0.048665325
+          },
+          "mean_regret": {
+            "mean": 0.085253,
+            "ci_low": 0.07980272083333333,
+            "ci_high": 0.09089549999999999
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.014580291666666662,
+            "ci_low": 0.00884785833333333,
+            "ci_high": 0.02024235833333333,
+            "pvalue": 0.0018999050047497626
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.013350125000000001,
+            "ci_low": 0.007591949999999998,
+            "ci_high": 0.018797408333333335,
+            "pvalue": 0.004049797510124494
+          }
+        },
+        "16": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.05476017857142858,
+            "ci_low": -0.06362296875000001,
+            "ci_high": -0.04693458482142858
+          },
+          "mean_regret": {
+            "mean": 0.08596999999999999,
+            "ci_low": 0.07781024107142857,
+            "ci_high": 0.09596260267857143
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.013992946428571424,
+            "ci_low": 0.005229651785714278,
+            "ci_high": 0.02177815178571428,
+            "pvalue": 0.01774911254437278
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.012633125,
+            "ci_low": 0.0024251026785714344,
+            "ci_high": 0.02067873660714285,
+            "pvalue": 0.03829808509574521
+          }
+        },
+        "24": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.0483375,
+            "ci_low": -0.05457316346153846,
+            "ci_high": -0.04229440384615386
+          },
+          "mean_regret": {
+            "mean": 0.07950788461538462,
+            "ci_low": 0.07670622596153848,
+            "ci_high": 0.08265421153846154
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.020415624999999996,
+            "ci_low": 0.014287538461538457,
+            "ci_high": 0.026391649038461536,
+            "pvalue": 0.0016499175041247937
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.019095240384615388,
+            "ci_low": 0.016016716346153845,
+            "ci_high": 0.021872692307692305,
+            "pvalue": 0.0022998850057497125
+          }
+        },
+        "32": {
+          "num_seeds": 10,
+          "mean_utility": {
+            "mean": -0.046697083333333333,
+            "ci_low": -0.053340140625000004,
+            "ci_high": -0.041004052083333346
+          },
+          "mean_regret": {
+            "mean": 0.07841916666666668,
+            "ci_low": 0.07569290104166668,
+            "ci_high": 0.08122562500000001
+          },
+          "utility_gain_vs_unified": {
+            "mean": 0.022056041666666665,
+            "ci_low": 0.015441802083333327,
+            "ci_high": 0.027875687499999996,
+            "pvalue": 0.0015999200039998
+          },
+          "regret_reduction_vs_unified": {
+            "mean": 0.020183958333333328,
+            "ci_low": 0.017428520833333332,
+            "ci_high": 0.022959046874999993,
+            "pvalue": 0.0014999250037498126
+          }
+        }
+      }
+    }
+  }
+}

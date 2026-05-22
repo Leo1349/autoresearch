@@ -1,0 +1,179 @@
+{
+  "title": "Mixed-Target Small-Pool Selection Behavior",
+  "behavior": {
+    "8": {
+      "T1": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 0.8,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 8,
+            "frequency": 0.8
+          },
+          {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 2,
+            "frequency": 0.2
+          }
+        ]
+      },
+      "T2": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 0.9,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 9,
+            "frequency": 0.9
+          },
+          {
+            "policy": "always_b1",
+            "count": 1,
+            "frequency": 0.1
+          }
+        ]
+      },
+      "T4": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b1",
+        "dominant_frequency": 0.5,
+        "policy_rows": [
+          {
+            "policy": "always_b1",
+            "count": 5,
+            "frequency": 0.5
+          },
+          {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 4,
+            "frequency": 0.4
+          },
+          {
+            "policy": "always_b0",
+            "count": 1,
+            "frequency": 0.1
+          }
+        ]
+      },
+      "T5": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 0.8,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 8,
+            "frequency": 0.8
+          },
+          {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 2,
+            "frequency": 0.2
+          }
+        ]
+      },
+      "T6": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 0.9,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 9,
+            "frequency": 0.9
+          },
+          {
+            "policy": "always_b1",
+            "count": 1,
+            "frequency": 0.1
+          }
+        ]
+      }
+    },
+    "32": {
+      "T1": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 0.6,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 6,
+            "frequency": 0.6
+          },
+          {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 4,
+            "frequency": 0.4
+          }
+        ]
+      },
+      "T2": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 1.0,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 10,
+            "frequency": 1.0
+          }
+        ]
+      },
+      "T4": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b1",
+        "dominant_frequency": 0.9,
+        "policy_rows": [
+          {
+            "policy": "always_b1",
+            "count": 9,
+            "frequency": 0.9
+          },
+          {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 1,
+            "frequency": 0.1
+          }
+        ]
+      },
+      "T5": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 0.8,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 8,
+            "frequency": 0.8
+          },
+          {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 2,
+            "frequency": 0.2
+          }
+        ]
+      },
+      "T6": {
+        "total_seeds": 10,
+        "dominant_policy": "always_b0",
+        "dominant_frequency": 0.9,
+        "policy_rows": [
+          {
+            "policy": "always_b0",
+            "count": 9,
+            "frequency": 0.9
+          },
+          {
+            "policy": "source_composition_two_stage_b0_b1",
+            "count": 1,
+            "frequency": 0.1
+          }
+        ]
+      }
+    }
+  }
+}

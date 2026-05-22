@@ -1,0 +1,62 @@
+{
+  "manifest": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_113931_extended_bench\\benchmark_manifest.json",
+  "k_shot": 8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cases": {
+    "strategyqa::qwen25_7b": {
+      "Direct": {
+        "utility": -0.106046875,
+        "regret": 0.23621875,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Short-CoT": {
+        "utility": -0.01153125000000001,
+        "regret": 0.141703125,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 64.0
+      },
+      "High-Compute": {
+        "utility": -0.30479687499999997,
+        "regret": 0.43496874999999996,
+        "fallback_safe": 0.0,
+        "capture_rate": 1.0,
+        "count": 64.0
+      },
+      "Difficulty Router": {
+        "utility": -0.106046875,
+        "regret": 0.23621875,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Unified Value Transfer": {
+        "utility": -0.106046875,
+        "regret": 0.23621875,
+        "fallback_safe": 1.0,
+        "capture_rate": 0.0,
+        "count": 64.0
+      },
+      "Ours: Tiny Calibration": {
+        "utility": -0.03211428571428572,
+        "regret": 0.16198928571428572,
+        "fallback_safe": 0.2,
+        "capture_rate": 0.8,
+        "count": 56.0
+      }
+    }
+  }
+}

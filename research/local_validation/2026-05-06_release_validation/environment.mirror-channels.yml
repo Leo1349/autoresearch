@@ -1,0 +1,36 @@
+﻿name: eco-thinker
+channels:
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/pytorch
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/nvidia
+  - https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge
+dependencies:
+  # Match the known remote base image: Python 3.10 on Ubuntu 22.04 / CUDA 11.8.
+  - python=3.10
+  - pip=24.0
+
+  # Core analysis and local artifact generation.
+  - numpy=1.26.4
+  - scipy=1.11.4
+  - scikit-learn=1.4.2
+  - pandas=2.2.2
+  - matplotlib=3.8.4
+  - pyyaml=6.0.2
+  - tqdm=4.66.4
+
+  # Optional GPU runtime for remote experiments.
+  - pytorch=2.3.1
+  - pytorch-cuda=11.8
+
+  - pip:
+      # Hugging Face / lm-eval stack used by eco_thinker.models and eco_thinker.tasks.
+      - transformers==4.41.2
+      - datasets==2.19.2
+      - accelerate==0.30.1
+      - huggingface-hub==0.23.4
+      - safetensors==0.4.3
+      - sentencepiece==0.2.0
+      - protobuf==4.25.3
+      - lm-eval==0.4.3
+
+      # Local validation and smoke-test tooling.
+      - pytest==8.2.2

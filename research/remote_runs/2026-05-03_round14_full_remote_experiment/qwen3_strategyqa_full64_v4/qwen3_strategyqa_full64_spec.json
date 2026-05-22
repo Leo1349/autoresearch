@@ -1,0 +1,32 @@
+{
+  "paper_target_model": "Qwen/Qwen3-8B",
+  "jobs": [
+    {
+      "name": "strategyqa_direct",
+      "task": "eco_strategyqa_direct",
+      "environment": "BENCH::strategyqa::qwen3_8b::direct",
+      "limit": 64,
+      "offset": 0,
+      "output_path": "research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/direct.jsonl",
+      "run_note": "round14_full_qwen3_strategyqa_direct"
+    },
+    {
+      "name": "strategyqa_short",
+      "task": "eco_strategyqa_short_cot",
+      "environment": "BENCH::strategyqa::qwen3_8b::short",
+      "limit": 64,
+      "offset": 0,
+      "output_path": "research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/short.jsonl",
+      "run_note": "round14_full_qwen3_strategyqa_short"
+    },
+    {
+      "name": "strategyqa_structured",
+      "task": "eco_strategyqa_structured_cot",
+      "environment": "BENCH::strategyqa::qwen3_8b::structured",
+      "limit": 64,
+      "offset": 0,
+      "output_path": "research/remote_runs/2026-05-03_round14_full_remote_experiment/qwen3_strategyqa_full64_v4/raw/qwen3_8b/strategyqa/structured.jsonl",
+      "run_note": "round14_full_qwen3_strategyqa_structured"
+    }
+  ]
+}

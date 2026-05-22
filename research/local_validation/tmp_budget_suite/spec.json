@@ -1,0 +1,23 @@
+{
+  "paper_target_model": "sshleifer/tiny-gpt2",
+  "jobs": [
+    {
+      "name": "strategyqa:direct",
+      "task": "eco_strategyqa_direct",
+      "environment": "BENCH::strategyqa::tiny::direct",
+      "output_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\tmp_budget_suite\\direct.jsonl",
+      "limit": 1,
+      "offset": 0,
+      "run_note": "tmp suite direct"
+    },
+    {
+      "name": "strategyqa:short",
+      "task": "eco_strategyqa_short_cot",
+      "environment": "BENCH::strategyqa::tiny::short",
+      "output_path": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\tmp_budget_suite\\short.jsonl",
+      "limit": 1,
+      "offset": 0,
+      "run_note": "tmp suite short"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-04-02 14:25:08",
+  "root_dir": "E:\\hf_models",
+  "models": [
+    {
+      "repo_id": "google/gemma-3-4b-it",
+      "target_dir": "E:\\hf_models\\gemma-3-4b-it",
+      "started_at": "2026-04-02 14:25:08",
+      "status": "running"
+    }
+  ]
+}

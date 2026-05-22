@@ -1,0 +1,127 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Experimental setup}
+
+Our finalized evaluation package uses GSM8K for source, prompt-shift, and most model-shift environments, and MATH-500 for the domain-shift target. All main environments in the paper-grade package are balanced to 256 examples. We report mean utility and mean regret over the evaluated examples in each protocol, and we attach bootstrap confidence intervals and paired tests to the paper's central comparisons.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Main summary of the two paper-grade protocols. ``Unified'' is the best single target-agnostic policy chosen once for the whole target set from the policy family used in our source-target transfer experiments. ``Oracle split'' is the target-wise oracle over that same candidate set. SASC denotes structure-aware sequential calibration over only $\{\texttt{always\_b0}, \texttt{always\_b1}\}$ with $k=8$ target calibration examples, so its comparison class is the best target-agnostic choice from that same tiny pool, not the entire unified-router family.}
+\label{tab:main_summary}
+\begin{tabular}{llcc}
+\toprule
+Protocol & Method & Utility & Regret \\
+\midrule
+\multirow{3}{*}{Holdout}
+& Best unified & -0.079 & 0.128 \\
+& Oracle split & -0.054 & 0.103 \\
+& SASC ($k=8$) & -0.061 & 0.110 \\
+\midrule
+\multirow{3}{*}{Mixed}
+& Best unified & -0.076 & 0.104 \\
+& Oracle split & -0.054 & 0.082 \\
+& SASC ($k=8$) & -0.063 & 0.092 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Source composition determines whether transfer-ready signal exists}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{../figures/paper_structure_aware_sequential_v2_2026-04-13/fig_source_composition.pdf}
+    \caption{Source composition matters for transfer. On the mixed-target set \texttt{T1+T2+T4+T5}, \texttt{S1-only} is the weakest source setting, while \texttt{S2-only} and \texttt{S1+S2} retain the useful \texttt{b1} signal needed for transfer.}
+    \label{fig:source_composition}
+\end{figure}
+
+\Cref{fig:source_composition} shows that source composition is not a nuisance variable; it changes whether transfer-ready compute signal is preserved. On the mixed target set \texttt{T1+T2+T4+T5}, the best unified policy trained from \texttt{S1+S2} achieves utility/regret $-0.071/0.102$, compared with $-0.079/0.110$ for \texttt{S2-only} and $-0.084/0.115$ for \texttt{S1-only}. The robust pattern is the ranking: \texttt{S1-only} is consistently the weakest source condition, while source configurations that retain \texttt{S2} are substantially more competitive.
+
+The per-target view explains this pattern. Both \texttt{S2-only} and \texttt{S1+S2} preserve the ability to capture the positive-transfer target \texttt{T4}, whereas \texttt{S1-only} collapses toward the conservative side and leaves a much larger utility gap to the environment oracle. At the same time, the bootstrap comparisons are not strong enough to justify a blanket ``\texttt{S2-only} beats every mixture'' claim. The correct interpretation is narrower and more useful: source composition matters because it determines whether the transferable \texttt{b1} signal is present at all.
+
+\subsection{Targets split into \texttt{b1}-capture and \texttt{b0}-fallback regimes}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{../figures/paper_structure_aware_sequential_v2_2026-04-13/fig_target_taxonomy.pdf}
+    \caption{Target taxonomy under shift. Only \texttt{T4} exhibits positive $\Delta u(b_1-b_0)$ and behaves as a stable \texttt{b1}-capture target. The remaining targets fall on the conservative \texttt{b0}-fallback side.}
+    \label{fig:target_taxonomy}
+\end{figure}
+
+\Cref{fig:target_taxonomy} converts heterogeneous target behavior into a simple diagnostic: compare $\Delta u(b_1-b_0)$ across environments. Only \texttt{T4} has positive $\Delta u$, with $\Delta u=+0.118$. Every other target falls on the conservative side: \texttt{T1} and \texttt{T5} are at $-0.057$, \texttt{T2} is at $-0.085$, \texttt{T6} is at $-0.055$, and \texttt{T7} remains negative at $-0.024$. This is the paper's operational taxonomy: one stable \texttt{b1}-capture target and a broader \texttt{b0}-fallback family.
+
+The taxonomy is also consistent with the calibration analysis. Inside the tiny pool $\{\texttt{always\_b0}, \texttt{always\_b1}\}$, \texttt{T4} is the only target whose oracle policy is \texttt{always\_b1}; all other targets prefer \texttt{always\_b0}. The seed-level selection frequencies mirror the same split. For example, with $k=32$ calibration examples, \texttt{T4} selects \texttt{always\_b1} in 94\% of seeds, while \texttt{T6} selects \texttt{always\_b0} in 98\% of seeds.
+
+\subsection{Unified transfer pays a statistically significant mixture penalty}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{../figures/paper_structure_aware_sequential_v2_2026-04-13/fig_mixture_penalty.pdf}
+    \caption{Unified policies pay a measurable mixture penalty on heterogeneous targets. The gap appears both on the held-out protocol and on the broader mixed-target protocol, and remains significant under bootstrap and paired tests.}
+    \label{fig:mixture_penalty}
+\end{figure}
+
+Once target heterogeneity is explicit, unified transfer incurs a measurable cost. On the held-out protocol \texttt{S2 $\rightarrow$ T4+T6+T7}, the target-wise oracle split improves over the best unified policy by $0.026$ utility and $0.026$ regret, with 95\% bootstrap confidence intervals $[0.012, 0.040]$ for both and paired $p<0.001$. On the mixed-target protocol \texttt{S1+S2 $\rightarrow$ T1+T2+T4+T5+T6}, the utility and regret gaps are both $0.023$, again with tight confidence intervals and $p\approx 0.001$ or smaller.
+
+These penalties are the paper's strongest evidence that unified transfer is structurally brittle under heterogeneous shift. The issue is not simply that the best unified controller is weak. Instead, one policy cannot simultaneously exploit the positive-transfer behavior of \texttt{T4} while staying conservative on targets such as \texttt{T6} and \texttt{T7}. The mixture penalty therefore quantifies the cost of treating heterogeneous targets as one compute regime.
+
+\subsection{Tiny calibration beats target-agnostic transfer from the same tiny pool}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{../figures/paper_structure_aware_sequential_v2_2026-04-13/fig_kshot_calibration_sweep.pdf}
+    \caption{Tiny target calibration beats target-agnostic transfer from the same tiny pool. Selecting between only \texttt{always\_b0} and \texttt{always\_b1} with a small calibration budget already recovers most of the loss caused by using one fixed policy for all targets.}
+    \label{fig:kshot_calibration}
+\end{figure}
+
+We now replace the search for a stronger zero-shot router with a deliberately tiny adaptation step. The policy pool is just $\{\texttt{always\_b0}, \texttt{always\_b1}\}$, and the method chooses between them using $k$ calibration examples from the new target. The appropriate baseline is therefore the best target-agnostic choice from this same tiny pool, not the strongest learned policy from the full router family.
+
+Even under this restricted comparison, structure-aware sequential calibration is effective. On the held-out protocol, the best target-agnostic policy inside \texttt{pool2} is \texttt{always\_b1}. The labeled utility variant improves utility by $0.036$ and reduces regret by $0.019$ already at $k=8$, both with $p<0.001$. At $k=32$, the gains increase to $0.042$ in utility and $0.023$ in regret. On the mixed-target protocol, the best target-agnostic choice within the same two-policy pool is \texttt{always\_b0}; calibration still improves utility by $0.016$ at $k=8$ and by $0.027$ at $k=32$, while also reducing regret.
+
+Two details matter for interpretation. First, the gains stabilize early: the curves become reliable around $k=8$ and are close to saturated by $k=24$ to $32$. Second, larger policy pools do not buy much more. The appendix shows that \texttt{pool3} and \texttt{smallpool} do not consistently outperform \texttt{pool2}. The key benefit comes from detecting which side of the target taxonomy a new target lies on, not from adding more policies.
+
+\subsection{Why the method works: calibration tracks target type}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{../figures/paper_structure_aware_sequential_v2_2026-04-13/fig_selection_behavior.pdf}
+    \caption{Selection behavior tracks target type. Calibration flips \texttt{T4} toward \texttt{always\_b1}, while keeping the remaining targets on the conservative \texttt{always\_b0} side.}
+    \label{fig:selection_behavior}
+\end{figure}
+
+\Cref{fig:selection_behavior} provides the paper's main ``why it works'' explanation. Calibration does not uncover a hidden complex routing rule. It mostly infers which side of the target taxonomy the new target belongs to. On the held-out protocol, \texttt{T4} is selected as \texttt{always\_b1} in 92\% of seeds at $k=8$ and 94\% at $k=32$, while \texttt{T6} and \texttt{T7} remain mostly on \texttt{always\_b0}. On the mixed-target protocol, the same pattern persists: only \texttt{T4} consistently flips toward the \texttt{b1} side, whereas \texttt{T1/T2/T5/T6} stay conservative.
+
+These observations support the paper's main argument. Once source composition and target taxonomy are made explicit, shift-robust test-time compute is not mainly a search for a universally better controller. It is a structure-aware transfer problem, and very small target-side calibration is enough to exploit that structure.
+
+\subsection{Proxy ablations expose the boundary of label-free deployment}
+
+The preceding calibration result uses labeled target feedback through utility or negative regret. We therefore run proxy ablations to separate what the structure-aware procedure can do with reliable target feedback from what can currently be done without labels. Utility and negative-regret signals coincide in our two-policy pool and recover the main result: at $k=8$, they reach $-0.061/0.110$ utility/regret on the held-out protocol and $-0.063/0.092$ on the mixed-target protocol. These are best interpreted as labeled upper-bound analyses rather than as a fully label-free deployment method.
+
+The truly label-free proxies are much weaker. A cost-only proxy, which resembles token-saving objectives, over-selects the conservative budget and hurts regret: it reaches only $-0.100/0.149$ on the held-out protocol and $-0.087/0.116$ on the mixed-target protocol. The prompt-complexity proxy uses only observable prompt length, line count, and digit density, but it also fails to recover the target taxonomy: at $k=8$, it obtains $-0.107/0.155$ on holdout and $-0.096/0.125$ on mixed targets, worse than the best target-agnostic choice in the same pool. We also tested stronger generation-side weak feedback by back-filling \texttt{b2} vote-agreement and vote-margin statistics from the underlying raw runs. These self-consistency-style proxies collapse to the same failure mode, effectively selecting \texttt{always\_b0} everywhere and reaching only $-0.100/0.149$ on holdout and $-0.087/0.116$ on mixed targets. This negative result is important for the paper's scope. It shows that our current method is paper-ready as a small labeled calibration mechanism and as a structural diagnosis, while fully label-free deployment will require stronger target descriptors such as calibrated confidence, log-probability margins, verifier scores, or richer self-consistency statistics than simple vote concentration.
+
+\subsection{External validation on broader datasets and model families}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Broad benchmark summary across fifteen dataset-model cases from GSM8K, MATH-500, StrategyQA, CommonsenseQA, and BBH-4 using three modern open-weight models, Qwen3-8B, Phi-4-mini, and Gemma-3-4B. Values are macro-averages of case-level metrics. Tiny calibration has the best macro utility, while \texttt{Short-CoT} has the lowest macro regret.}
+\label{tab:broad_benchmark_summary}
+\begin{tabular}{lcccc}
+\toprule
+Method & Utility & Regret & Fallback-Safe & Capture-Rate \\
+\midrule
+Direct & -0.118 & 0.258 & 1.000 & 0.000 \\
+Short-CoT & -0.006 & \textbf{0.146} & 0.000 & 1.000 \\
+High-Compute & -0.293 & 0.433 & 0.000 & 1.000 \\
+Difficulty Router & -0.103 & 0.243 & 0.697 & 0.310 \\
+Confidence / Early-stop & -0.077 & 0.217 & 0.425 & 0.556 \\
+Unified Value Transfer & -0.104 & 0.244 & 0.956 & 0.058 \\
+\textbf{Ours: Tiny Calibration} & \textbf{-0.003} & 0.148 & 0.287 & 0.713 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We treat the broad benchmark as an external validation suite rather than a replacement for the paper's core protocols. It uses smaller per-case target splits (32 examples), a simpler within-dataset construction, and case-level macro averages, so the numbers are not meant to be compared directly with the protocol-level tables above. The question is narrower: does the same structural pattern survive once prompts, datasets, and modern open-weight models vary under a lighter protocol? Across fifteen dataset-model cases, \Cref{tab:broad_benchmark_summary} shows a deliberately non-leaderboard result. Tiny calibration has the best macro utility ($-0.003$), but \texttt{Short-CoT} has slightly lower macro regret ($0.146$ versus $0.148$). Both are far better than high-compute and target-agnostic transfer baselines, but neither is a universal winner.
+
+The case-level winners make this point explicit. On Qwen3-8B, tiny calibration wins \texttt{GSM8K}, \texttt{StrategyQA}, and \texttt{BBH-4}; \texttt{Direct} wins \texttt{MATH-500}; and \texttt{Short-CoT} wins \texttt{CommonsenseQA}. On Phi-4-mini, the winners are \texttt{Short-CoT} on \texttt{GSM8K} and \texttt{BBH-4}, \texttt{Direct} on \texttt{MATH-500} and \texttt{CommonsenseQA}, and \texttt{High-Compute} on \texttt{StrategyQA}. Gemma-3-4B changes the pattern again: \texttt{Difficulty Router} wins \texttt{GSM8K}, \texttt{Direct} wins \texttt{MATH-500} and \texttt{CommonsenseQA}, \texttt{Short-CoT} wins \texttt{StrategyQA}, and \texttt{Unified Value Transfer} wins \texttt{BBH-4}. The correct takeaway is therefore not that tiny calibration wins every broad-benchmark case, but that target-agnostic transfer remains brittle and that a tiny amount of target evidence remains competitive under heterogeneous model-family shift.

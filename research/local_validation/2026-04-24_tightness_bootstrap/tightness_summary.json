@@ -1,0 +1,42 @@
+{
+  "input_jsonl": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\paper_improvement\\2026-04-21_remote_sync\\2026-04-21_phase23_analysis\\source_target_holdout\\source_target_predictions.jsonl",
+  "n_bootstrap": 50,
+  "seed": 20260424,
+  "envs": [
+    "T4",
+    "T6",
+    "T7",
+    "T8"
+  ],
+  "b1_capture": [
+    "T4"
+  ],
+  "p_b1_capture": 0.25,
+  "baseline": {
+    "empirical_penalty": 0.0034912109375000167,
+    "lower_bound": 0.0034912109374999993,
+    "delta_c": 0.013964843749999997,
+    "tightness_ratio": 1.0000000000000049,
+    "best_unified_policy": "always_b0"
+  },
+  "bootstrap_tightness_ratio": {
+    "mean": 1.0045751317889458,
+    "median": 1.0000000000000004,
+    "std": 0.02547325572973384,
+    "min": 0.999999999999991,
+    "max": 1.1418290854572695,
+    "p2_5": 0.9999999999999966,
+    "p97_5": 1.0354572713643353,
+    "frac_in_0_95_to_1_05": 0.967741935483871,
+    "n_finite": 31,
+    "n_nonfinite": 19
+  },
+  "bootstrap_empirical_penalty": {
+    "mean": 0.003100117187500003,
+    "std": 0.0034799122536710993
+  },
+  "bootstrap_lower_bound": {
+    "mean": 0.0030816406250000006,
+    "std": 0.0034588014679606035
+  }
+}

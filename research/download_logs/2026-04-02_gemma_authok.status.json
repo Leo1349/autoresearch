@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-04-02 10:40:12",
+  "root_dir": "E:\\hf_models",
+  "models": [
+    {
+      "repo_id": "google/gemma-3-4b-it",
+      "target_dir": "E:\\hf_models\\gemma-3-4b-it",
+      "started_at": "2026-04-02 10:40:12",
+      "status": "failed",
+      "error": "GatedRepoError('403 Client Error. (Request ID: Root=1-69cdd70e-6cbacc7f52a3f94303402d47;7fd09967-3b06-4096-9a30-4409037edaad)\\n\\nCannot access gated repo for url https://huggingface.co/google/gemma-3-4b-it/resolve/093f9f388b31de276ce2de164bdc2081324b9767/.gitattributes.\\nAccess to model google/gemma-3-4b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/gemma-3-4b-it to ask for access.')",
+      "finished_at": "2026-04-02 10:40:14"
+    }
+  ]
+}

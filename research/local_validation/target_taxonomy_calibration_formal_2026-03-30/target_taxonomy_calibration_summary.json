@@ -1,0 +1,473 @@
+{
+  "title": "Target Taxonomy and Calibration Formal Analysis",
+  "taxonomy": [
+    {
+      "environment": "T1",
+      "shift_type": "prompt",
+      "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "prompt_template": "Structured-CoT",
+      "domain": "GSM8K",
+      "oracle_pool2_policy": "always_b0",
+      "oracle_pool2_utility": -0.14024999999999996,
+      "oracle_pool2_regret": 0.07487499999999998,
+      "taxonomy_source": "mixed_pool2",
+      "target_type": "conservative-failure / prompt / b0-fallback",
+      "selection_k8": {
+        "always_b0": 0.9,
+        "always_b1": 0.1
+      },
+      "utility_gain_k8": -0.007176666666666692,
+      "regret_reduction_k8": -0.007151666666666681,
+      "selection_k32": {
+        "always_b0": 0.9,
+        "always_b1": 0.1
+      },
+      "utility_gain_k32": -0.009446874999999966,
+      "regret_reduction_k32": -0.0092
+    },
+    {
+      "environment": "T2",
+      "shift_type": "domain",
+      "model": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "prompt_template": "Direct",
+      "domain": "MATH-500",
+      "oracle_pool2_policy": "always_b0",
+      "oracle_pool2_utility": 0.09624218750000003,
+      "oracle_pool2_regret": 0.01925,
+      "taxonomy_source": "mixed_pool2",
+      "target_type": "conservative-failure / domain / b0-fallback",
+      "selection_k8": {
+        "always_b0": 0.9,
+        "always_b1": 0.1
+      },
+      "utility_gain_k8": -0.00750468750000001,
+      "regret_reduction_k8": -0.009345833333333341,
+      "selection_k32": {
+        "always_b0": 1.0
+      },
+      "utility_gain_k32": -0.010978645833333384,
+      "regret_reduction_k32": 0.0011416666666666693
+    },
+    {
+      "environment": "T4",
+      "shift_type": "model",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "prompt_template": "Direct",
+      "domain": "GSM8K",
+      "oracle_pool2_policy": "always_b1",
+      "oracle_pool2_utility": 0.013652343750000002,
+      "oracle_pool2_regret": 0.17524218749999967,
+      "taxonomy_source": "holdout_pool2",
+      "target_type": "positive-transfer / model-shift / b1-capture",
+      "selection_k8": {
+        "always_b1": 1.0
+      },
+      "utility_gain_k8": -0.0010874243951613047,
+      "regret_reduction_k8": -0.0002473286290323451,
+      "selection_k32": {
+        "always_b1": 1.0
+      },
+      "utility_gain_k32": -0.005405468750000019,
+      "regret_reduction_k32": -0.0008421875000000911
+    },
+    {
+      "environment": "T5",
+      "shift_type": "model+prompt",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "prompt_template": "Structured-CoT",
+      "domain": "GSM8K",
+      "oracle_pool2_policy": "always_b0",
+      "oracle_pool2_utility": -0.14024999999999996,
+      "oracle_pool2_regret": 0.07487499999999998,
+      "taxonomy_source": "mixed_pool2",
+      "target_type": "conservative-failure / compositional / b0-fallback",
+      "selection_k8": {
+        "always_b0": 0.8,
+        "always_b1": 0.2
+      },
+      "utility_gain_k8": -0.013875000000000054,
+      "regret_reduction_k8": -0.013145000000000018,
+      "selection_k32": {
+        "always_b0": 1.0
+      },
+      "utility_gain_k32": 0.0009020833333333589,
+      "regret_reduction_k32": -0.0036250000000000032
+    },
+    {
+      "environment": "T6",
+      "shift_type": "model_cross_family",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "prompt_template": "Direct",
+      "domain": "GSM8K",
+      "oracle_pool2_policy": "always_b0",
+      "oracle_pool2_utility": -0.06392187499999993,
+      "oracle_pool2_regret": 0.028671875,
+      "taxonomy_source": "holdout_pool2",
+      "target_type": "conservative-failure / cross-family / b0-fallback",
+      "selection_k8": {
+        "always_b0": 0.9,
+        "always_b1": 0.1
+      },
+      "utility_gain_k8": 0.048605871975806486,
+      "regret_reduction_k8": 0.048903049395161345,
+      "selection_k32": {
+        "always_b0": 0.9,
+        "always_b1": 0.1
+      },
+      "utility_gain_k32": 0.04888984375000002,
+      "regret_reduction_k32": 0.0482952008928572
+    },
+    {
+      "environment": "T7",
+      "shift_type": "model_cross_family+prompt",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "prompt_template": "Structured-CoT",
+      "domain": "GSM8K",
+      "oracle_pool2_policy": "always_b0",
+      "oracle_pool2_utility": -0.16194531250000002,
+      "oracle_pool2_regret": 0.11109374999999999,
+      "taxonomy_source": "holdout_pool2",
+      "target_type": "conservative-failure / cross-family+prompt / b0-fallback",
+      "selection_k8": {
+        "always_b0": 0.6,
+        "always_b1": 0.4
+      },
+      "utility_gain_k8": 0.002740000000000048,
+      "regret_reduction_k8": 0.0024834375000000464,
+      "selection_k32": {
+        "always_b0": 0.9,
+        "always_b1": 0.1
+      },
+      "utility_gain_k32": 0.006917708333333383,
+      "regret_reduction_k32": -0.0029828124999999317
+    }
+  ],
+  "pool_ablation": [
+    {
+      "label": "t4t6_fixedonly",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1"
+      ],
+      "best_unified_policy": "always_b1",
+      "best_unified_utility": -0.052664062500000004,
+      "best_unified_regret": 0.129486328125,
+      "oracle_utility": -0.025134765625000006,
+      "oracle_regret": 0.10195703125,
+      "k8_utility": -0.028904838709677427,
+      "k8_regret": 0.10515846774193549,
+      "k8_utility_gain": 0.023759223790322578,
+      "k8_regret_reduction": 0.024327860383064503,
+      "k8_utility_recovery": 0.8630523292405222,
+      "k8_regret_recovery": 0.883708018171623,
+      "k32_utility": -0.030921875000000005,
+      "k32_regret": 0.10575982142857143,
+      "k32_utility_gain": 0.0217421875,
+      "k32_regret_reduction": 0.023726506696428562,
+      "k32_utility_recovery": 0.7897836112096489,
+      "k32_regret_recovery": 0.8618638828358585
+    },
+    {
+      "label": "t4t6_pool2",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1"
+      ],
+      "best_unified_policy": "always_b1",
+      "best_unified_utility": -0.05266406249999997,
+      "best_unified_regret": 0.12948632812499897,
+      "oracle_utility": -0.025134765624999965,
+      "oracle_regret": 0.10195703124999983,
+      "k8_utility": -0.028904838709677406,
+      "k8_regret": 0.10515846774193535,
+      "k8_utility_gain": 0.023759223790322564,
+      "k8_regret_reduction": 0.024327860383063615,
+      "k8_utility_recovery": 0.8630523292405216,
+      "k8_regret_recovery": 0.8837080181716184,
+      "k32_utility": -0.030921874999999995,
+      "k32_regret": 0.10575982142857132,
+      "k32_utility_gain": 0.021742187499999975,
+      "k32_regret_reduction": 0.023726506696427646,
+      "k32_utility_recovery": 0.7897836112096478,
+      "k32_regret_recovery": 0.8618638828358521
+    },
+    {
+      "label": "t4t6_pool3",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_threshold_b0_b1"
+      ],
+      "best_unified_policy": "delta_threshold_b0_b1",
+      "best_unified_utility": -0.051914062500000004,
+      "best_unified_regret": 0.128736328125,
+      "oracle_utility": -0.024759765625000006,
+      "oracle_regret": 0.10158203125000001,
+      "k8_utility": -0.02886612903225807,
+      "k8_regret": 0.10511975806451612,
+      "k8_utility_gain": 0.023047933467741935,
+      "k8_regret_reduction": 0.02361657006048387,
+      "k8_utility_recovery": 0.8487766622659766,
+      "k8_regret_recovery": 0.8697176056223657,
+      "k32_utility": -0.030836160714285715,
+      "k32_regret": 0.10567410714285715,
+      "k32_utility_gain": 0.02107790178571429,
+      "k32_regret_reduction": 0.023062220982142848,
+      "k32_utility_recovery": 0.776227124669907,
+      "k32_regret_recovery": 0.8493028226179347
+    },
+    {
+      "label": "t4t6_thresholdpool",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_threshold_b0_b1"
+      ],
+      "best_unified_policy": "delta_threshold_b0_b1",
+      "best_unified_utility": -0.051914062500000004,
+      "best_unified_regret": 0.128736328125,
+      "oracle_utility": -0.024759765625000006,
+      "oracle_regret": 0.10158203125000001,
+      "k8_utility": -0.02886612903225807,
+      "k8_regret": 0.10511975806451612,
+      "k8_utility_gain": 0.023047933467741935,
+      "k8_regret_reduction": 0.02361657006048387,
+      "k8_utility_recovery": 0.8487766622659766,
+      "k8_regret_recovery": 0.8697176056223657,
+      "k32_utility": -0.030836160714285715,
+      "k32_regret": 0.10567410714285715,
+      "k32_utility_gain": 0.02107790178571429,
+      "k32_regret_reduction": 0.023062220982142848,
+      "k32_utility_recovery": 0.776227124669907,
+      "k32_regret_recovery": 0.8493028226179347
+    },
+    {
+      "label": "t4t6_robustpool",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_support_guard_b0_b1",
+        "delta_threshold_b0_b1"
+      ],
+      "best_unified_policy": "delta_threshold_b0_b1",
+      "best_unified_utility": -0.051914062500000004,
+      "best_unified_regret": 0.128736328125,
+      "oracle_utility": -0.024759765625000006,
+      "oracle_regret": 0.10158203125000001,
+      "k8_utility": -0.03793225806451613,
+      "k8_regret": 0.1141858870967742,
+      "k8_utility_gain": 0.013981804435483872,
+      "k8_regret_reduction": 0.014550441028225794,
+      "k8_utility_recovery": 0.5149020981779288,
+      "k8_regret_recovery": 0.5358430415343172,
+      "k32_utility": -0.03408794642857143,
+      "k32_regret": 0.10892589285714287,
+      "k32_utility_gain": 0.017826116071428574,
+      "k32_regret_reduction": 0.019810435267857127,
+      "k32_utility_recovery": 0.6564749642934209,
+      "k32_regret_recovery": 0.7295506622414483
+    },
+    {
+      "label": "t4t6_smallpool",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_support_guard_b0_b1",
+        "delta_threshold_b0_b1",
+        "source_composition_two_stage_b0_b1"
+      ],
+      "best_unified_policy": "delta_threshold_b0_b1",
+      "best_unified_utility": -0.051914062500000004,
+      "best_unified_regret": 0.128736328125,
+      "oracle_utility": -0.024759765625000006,
+      "oracle_regret": 0.10158203125000001,
+      "k8_utility": -0.03793225806451613,
+      "k8_regret": 0.1141858870967742,
+      "k8_utility_gain": 0.013981804435483872,
+      "k8_regret_reduction": 0.014550441028225794,
+      "k8_utility_recovery": 0.5149020981779288,
+      "k8_regret_recovery": 0.5358430415343172,
+      "k32_utility": -0.03408794642857143,
+      "k32_regret": 0.10892589285714287,
+      "k32_utility_gain": 0.017826116071428574,
+      "k32_regret_reduction": 0.019810435267857127,
+      "k32_utility_recovery": 0.6564749642934209,
+      "k32_regret_recovery": 0.7295506622414483
+    },
+    {
+      "label": "mixed_fixedonly",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1"
+      ],
+      "best_unified_policy": "always_b0",
+      "best_unified_utility": -0.068753125,
+      "best_unified_regret": 0.098603125,
+      "oracle_utility": -0.04572812500000001,
+      "oracle_regret": 0.075578125,
+      "k8_utility": -0.05417283333333334,
+      "k8_regret": 0.085253,
+      "k8_utility_gain": 0.014580291666666662,
+      "k8_regret_reduction": 0.013350125000000004,
+      "k8_utility_recovery": 0.6332374230908433,
+      "k8_regret_recovery": 0.5798099891422368,
+      "k32_utility": -0.046697083333333333,
+      "k32_regret": 0.07841916666666668,
+      "k32_utility_gain": 0.022056041666666665,
+      "k32_regret_reduction": 0.02018395833333332,
+      "k32_utility_recovery": 0.9579171190734712,
+      "k32_regret_recovery": 0.8766105682229454
+    },
+    {
+      "label": "mixed_pool2",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1"
+      ],
+      "best_unified_policy": "always_b0",
+      "best_unified_utility": -0.06875312500000005,
+      "best_unified_regret": 0.09860312500000017,
+      "oracle_utility": -0.045728124999999994,
+      "oracle_regret": 0.07557812499999998,
+      "k8_utility": -0.05417283333333332,
+      "k8_regret": 0.085253,
+      "k8_utility_gain": 0.014580291666666731,
+      "k8_regret_reduction": 0.013350125000000171,
+      "k8_utility_recovery": 0.6332374230908444,
+      "k8_regret_recovery": 0.5798099891422395,
+      "k32_utility": -0.04669708333333332,
+      "k32_regret": 0.07841916666666666,
+      "k32_utility_gain": 0.022056041666666734,
+      "k32_regret_reduction": 0.0201839583333335,
+      "k32_utility_recovery": 0.9579171190734713,
+      "k32_regret_recovery": 0.8766105682229464
+    },
+    {
+      "label": "mixed_pool3",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_threshold_b0_b1"
+      ],
+      "best_unified_policy": "always_b0",
+      "best_unified_utility": -0.068753125,
+      "best_unified_regret": 0.098603125,
+      "oracle_utility": -0.04572812500000001,
+      "oracle_regret": 0.075578125,
+      "k8_utility": -0.05417283333333334,
+      "k8_regret": 0.085253,
+      "k8_utility_gain": 0.014580291666666662,
+      "k8_regret_reduction": 0.013350125000000004,
+      "k8_utility_recovery": 0.6332374230908433,
+      "k8_regret_recovery": 0.5798099891422368,
+      "k32_utility": -0.046697083333333333,
+      "k32_regret": 0.07841916666666668,
+      "k32_utility_gain": 0.022056041666666665,
+      "k32_regret_reduction": 0.02018395833333332,
+      "k32_utility_recovery": 0.9579171190734712,
+      "k32_regret_recovery": 0.8766105682229454
+    },
+    {
+      "label": "mixed_thresholdpool",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_threshold_b0_b1"
+      ],
+      "best_unified_policy": "always_b0",
+      "best_unified_utility": -0.068753125,
+      "best_unified_regret": 0.098603125,
+      "oracle_utility": -0.04572812500000001,
+      "oracle_regret": 0.075578125,
+      "k8_utility": -0.05417283333333334,
+      "k8_regret": 0.085253,
+      "k8_utility_gain": 0.014580291666666662,
+      "k8_regret_reduction": 0.013350125000000004,
+      "k8_utility_recovery": 0.6332374230908433,
+      "k8_regret_recovery": 0.5798099891422368,
+      "k32_utility": -0.046697083333333333,
+      "k32_regret": 0.07841916666666668,
+      "k32_utility_gain": 0.022056041666666665,
+      "k32_regret_reduction": 0.02018395833333332,
+      "k32_utility_recovery": 0.9579171190734712,
+      "k32_regret_recovery": 0.8766105682229454
+    },
+    {
+      "label": "mixed_robustpool",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_support_guard_b0_b1",
+        "delta_threshold_b0_b1"
+      ],
+      "best_unified_policy": "always_b0",
+      "best_unified_utility": -0.068753125,
+      "best_unified_regret": 0.098603125,
+      "oracle_utility": -0.04572812500000001,
+      "oracle_regret": 0.075578125,
+      "k8_utility": -0.05417283333333334,
+      "k8_regret": 0.085253,
+      "k8_utility_gain": 0.014580291666666662,
+      "k8_regret_reduction": 0.013350125000000004,
+      "k8_utility_recovery": 0.6332374230908433,
+      "k8_regret_recovery": 0.5798099891422368,
+      "k32_utility": -0.046697083333333333,
+      "k32_regret": 0.07841916666666668,
+      "k32_utility_gain": 0.022056041666666665,
+      "k32_regret_reduction": 0.02018395833333332,
+      "k32_utility_recovery": 0.9579171190734712,
+      "k32_regret_recovery": 0.8766105682229454
+    },
+    {
+      "label": "mixed_smallpool",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1",
+        "delta_support_guard_b0_b1",
+        "delta_threshold_b0_b1",
+        "source_composition_two_stage_b0_b1"
+      ],
+      "best_unified_policy": "source_composition_two_stage_b0_b1",
+      "best_unified_utility": -0.0687296875,
+      "best_unified_regret": 0.0985796875,
+      "oracle_utility": -0.04572812500000001,
+      "oracle_regret": 0.075578125,
+      "k8_utility": -0.05491883333333334,
+      "k8_regret": 0.08599899999999999,
+      "k8_utility_gain": 0.013810854166666657,
+      "k8_regret_reduction": 0.012580687500000007,
+      "k8_utility_recovery": 0.6004311301315579,
+      "k8_regret_recovery": 0.546949256164663,
+      "k32_utility": -0.049245625,
+      "k32_regret": 0.08096770833333333,
+      "k32_utility_gain": 0.019484062499999996,
+      "k32_regret_reduction": 0.017611979166666666,
+      "k32_utility_recovery": 0.8470756062767477,
+      "k32_regret_recovery": 0.7656862079116001
+    },
+    {
+      "label": "holdout_pool2_fullsweep",
+      "candidate_policies": [
+        "always_b0",
+        "always_b1"
+      ],
+      "best_unified_policy": "always_b1",
+      "best_unified_utility": -0.07634374999999993,
+      "best_unified_regret": 0.12763124999999978,
+      "oracle_utility": -0.05249687499999998,
+      "oracle_regret": 0.10378437499999986,
+      "k8_utility": -0.05606412337662338,
+      "k8_regret": 0.10760698051948044,
+      "k8_utility_gain": 0.020279626623376554,
+      "k8_regret_reduction": 0.020024269480519344,
+      "k8_utility_recovery": 0.8504102371223312,
+      "k8_regret_recovery": 0.8397020356134467,
+      "k32_utility": -0.054431801470588216,
+      "k32_regret": 0.10883639705882342,
+      "k32_utility_gain": 0.021911948529411716,
+      "k32_regret_reduction": 0.01879485294117636,
+      "k32_utility_recovery": 0.9188603760204118,
+      "k32_regret_recovery": 0.7881474172685697
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "total_rows": 96,
+  "total_groups": 32,
+  "complete_budget_coverage_groups": 32,
+  "complete_budget_coverage_rate": 1.0,
+  "mean_group_size": 3.0,
+  "budget_order": [
+    "b0",
+    "b1",
+    "b2"
+  ],
+  "budget_presence_rate": {
+    "b0": 1.0,
+    "b1": 1.0,
+    "b2": 1.0
+  },
+  "utility_mean_by_budget": {
+    "b0": 0.030156250000000002,
+    "b1": -0.11159375,
+    "b2": -0.32925000000000004
+  },
+  "cost_mean_by_budget": {
+    "b0": 94.84375,
+    "b1": 142.84375,
+    "b2": 454.25
+  },
+  "accuracy_mean_by_budget": {
+    "b0": 0.125,
+    "b1": 0.03125,
+    "b2": 0.125
+  },
+  "regret_mean_by_budget": {
+    "b0": 0.0325,
+    "b1": 0.17425000000000002,
+    "b2": 0.39190625
+  },
+  "oracle_budget_counts": {
+    "b2": 2,
+    "b0": 30
+  },
+  "oracle_budget_rate": {
+    "b0": 0.9375,
+    "b1": 0.0,
+    "b2": 0.0625
+  },
+  "mean_oracle_utility": 0.06265625,
+  "mean_oracle_margin": 0.12975,
+  "budget_slot_coverage_rate": 1.0,
+  "input_files": [
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\raw\\phi35_mini\\bbh4\\boolean_expressions__direct.jsonl",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\raw\\phi35_mini\\bbh4\\logical_deduction_three_objects__direct.jsonl",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\raw\\phi35_mini\\bbh4\\object_counting__direct.jsonl",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\raw\\phi35_mini\\bbh4\\web_of_lies__direct.jsonl"
+  ],
+  "group_keys": [
+    "example_id",
+    "environment"
+  ],
+  "field_names": {
+    "budget": "budget",
+    "utility": "utility",
+    "cost": "cost",
+    "correct": "correct"
+  },
+  "cost_weight": 0.001
+}

@@ -1,0 +1,3 @@
+env,n,mean_lp_diff,mean_util_diff,pearson_r,abs_pearson_r,sign_alignment_rate,fraction_lp_diff_positive,fraction_util_diff_positive,lp_proxy_utility,best_unified_utility,gain_vs_best_unified,strict_threshold_pass_abs_r_lt_0_15,proxy_effective_r_gt_0_4
+S2,256,0.029114,-0.049125,0.193420,0.193420,0.386719,0.660156,0.046875,-0.143082,-0.126582,-0.016500,false,false
+T4,256,0.080136,0.013965,-0.184363,0.184363,0.214844,0.839844,0.109375,-0.103145,-0.090805,-0.012340,false,false

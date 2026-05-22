@@ -1,0 +1,109 @@
+{
+  "proxies": {
+    "utility": {
+      "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\logprob_holdout_smoke_generic_2026-04-21\\source_target_holdout\\source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "utility",
+      "best_unified_policy": {
+        "policy": "always_b1",
+        "mean_utility": -0.07634375000000002,
+        "mean_regret": 0.12763125,
+        "mean_accuracy": 0.13125,
+        "mean_cost": 207.59375,
+        "oracle_match_rate": 0.10625,
+        "count": 640.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.052496875,
+        "mean_regret": 0.103784375,
+        "mean_accuracy": 0.1078125,
+        "mean_cost": 160.309375,
+        "oracle_match_rate": 0.6359375,
+        "count": 230.4
+      },
+      "by_k": {
+        "2": {
+          "mean_utility": -0.07640299684542587,
+          "mean_regret": 0.12809779179810726,
+          "utility_gain_vs_best_unified": -5.9246845425853234e-05,
+          "regret_reduction_vs_best_unified": -0.0004665417981072617,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        }
+      }
+    },
+    "log_prob": {
+      "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\logprob_holdout_smoke_generic_2026-04-21\\source_target_holdout\\source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "log_prob",
+      "best_unified_policy": {
+        "policy": "always_b1",
+        "mean_utility": -0.07634375000000002,
+        "mean_regret": 0.12763125,
+        "mean_accuracy": 0.13125,
+        "mean_cost": 207.59375,
+        "oracle_match_rate": 0.10625,
+        "count": 640.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.052496875,
+        "mean_regret": 0.103784375,
+        "mean_accuracy": 0.1078125,
+        "mean_cost": 160.309375,
+        "oracle_match_rate": 0.6359375,
+        "count": 230.4
+      },
+      "by_k": {
+        "2": {
+          "mean_utility": -0.07440851735015774,
+          "mean_regret": 0.1261033123028391,
+          "utility_gain_vs_best_unified": 0.0019352326498422723,
+          "regret_reduction_vs_best_unified": 0.0015279376971608916,
+          "utility_recovery_fraction": 0.0811524633664692,
+          "regret_recovery_fraction": 0.06407286896756459
+        }
+      }
+    },
+    "prompt_complexity": {
+      "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\local_validation\\logprob_holdout_smoke_generic_2026-04-21\\source_target_holdout\\source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "prompt_complexity",
+      "best_unified_policy": {
+        "policy": "always_b1",
+        "mean_utility": -0.07634375000000002,
+        "mean_regret": 0.12763125,
+        "mean_accuracy": 0.13125,
+        "mean_cost": 207.59375,
+        "oracle_match_rate": 0.10625,
+        "count": 640.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.052496875,
+        "mean_regret": 0.103784375,
+        "mean_accuracy": 0.1078125,
+        "mean_cost": 160.309375,
+        "oracle_match_rate": 0.6359375,
+        "count": 230.4
+      },
+      "by_k": {
+        "2": {
+          "mean_utility": -0.09966876971608833,
+          "mean_regret": 0.1513635646687697,
+          "utility_gain_vs_best_unified": -0.023325019716088316,
+          "regret_reduction_vs_best_unified": -0.02373231466876971,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        }
+      }
+    }
+  },
+  "best_unified_policy": {
+    "policy": "always_b1",
+    "mean_utility": -0.07634375000000002,
+    "mean_regret": 0.12763125,
+    "mean_accuracy": 0.13125,
+    "mean_cost": 207.59375,
+    "oracle_match_rate": 0.10625,
+    "count": 640.0
+  }
+}

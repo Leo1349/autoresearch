@@ -1,0 +1,6 @@
+removed_environment,remaining_environments,best_unified_policy,best_unified_utility,oracle_split_utility,utility_mixture_penalty,best_unified_regret,oracle_split_regret,regret_mixture_penalty,environment_best_policy
+T1,"T2,T4,T5,T6",delta_support_guard_b0_b1,-0.057888,-0.033767,0.024121,0.098389,0.074268,0.024121,T2:always_b0;T4:always_b1;T5:always_b0;T6:always_b0
+T2,"T1,T4,T5,T6",delta_support_guard_b0_b1,-0.099839,-0.084905,0.014934,0.1026,0.087666,0.014934,T1:always_b0;T4:always_b1;T5:always_b0;T6:always_b0
+T4,"T1,T2,T5,T6",always_b0,-0.073349,-0.073349,0.0,0.048801,0.048801,0.0,T1:always_b0;T2:always_b0;T5:always_b0;T6:always_b0
+T5,"T1,T2,T4,T6",delta_support_guard_b0_b1,-0.057888,-0.033767,0.024121,0.098389,0.074268,0.024121,T1:always_b0;T2:always_b0;T4:always_b1;T6:always_b0
+T6,"T1,T2,T4,T5",delta_support_guard_b0_b1,-0.07079,-0.053955,0.016835,0.102278,0.085443,0.016835,T1:always_b0;T2:always_b0;T4:always_b1;T5:always_b0

@@ -1,0 +1,12 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper revisited adaptive test-time compute from a shift-robust perspective. The central finding is not that unified routing is impossible, but that unified transfer becomes structurally brittle when source composition and target heterogeneity are ignored. Some sources preserve transferable compute signal and some do not; some targets reward extra reasoning and some require conservative fallback. A single policy therefore pays a measurable mixture penalty on heterogeneous target sets. The same lesson survives an external broad benchmark over five datasets and three modern open-weight model families: the winner still flips across cases, tiny target-side calibration remains highly competitive, and the newer suite continues to favor structure-aware adaptation over any one universal target-agnostic policy.
+
+Once this structure is acknowledged, a very small adaptation mechanism is already useful. A few target examples and a two-policy pool recover a large fraction of the utility and regret lost by target-agnostic transfer within that pool. In practice, before building a larger controller, it is worth first asking whether the target is on the \texttt{b0}-fallback side or the \texttt{b1}-capture side, and calibrating accordingly.
+
+\paragraph{Limitations.}
+Our study still uses a controlled three-budget menu, and the main causal diagnosis is centered on a small set of manually constructed source-target protocols. The broad benchmark adds StrategyQA, CommonsenseQA, BBH-4, and three modern open-weight model families, but we still do not claim that the observed taxonomy is exhaustive, nor that \texttt{pool2} calibration is the best deployable strategy for every task family. The current no-label proxy ablations are also deliberately conservative: prompt-complexity and cost-only proxies fail to match labeled calibration, so fully label-free deployment remains unresolved. The paper isolates one robust failure mode of unified transfer and demonstrates one minimal remedy; broader task coverage, richer target descriptors, and stronger label-free calibration remain open directions.
+
+\paragraph{Future work.}
+The next step is to move from environment-level calibration to automatically discovered target clusters, and to test whether richer target descriptors can predict the correct side of the taxonomy before any labeled calibration examples are observed.

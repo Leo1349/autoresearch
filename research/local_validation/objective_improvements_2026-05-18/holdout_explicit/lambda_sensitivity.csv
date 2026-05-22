@@ -1,0 +1,4 @@
+environment,accuracy_b0,accuracy_b1,cost_b0,cost_b1,delta_accuracy,delta_cost,lambda_flip,delta_utility_at_artifact_lambda,type_at_lambda_0,type_at_lambda_0.0005,type_at_lambda_0.001,type_at_lambda_0.002,type_at_lambda_0.005
+T4,0.007812,0.214844,112.582031,201.191406,0.207031,88.609375,0.002336,0.118422,b1_capture,b1_capture,b1_capture,b1_capture,b0_fallback
+T6,0.054688,0.070312,118.609375,189.292969,0.015625,70.683594,0.000221,-0.055059,b1_capture,b0_fallback,b0_fallback,b0_fallback,b0_fallback
+T7,0.0,0.070312,162.5625,257.292969,0.070312,94.730469,0.000742,-0.024418,b1_capture,b1_capture,b0_fallback,b0_fallback,b0_fallback

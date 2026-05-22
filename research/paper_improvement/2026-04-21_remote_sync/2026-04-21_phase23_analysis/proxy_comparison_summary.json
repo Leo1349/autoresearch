@@ -1,0 +1,229 @@
+{
+  "proxies": {
+    "utility": {
+      "input": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/paper_improvement/2026-04-21_phase23_analysis/source_target_holdout/source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "utility",
+      "best_unified_policy": {
+        "policy": "always_b0",
+        "mean_utility": -0.10969726562499982,
+        "mean_regret": 0.07877539062500004,
+        "mean_accuracy": 0.0166015625,
+        "mean_cost": 126.298828125,
+        "oracle_match_rate": 0.888671875,
+        "count": 1024.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.10620605468750004,
+        "mean_regret": 0.0752841796875,
+        "mean_accuracy": 0.0439453125,
+        "mean_cost": 150.1513671875,
+        "oracle_match_rate": 0.7138671875,
+        "count": 256.0
+      },
+      "by_k": {
+        "2": {
+          "mean_utility": -0.11139267716535434,
+          "mean_regret": 0.08053875984251972,
+          "utility_gain_vs_best_unified": -0.001695411540354519,
+          "regret_reduction_vs_best_unified": -0.0017633692175196836,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "4": {
+          "mean_utility": -0.1111597619047619,
+          "mean_regret": 0.08021845238095236,
+          "utility_gain_vs_best_unified": -0.0014624962797620822,
+          "regret_reduction_vs_best_unified": -0.001443061755952324,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "8": {
+          "mean_utility": -0.11090661290322582,
+          "mean_regret": 0.08000403225806453,
+          "utility_gain_vs_best_unified": -0.0012093472782259973,
+          "regret_reduction_vs_best_unified": -0.0012286416330644923,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "16": {
+          "mean_utility": -0.11089156250000005,
+          "mean_regret": 0.08009047916666667,
+          "utility_gain_vs_best_unified": -0.0011942968750002364,
+          "regret_reduction_vs_best_unified": -0.0013150885416666341,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "24": {
+          "mean_utility": -0.11088532327586209,
+          "mean_regret": 0.08047816810344825,
+          "utility_gain_vs_best_unified": -0.001188057650862273,
+          "regret_reduction_vs_best_unified": -0.0017027774784482141,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "32": {
+          "mean_utility": -0.11087616071428574,
+          "mean_regret": 0.08032209821428571,
+          "utility_gain_vs_best_unified": -0.0011788950892859251,
+          "regret_reduction_vs_best_unified": -0.0015467075892856702,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        }
+      }
+    },
+    "log_prob": {
+      "input": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/paper_improvement/2026-04-21_phase23_analysis/source_target_holdout/source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "log_prob",
+      "best_unified_policy": {
+        "policy": "always_b0",
+        "mean_utility": -0.10969726562499982,
+        "mean_regret": 0.07877539062500004,
+        "mean_accuracy": 0.0166015625,
+        "mean_cost": 126.298828125,
+        "oracle_match_rate": 0.888671875,
+        "count": 1024.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.10620605468750004,
+        "mean_regret": 0.0752841796875,
+        "mean_accuracy": 0.0439453125,
+        "mean_cost": 150.1513671875,
+        "oracle_match_rate": 0.7138671875,
+        "count": 256.0
+      },
+      "by_k": {
+        "2": {
+          "mean_utility": -0.13872332677165353,
+          "mean_regret": 0.10786940944881886,
+          "utility_gain_vs_best_unified": -0.02902606114665371,
+          "regret_reduction_vs_best_unified": -0.029094018823818818,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "4": {
+          "mean_utility": -0.13905813492063493,
+          "mean_regret": 0.10811682539682538,
+          "utility_gain_vs_best_unified": -0.02936086929563511,
+          "regret_reduction_vs_best_unified": -0.02934143477182534,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "8": {
+          "mean_utility": -0.13920427419354844,
+          "mean_regret": 0.1083016935483871,
+          "utility_gain_vs_best_unified": -0.029507008568548626,
+          "regret_reduction_vs_best_unified": -0.029526302923387066,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "16": {
+          "mean_utility": -0.13915222916666664,
+          "mean_regret": 0.10835114583333336,
+          "utility_gain_vs_best_unified": -0.029454963541666823,
+          "regret_reduction_vs_best_unified": -0.029575755208333318,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "24": {
+          "mean_utility": -0.13880012931034488,
+          "mean_regret": 0.1083929741379311,
+          "utility_gain_vs_best_unified": -0.029102863685345065,
+          "regret_reduction_vs_best_unified": -0.02961758351293106,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "32": {
+          "mean_utility": -0.13907339285714282,
+          "mean_regret": 0.10851933035714291,
+          "utility_gain_vs_best_unified": -0.029376127232143,
+          "regret_reduction_vs_best_unified": -0.02974393973214287,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        }
+      }
+    },
+    "prompt_complexity": {
+      "input": "/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/paper_improvement/2026-04-21_phase23_analysis/source_target_holdout/source_target_predictions.jsonl",
+      "mode": "sequential",
+      "proxy_name": "prompt_complexity",
+      "best_unified_policy": {
+        "policy": "always_b0",
+        "mean_utility": -0.10969726562499982,
+        "mean_regret": 0.07877539062500004,
+        "mean_accuracy": 0.0166015625,
+        "mean_cost": 126.298828125,
+        "oracle_match_rate": 0.888671875,
+        "count": 1024.0
+      },
+      "target_wise_oracle_split": {
+        "mean_utility": -0.10620605468750004,
+        "mean_regret": 0.0752841796875,
+        "mean_accuracy": 0.0439453125,
+        "mean_cost": 150.1513671875,
+        "oracle_match_rate": 0.7138671875,
+        "count": 256.0
+      },
+      "by_k": {
+        "2": {
+          "mean_utility": -0.12266523622047242,
+          "mean_regret": 0.09181131889763776,
+          "utility_gain_vs_best_unified": -0.012967970595472597,
+          "regret_reduction_vs_best_unified": -0.01303592827263772,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "4": {
+          "mean_utility": -0.12202837301587299,
+          "mean_regret": 0.09108706349206346,
+          "utility_gain_vs_best_unified": -0.012331107390873175,
+          "regret_reduction_vs_best_unified": -0.012311672867063417,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "8": {
+          "mean_utility": -0.12193782258064514,
+          "mean_regret": 0.09103524193548389,
+          "utility_gain_vs_best_unified": -0.012240556955645326,
+          "regret_reduction_vs_best_unified": -0.012259851310483849,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "16": {
+          "mean_utility": -0.12195349999999999,
+          "mean_regret": 0.09115241666666668,
+          "utility_gain_vs_best_unified": -0.012256234375000175,
+          "regret_reduction_vs_best_unified": -0.012377026041666642,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "24": {
+          "mean_utility": -0.12189256465517241,
+          "mean_regret": 0.09148540948275866,
+          "utility_gain_vs_best_unified": -0.012195299030172593,
+          "regret_reduction_vs_best_unified": -0.012710018857758618,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        },
+        "32": {
+          "mean_utility": -0.12185252232142858,
+          "mean_regret": 0.09129845982142858,
+          "utility_gain_vs_best_unified": -0.012155256696428765,
+          "regret_reduction_vs_best_unified": -0.012523069196428538,
+          "utility_recovery_fraction": 0.0,
+          "regret_recovery_fraction": 0.0
+        }
+      }
+    }
+  },
+  "best_unified_policy": {
+    "policy": "always_b0",
+    "mean_utility": -0.10969726562499982,
+    "mean_regret": 0.07877539062500004,
+    "mean_accuracy": 0.0166015625,
+    "mean_cost": 126.298828125,
+    "oracle_match_rate": 0.888671875,
+    "count": 1024.0
+  }
+}

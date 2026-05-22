@@ -1,0 +1,80 @@
+\section{Problem Setup}
+\label{sec:setup}
+
+\subsection{Budgeted inference under shift}
+
+We study budgeted inference over a fixed menu $\cset=\{b_0,b_1,b_2\}$. In our implementation, $b_0$ is direct answering, $b_1$ is short chain-of-thought, and $b_2$ is a more expensive vote-based budget. For an input $x$ from environment $\env$, choosing budget $\budget$ yields an answer, a correctness indicator $y(x,\env,\budget)\in\{0,1\}$, and a measured inference cost $c(x,\env,\budget)$.
+
+We score each prediction with
+\begin{equation}
+\utility(x,\env,\budget)=y(x,\env,\budget)-\lambda c(x,\env,\budget),
+\end{equation}
+where $\lambda=0.001$ in all reported experiments. The oracle budget for a single example is
+\begin{equation}
+\oracle(x,\env)=\argmax_{\budget\in\cset}\utility(x,\env,\budget).
+\end{equation}
+
+Given a policy $\policy$ that selects a budget from observable features, we define per-example regret as
+\begin{equation}
+\regret(x,\env;\policy)=\max_{\budget\in\cset}\utility(x,\env,\budget)-\utility(x,\env,\policy(x,\env)).
+\end{equation}
+All main results report mean utility and mean regret; higher utility and lower regret are better.
+
+\subsection{Source-target transfer}
+
+We separate environments into \emph{sources} and \emph{targets}. Sources are used to fit a routing or selection policy; targets are held out for evaluation. Our finalized paper-grade package contains eight environments:
+\begin{itemize}
+    \item \textbf{Sources.} \texttt{S1} (GSM8K, direct prompt) and \texttt{S2} (GSM8K, short CoT).
+    \item \textbf{Targets.} \texttt{T1} (GSM8K, structured CoT prompt shift), \texttt{T2} (MATH-500 domain shift), \texttt{T4} (Qwen direct target), \texttt{T5} (Qwen structured-CoT target), \texttt{T6} (Mistral direct target), and \texttt{T7} (Mistral structured-CoT holdout).
+\end{itemize}
+
+Our final paper-ready protocols use balanced counts. The mixed-target protocol trains on \texttt{S1+S2} and evaluates on \texttt{T1+T2+T4+T5+T6}, with 256 examples per environment. The held-out protocol trains on \texttt{S2} with 256 source examples and evaluates on \texttt{T4+T6+T7}, again with 256 examples per environment. For clarity, the canonical paper-grade target model is Meta-Llama-3-8B-Instruct for \texttt{S1/S2/T1/T2}, Qwen2.5-3B-Instruct for \texttt{T4}, Qwen2.5-7B-Instruct for \texttt{T5}, and Mistral-7B-Instruct-v0.3 for \texttt{T6/T7}.
+
+\paragraph{Broad benchmark extension.}
+The external validation suite keeps the same utility definition, the same three-budget menu $\{b_0,b_1,b_2\}$, and the same calibration pool $\{\texttt{always\_b0},\texttt{always\_b1}\}$. Each dataset-model case forms a simplified source-target split with direct and short-CoT source environments and one structured target environment. These cases use 32 held-out target examples each. Tiny calibration on the broad suite uses $k=8$ target examples and seeds $0$--$9$. The completed suite covers five datasets (GSM8K, MATH-500, StrategyQA, CommonsenseQA, BBH-4) and three modern open-weight backbones (Qwen3-8B, Phi-4-mini, Gemma-3-4B). We treat this suite as external validation under a lighter protocol rather than as a second main source-target study.
+
+\subsection{Source composition, target taxonomy, and mixture penalty}
+
+\paragraph{Source composition.}
+Source composition asks which source environments should be used to fit a transfer policy. We evaluate \texttt{S1-only}, \texttt{S2-only}, and \texttt{S1+S2}. The question is not whether more source data is always better, but whether the chosen source set preserves the compute signal needed for transfer.
+
+\paragraph{Target taxonomy.}
+Targets are characterized by their observed budget preference. In our results, one target class is \emph{\texttt{b1}-capture}: moving from $b_0$ to $b_1$ increases utility. The other class is \emph{\texttt{b0}-fallback}: the conservative budget remains optimal and extra reasoning reduces net utility.
+
+\paragraph{Mixture penalty.}
+Let $\policy_{\text{uni}}$ denote the best unified policy chosen once for an entire target set, and let $\policy_{\text{split}}$ denote a target-wise oracle split that is allowed to choose a different best policy for each target environment. We define the mixture penalty as
+\begin{equation}
+\Delta_{\text{mix}}^{\text{util}}=
+\E[\utility(x,\env,\policy_{\text{split}})]-
+\E[\utility(x,\env,\policy_{\text{uni}})],
+\end{equation}
+and analogously for regret. A positive mixture penalty means the unified policy is paying a structural cost for treating heterogeneous targets as one population.
+
+\begin{proposition}[Mixture penalty from heterogeneous target optima]
+\label{prop:mixture_penalty}
+Let $U_e(\policy)=\E_{x\sim e}[\utility(x,e,\policy)]$ for target environment $e$, and let $\Pi$ be the candidate policy family. If the target set contains positive-weight environments whose strict maximizers in $\Pi$ are not all identical, then
+\begin{equation}
+\sum_e w_e \max_{\policy\in\Pi} U_e(\policy)
+>
+\max_{\policy\in\Pi}\sum_e w_e U_e(\policy).
+\end{equation}
+Therefore any single target-agnostic policy incurs a positive utility mixture penalty.
+\end{proposition}
+
+\Cref{prop:mixture_penalty} formalizes the target-taxonomy intuition. Once a \texttt{b1}-capture target and a \texttt{b0}-fallback target coexist, target-wise selection and unified selection optimize different objectives. The appendix gives the proof sketch together with a calibration sign-error bound explaining why a small number of target examples can recover part of this penalty.
+
+\subsection{Tiny and sequential target calibration}
+
+Our final method is intentionally minimal. We consider the two-policy pool $\{\texttt{always\_b0},\texttt{always\_b1}\}$ and use $k$ calibration examples from a new target to choose one policy from that pool:
+\begin{equation}
+\hat{\policy}_{k}=\argmax_{\policy \in \{\texttt{always\_b0},\texttt{always\_b1}\}} \frac{1}{k}\sum_{i=1}^{k}\utility(x_i,\env,\policy(x_i,\env)).
+\end{equation}
+This method is not meant to outperform every policy in the full router family. Instead, it asks whether a tiny amount of target-side evidence is enough to beat the best \emph{target-agnostic} choice from the same small pool. The calibration sweep uses $k\in\{2,4,8,16,24,32\}$ and 50 random seeds.
+
+We also evaluate a structure-aware sequential version of the same idea. Let $s_i$ be the calibration-side preference signal between \texttt{always\_b1} and \texttt{always\_b0}. For the labeled upper-bound variant, $s_i$ is the utility difference; for the regret-aligned variant, it is the negative-regret difference. For proxy ablations, $s_i$ can instead be derived from accuracy, cost, oracle-budget agreement, catastrophic-underthinking indicators, or a truly label-free prompt-complexity heuristic based only on prompt length, line count, and digit density. The sequential rule reads calibration examples in a random order, enforces a minimum evidence threshold $k_{\min}=8$, and then stops when either the absolute mean margin exceeds a threshold or the empirical confidence $|\bar{s}|/\mathrm{SE}(s)$ exceeds $1.96$:
+\begin{equation}
+\tau=\min\left\{k\geq k_{\min}: |\bar{s}_{1:k}|\geq \gamma
+\ \text{or}\
+\frac{|\bar{s}_{1:k}|}{\mathrm{SE}(s_{1:k})}\geq 1.96\right\}.
+\end{equation}
+The selected policy is \texttt{always\_b1} if $\bar{s}_{1:\tau}>0$ and \texttt{always\_b0} otherwise. This variant is not introduced as a new heavy controller. Its role is to test whether the same source-target structure can be exploited with a small, explicitly stopped target-side feedback budget. The metric-aware variants are labeled upper-bound analyses; the proxy variants are reported as ablations rather than as a fully solved label-free deployment method.

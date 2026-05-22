@@ -1,0 +1,20 @@
+# T4/T6 Pool2 Selection Behavior
+
+- Input: `/root/autodl-tmp/Auto-claude-code-research-in-sleep/research/router_baselines/2026-03-26_source_target_s2only_qwen_l256_t4_t6_sourceaware/source_target_predictions.jsonl`
+- Candidate policies: `always_b0, always_b1`
+- Best unified policy: `always_b1`
+
+## k = 8
+
+| Environment | Selected Policy Frequency | Cal Utility | Cal Regret | Unified Utility | Unified Regret | Oracle Utility | Oracle Regret | Utility Gain | Regret Reduction | Remaining Regret Gap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| T4 | always_b1:1.00 | 0.013 | 0.175 | 0.014 | 0.175 | 0.014 | 0.175 | -0.001 | -0.000 | 0.000 |
+| T6 | always_b0:0.90, always_b1:0.10 | -0.070 | 0.035 | -0.119 | 0.084 | -0.064 | 0.029 | 0.049 | 0.049 | 0.006 |
+
+## k = 32
+
+| Environment | Selected Policy Frequency | Cal Utility | Cal Regret | Unified Utility | Unified Regret | Oracle Utility | Oracle Regret | Utility Gain | Regret Reduction | Remaining Regret Gap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| T4 | always_b1:1.00 | 0.008 | 0.176 | 0.014 | 0.175 | 0.014 | 0.175 | -0.005 | -0.001 | 0.001 |
+| T6 | always_b0:0.90, always_b1:0.10 | -0.070 | 0.035 | -0.119 | 0.084 | -0.064 | 0.029 | 0.049 | 0.048 | 0.007 |
+

@@ -1,0 +1,193 @@
+{
+  "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-30_source_target_s2only_qwen_l256_t4_t6_t7_balanced\\source_target_predictions.jsonl",
+  "title": "Structure-Aware Sequential Calibration Smoke (holdout accuracy proxy)",
+  "mode": "sequential",
+  "proxy_name": "accuracy",
+  "min_k": 2,
+  "step": 2,
+  "margin_threshold": 0.01,
+  "confidence_threshold": 1.96,
+  "low_policy": "always_b0",
+  "mid_policy": "always_b1",
+  "best_unified_policy": {
+    "policy": "always_b1",
+    "mean_utility": -0.0866640625,
+    "mean_regret": 0.15239453125,
+    "mean_accuracy": 0.142578125,
+    "mean_cost": 229.2421875,
+    "oracle_match_rate": 0.138671875,
+    "count": 512.0
+  },
+  "target_wise_oracle_split": {
+    "mean_utility": -0.045291666666666675,
+    "mean_regret": 0.1498828125,
+    "mean_accuracy": 0.14322916666666666,
+    "mean_cost": 188.52083333333334,
+    "oracle_match_rate": 0.421875,
+    "count": 213.33333333333334
+  },
+  "full_target_best_policies": {
+    "T4": {
+      "policy": "always_b1",
+      "mean_utility": 0.013652343749999993,
+      "mean_regret": 0.1752421875,
+      "mean_accuracy": 0.21484375,
+      "mean_cost": 201.19140625,
+      "oracle_match_rate": 0.20703125,
+      "count": 256.0
+    },
+    "T7": {
+      "policy": "always_b0",
+      "mean_utility": -0.1631796875,
+      "mean_regret": 0.0991640625,
+      "mean_accuracy": 0.0,
+      "mean_cost": 163.1796875,
+      "oracle_match_rate": 0.8515625,
+      "count": 128.0
+    }
+  },
+  "calibration_results": {
+    "8": {
+      "mean_over_seeds": {
+        "mean_utility": -0.04495516304347827,
+        "mean_regret": 0.15027989130434782,
+        "mean_accuracy": 0.14402173913043478,
+        "mean_cost": 188.97690217391306,
+        "oracle_match_rate": 0.4157608695652174,
+        "count": 206.2608695652174
+      },
+      "std_over_seeds": {
+        "mean_utility": 0.002938858695652167,
+        "mean_regret": 0.0016739130434782618,
+        "mean_accuracy": 0.002717391304347838,
+        "mean_cost": 0.22146739130435833,
+        "oracle_match_rate": 0.002717391304347838
+      },
+      "seed_details": [
+        {
+          "seed": 0,
+          "environment_details": {
+            "T4": {
+              "selected_policy": "always_b1",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "accuracy",
+              "capture_probability": 0.5,
+              "calibration_delta": 0.5,
+              "prior_margin": 0.025,
+              "combined_margin": 0.525,
+              "confidence": 1.4142135623730951,
+              "margin": 0.525,
+              "note": "structure_aware:always_b1:type=b1_capture:proxy=accuracy:used_k=2:capture_prob=0.500:source_capture_rate=0.000:calibration_delta=0.500:prior_margin=0.025:combined_margin=0.525:confidence=1.414",
+              "mean_utility": 0.008096774193548381,
+              "mean_regret": 0.1763951612903226,
+              "mean_accuracy": 0.20967741935483872,
+              "mean_cost": 201.58064516129033,
+              "oracle_match_rate": 0.20161290322580644,
+              "count": 248.0
+            },
+            "T7": {
+              "selected_policy": "always_b0",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "accuracy",
+              "capture_probability": 0.7310585786300049,
+              "calibration_delta": 0.0,
+              "prior_margin": -0.013447071068499756,
+              "combined_margin": -0.013447071068499756,
+              "confidence": 0.0,
+              "margin": 0.013447071068499756,
+              "note": "structure_aware:always_b0:type=b1_capture:proxy=accuracy:used_k=2:capture_prob=0.731:source_capture_rate=1.000:calibration_delta=0.000:prior_margin=-0.013:combined_margin=-0.013:confidence=0.000",
+              "mean_utility": -0.16360833333333333,
+              "mean_regret": 0.10144166666666667,
+              "mean_accuracy": 0.0,
+              "mean_cost": 163.60833333333332,
+              "oracle_match_rate": 0.85,
+              "count": 120.0
+            }
+          },
+          "mean_utility": -0.04789402173913043,
+          "mean_regret": 0.1519538043478261,
+          "mean_accuracy": 0.14130434782608695,
+          "mean_cost": 189.1983695652174,
+          "oracle_match_rate": 0.41304347826086957,
+          "count": 206.2608695652174
+        },
+        {
+          "seed": 1,
+          "environment_details": {
+            "T4": {
+              "selected_policy": "always_b1",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "accuracy",
+              "capture_probability": 0.5,
+              "calibration_delta": 0.0,
+              "prior_margin": 0.025,
+              "combined_margin": 0.025,
+              "confidence": 0.0,
+              "margin": 0.025,
+              "note": "structure_aware:always_b1:type=b1_capture:proxy=accuracy:used_k=2:capture_prob=0.500:source_capture_rate=0.000:calibration_delta=0.000:prior_margin=0.025:combined_margin=0.025:confidence=0.000",
+              "mean_utility": 0.016705645161290316,
+              "mean_regret": 0.1714274193548387,
+              "mean_accuracy": 0.21774193548387097,
+              "mean_cost": 201.03629032258064,
+              "oracle_match_rate": 0.20967741935483872,
+              "count": 248.0
+            },
+            "T7": {
+              "selected_policy": "always_b0",
+              "predicted_target_type": "b1_capture",
+              "used_k": 2,
+              "stop_reason": "margin_threshold",
+              "proxy_name": "accuracy",
+              "capture_probability": 0.7310585786300049,
+              "calibration_delta": 0.0,
+              "prior_margin": -0.013447071068499756,
+              "combined_margin": -0.013447071068499756,
+              "confidence": 0.0,
+              "margin": 0.013447071068499756,
+              "note": "structure_aware:always_b0:type=b1_capture:proxy=accuracy:used_k=2:capture_prob=0.731:source_capture_rate=1.000:calibration_delta=0.000:prior_margin=-0.013:combined_margin=-0.013:confidence=0.000",
+              "mean_utility": -0.163375,
+              "mean_regret": 0.10144166666666667,
+              "mean_accuracy": 0.0,
+              "mean_cost": 163.375,
+              "oracle_match_rate": 0.85,
+              "count": 120.0
+            }
+          },
+          "mean_utility": -0.0420163043478261,
+          "mean_regret": 0.14860597826086958,
+          "mean_accuracy": 0.14673913043478262,
+          "mean_cost": 188.7554347826087,
+          "oracle_match_rate": 0.41847826086956524,
+          "count": 206.2608695652174
+        }
+      ],
+      "utility_gain_vs_best_unified": 0.04170889945652173,
+      "regret_reduction_vs_best_unified": 0.002114639945652169,
+      "remaining_utility_gap_to_oracle_split": -0.00033650362318840554,
+      "remaining_regret_gap_to_oracle_split": 0.0003970788043478335,
+      "utility_recovery_fraction": 1.0,
+      "regret_recovery_fraction": 0.841909527351407,
+      "selection_counts": {
+        "always_b1": 2,
+        "always_b0": 2
+      },
+      "predicted_target_type_counts": {
+        "b1_capture": 4
+      },
+      "stop_reason_counts": {
+        "margin_threshold": 4
+      },
+      "used_k_counts": {
+        "2": 4
+      },
+      "mode": "sequential",
+      "proxy_name": "accuracy"
+    }
+  }
+}

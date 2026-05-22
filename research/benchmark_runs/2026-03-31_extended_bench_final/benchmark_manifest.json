@@ -1,0 +1,327 @@
+{
+  "stamp": "2026-03-31_extended_bench_final",
+  "source_manifests": [
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\benchmark_manifest.json",
+    "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\benchmark_manifest.json"
+  ],
+  "models_in_table": [
+    "qwen25_7b",
+    "mistral_7b",
+    "phi35_mini"
+  ],
+  "datasets": [
+    "gsm8k",
+    "math500",
+    "strategyqa",
+    "commonsenseqa",
+    "bbh4"
+  ],
+  "cases": [
+    {
+      "dataset": "gsm8k",
+      "model_alias": "qwen25_7b",
+      "source_environments": [
+        "BENCH::gsm8k::qwen25_7b::direct",
+        "BENCH::gsm8k::qwen25_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::gsm8k::qwen25_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\gsm8k\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\gsm8k\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\gsm8k\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\gsm8k\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\gsm8k",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\gsm8k\\target_calibration"
+    },
+    {
+      "dataset": "math500",
+      "model_alias": "qwen25_7b",
+      "source_environments": [
+        "BENCH::math500::qwen25_7b::direct",
+        "BENCH::math500::qwen25_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::math500::qwen25_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\math500\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\math500\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\math500\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\math500\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\math500",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\math500\\target_calibration"
+    },
+    {
+      "dataset": "strategyqa",
+      "model_alias": "qwen25_7b",
+      "source_environments": [
+        "BENCH::strategyqa::qwen25_7b::direct",
+        "BENCH::strategyqa::qwen25_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::strategyqa::qwen25_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\strategyqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\strategyqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\strategyqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\strategyqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\strategyqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\strategyqa\\target_calibration"
+    },
+    {
+      "dataset": "commonsenseqa",
+      "model_alias": "qwen25_7b",
+      "source_environments": [
+        "BENCH::commonsenseqa::qwen25_7b::direct",
+        "BENCH::commonsenseqa::qwen25_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::commonsenseqa::qwen25_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\commonsenseqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\commonsenseqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\commonsenseqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\commonsenseqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\commonsenseqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\commonsenseqa\\target_calibration"
+    },
+    {
+      "dataset": "bbh4",
+      "model_alias": "qwen25_7b",
+      "source_environments": [
+        "BENCH::bbh4::qwen25_7b::direct",
+        "BENCH::bbh4::qwen25_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::qwen25_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\qwen25_7b\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\qwen25_7b\\bbh4\\target_calibration"
+    },
+    {
+      "dataset": "gsm8k",
+      "model_alias": "mistral_7b",
+      "source_environments": [
+        "BENCH::gsm8k::mistral_7b::direct",
+        "BENCH::gsm8k::mistral_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::gsm8k::mistral_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\gsm8k\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\gsm8k\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\gsm8k\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\gsm8k\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\gsm8k",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\gsm8k\\target_calibration"
+    },
+    {
+      "dataset": "math500",
+      "model_alias": "mistral_7b",
+      "source_environments": [
+        "BENCH::math500::mistral_7b::direct",
+        "BENCH::math500::mistral_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::math500::mistral_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\math500\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\math500\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\math500\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\math500\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\math500",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\math500\\target_calibration"
+    },
+    {
+      "dataset": "strategyqa",
+      "model_alias": "mistral_7b",
+      "source_environments": [
+        "BENCH::strategyqa::mistral_7b::direct",
+        "BENCH::strategyqa::mistral_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::strategyqa::mistral_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\strategyqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\strategyqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\strategyqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\strategyqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\strategyqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\strategyqa\\target_calibration"
+    },
+    {
+      "dataset": "commonsenseqa",
+      "model_alias": "mistral_7b",
+      "source_environments": [
+        "BENCH::commonsenseqa::mistral_7b::direct",
+        "BENCH::commonsenseqa::mistral_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::commonsenseqa::mistral_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\commonsenseqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\commonsenseqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\commonsenseqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\commonsenseqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\commonsenseqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\commonsenseqa\\target_calibration"
+    },
+    {
+      "dataset": "bbh4",
+      "model_alias": "mistral_7b",
+      "source_environments": [
+        "BENCH::bbh4::mistral_7b::direct",
+        "BENCH::bbh4::mistral_7b::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::mistral_7b::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\labels\\mistral_7b\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_120728_extended_bench\\analysis\\mistral_7b\\bbh4\\target_calibration"
+    },
+    {
+      "dataset": "gsm8k",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::gsm8k::phi35_mini::direct",
+        "BENCH::gsm8k::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::gsm8k::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\gsm8k\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\gsm8k\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\gsm8k\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\gsm8k\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\gsm8k",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\gsm8k\\target_calibration"
+    },
+    {
+      "dataset": "math500",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::math500::phi35_mini::direct",
+        "BENCH::math500::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::math500::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\math500\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\math500\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\math500\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\math500\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\math500",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\math500\\target_calibration"
+    },
+    {
+      "dataset": "strategyqa",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::strategyqa::phi35_mini::direct",
+        "BENCH::strategyqa::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::strategyqa::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\strategyqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\strategyqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\strategyqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\strategyqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\strategyqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\strategyqa\\target_calibration"
+    },
+    {
+      "dataset": "commonsenseqa",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::commonsenseqa::phi35_mini::direct",
+        "BENCH::commonsenseqa::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::commonsenseqa::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\commonsenseqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\commonsenseqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\commonsenseqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\commonsenseqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\commonsenseqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\commonsenseqa\\target_calibration"
+    },
+    {
+      "dataset": "bbh4",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::bbh4::phi35_mini::direct",
+        "BENCH::bbh4::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\bbh4\\target_calibration"
+    }
+  ],
+  "skipped_models": [
+    {
+      "model_alias": "gemma2_9b",
+      "model_name": "google/gemma-2-9b-it",
+      "reason": "remote suite did not complete cleanly"
+    },
+    {
+      "model_alias": "llama31_8b",
+      "model_name": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "reason": "remote suite did not complete cleanly"
+    },
+    {
+      "model_alias": "phi35_mini",
+      "model_name": "microsoft/Phi-3.5-mini-instruct",
+      "reason": "remote suite did not complete cleanly"
+    }
+  ],
+  "notes": [
+    "Main table includes only reproducible accessible families with completed benchmark suites.",
+    "Gemma-2-9B and Llama-3.1-8B were attempted separately but excluded from the main table because access-gated downloads failed on the current remote environment."
+  ]
+}

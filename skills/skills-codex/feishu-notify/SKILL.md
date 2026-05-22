@@ -36,7 +36,7 @@ The skill reads `~/.codex/feishu.json`. If this file does not exist, **all Feish
 |------|----------------|--------------|----------|
 | **Off** | `"off"` or file absent | Nothing. Pure CLI as-is | Nothing |
 | **Push only** | `"push"` | Send webhook notifications at key events. Mobile push, no reply | Feishu bot webhook URL |
-| **Interactive** | `"interactive"` | Full bidirectional. Approve/reject from Feishu, reply to checkpoints | [feishu-claude-code](https://github.com/joewongjc/feishu-claude-code) running |
+| **Interactive** | `"interactive"` | Full bidirectional. Approve/reject from Feishu, reply to checkpoints | local `mcp-servers/feishu-bridge` running |
 
 ## Workflow
 
@@ -87,7 +87,7 @@ curl -s -X POST "$WEBHOOK_URL" \
 
 ### Step 3: Interactive Notification (bidirectional)
 
-Interactive mode uses [feishu-claude-code](https://github.com/joewongjc/feishu-claude-code) as a bridge:
+Interactive mode uses the local `mcp-servers/feishu-bridge` service as a bridge:
 
 1. **Send message** to the bridge:
    ```bash

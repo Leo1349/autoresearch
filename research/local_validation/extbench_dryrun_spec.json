@@ -1,0 +1,29 @@
+{
+  "paper_target_model": "sshleifer/tiny-gpt2",
+  "jobs": [
+    {
+      "name": "strategyqa:direct",
+      "task": "eco_strategyqa_direct",
+      "environment": "BENCH::strategyqa::tinygpt2::direct",
+      "output_path": "e:/Users/Administrator/Desktop/Auto-claude-code-research-in-sleep/research/local_validation/extbench_dryrun/raw/tinygpt2/strategyqa/direct.jsonl",
+      "limit": 2,
+      "offset": 0
+    },
+    {
+      "name": "strategyqa:short",
+      "task": "eco_strategyqa_short_cot",
+      "environment": "BENCH::strategyqa::tinygpt2::short",
+      "output_path": "e:/Users/Administrator/Desktop/Auto-claude-code-research-in-sleep/research/local_validation/extbench_dryrun/raw/tinygpt2/strategyqa/short.jsonl",
+      "limit": 2,
+      "offset": 0
+    },
+    {
+      "name": "strategyqa:structured",
+      "task": "eco_strategyqa_structured_cot",
+      "environment": "BENCH::strategyqa::tinygpt2::structured",
+      "output_path": "e:/Users/Administrator/Desktop/Auto-claude-code-research-in-sleep/research/local_validation/extbench_dryrun/raw/tinygpt2/strategyqa/structured.jsonl",
+      "limit": 2,
+      "offset": 0
+    }
+  ]
+}

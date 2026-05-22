@@ -1,0 +1,661 @@
+{
+  "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-04-02_163308_extended_bench\\analysis\\qwen3_8b\\commonsenseqa\\source_target_predictions.jsonl",
+  "title": "commonsenseqa / qwen3_8b tiny calibration",
+  "candidate_policies": [
+    "always_b0",
+    "always_b1"
+  ],
+  "best_unified_policy": {
+    "policy": "always_b1",
+    "mean_utility": -0.05321875,
+    "mean_regret": 0.19475,
+    "mean_accuracy": 0.171875,
+    "mean_cost": 225.09375,
+    "oracle_match_rate": 0.15625,
+    "fallback_rate": 0.0,
+    "count": 64.0
+  },
+  "target_wise_oracle_split": {
+    "mean_utility": -0.05321875,
+    "mean_regret": 0.19475,
+    "mean_accuracy": 0.171875,
+    "mean_cost": 225.09375,
+    "oracle_match_rate": 0.15625,
+    "fallback_rate": 0.0,
+    "count": 64.0
+  },
+  "full_target_best_policies": {
+    "BENCH::commonsenseqa::qwen3_8b::structured": {
+      "policy": "always_b1",
+      "mean_utility": -0.05321875,
+      "mean_regret": 0.19475,
+      "mean_accuracy": 0.171875,
+      "mean_cost": 225.09375,
+      "oracle_match_rate": 0.15625,
+      "fallback_rate": 0.0,
+      "count": 64.0
+    }
+  },
+  "calibration_results": {
+    "2": {
+      "mean_over_seeds": {
+        "mean_utility": -0.09824354838709679,
+        "mean_regret": 0.23990967741935484,
+        "mean_accuracy": 0.05967741935483871,
+        "mean_cost": 157.9209677419355,
+        "oracle_match_rate": 0.4790322580645161,
+        "fallback_rate": 0.0,
+        "count": 62.0
+      },
+      "std_over_seeds": {
+        "mean_utility": 0.022544771561625303,
+        "mean_regret": 0.02883454108574281,
+        "mean_accuracy": 0.06652126008806865,
+        "mean_cost": 43.97709320597525,
+        "oracle_match_rate": 0.21879078332472324,
+        "fallback_rate": 0.0
+      },
+      "seed_details": [
+        {
+          "seed": 0,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11285483870967741,
+          "mean_regret": 0.25483870967741934,
+          "mean_accuracy": 0.016129032258064516,
+          "mean_cost": 128.98387096774192,
+          "oracle_match_rate": 0.6290322580645161,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 1,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.1131451612903226,
+          "mean_regret": 0.2632258064516129,
+          "mean_accuracy": 0.016129032258064516,
+          "mean_cost": 129.2741935483871,
+          "oracle_match_rate": 0.6129032258064516,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 2,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11293548387096776,
+          "mean_regret": 0.2632258064516129,
+          "mean_accuracy": 0.016129032258064516,
+          "mean_cost": 129.06451612903226,
+          "oracle_match_rate": 0.6129032258064516,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 3,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.06364516129032258,
+          "mean_regret": 0.1910967741935484,
+          "mean_accuracy": 0.16129032258064516,
+          "mean_cost": 224.93548387096774,
+          "oracle_match_rate": 0.14516129032258066,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 4,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11279032258064517,
+          "mean_regret": 0.24645161290322581,
+          "mean_accuracy": 0.016129032258064516,
+          "mean_cost": 128.91935483870967,
+          "oracle_match_rate": 0.6451612903225806,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 5,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.06380645161290323,
+          "mean_regret": 0.19948387096774195,
+          "mean_accuracy": 0.16129032258064516,
+          "mean_cost": 225.09677419354838,
+          "oracle_match_rate": 0.14516129032258066,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 6,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.1131451612903226,
+          "mean_regret": 0.2632258064516129,
+          "mean_accuracy": 0.016129032258064516,
+          "mean_cost": 129.2741935483871,
+          "oracle_match_rate": 0.6129032258064516,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 7,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11301612903225808,
+          "mean_regret": 0.2632258064516129,
+          "mean_accuracy": 0.016129032258064516,
+          "mean_cost": 129.1451612903226,
+          "oracle_match_rate": 0.6129032258064516,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 8,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11312903225806452,
+          "mean_regret": 0.25483870967741934,
+          "mean_accuracy": 0.016129032258064516,
+          "mean_cost": 129.25806451612902,
+          "oracle_match_rate": 0.6290322580645161,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        },
+        {
+          "seed": 9,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.06396774193548388,
+          "mean_regret": 0.19948387096774195,
+          "mean_accuracy": 0.16129032258064516,
+          "mean_cost": 225.25806451612902,
+          "oracle_match_rate": 0.14516129032258066,
+          "fallback_rate": 0.0,
+          "count": 62.0
+        }
+      ],
+      "utility_gain_vs_best_unified": -0.04502479838709678,
+      "regret_reduction_vs_best_unified": -0.04515967741935484,
+      "remaining_utility_gap_to_oracle_split": 0.04502479838709678,
+      "remaining_regret_gap_to_oracle_split": 0.04515967741935484
+    },
+    "4": {
+      "mean_over_seeds": {
+        "mean_utility": -0.09255666666666666,
+        "mean_regret": 0.23673333333333338,
+        "mean_accuracy": 0.075,
+        "mean_cost": 167.55666666666667,
+        "oracle_match_rate": 0.42666666666666664,
+        "fallback_rate": 0.0,
+        "count": 60.0
+      },
+      "std_over_seeds": {
+        "mean_utility": 0.024878497185767116,
+        "mean_regret": 0.03508923228316948,
+        "mean_accuracy": 0.07158910531638177,
+        "mean_cost": 47.00822221224236,
+        "oracle_match_rate": 0.22963739532866448,
+        "fallback_rate": 0.0
+      },
+      "seed_details": [
+        {
+          "seed": 0,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.05826666666666667,
+          "mean_regret": 0.19426666666666667,
+          "mean_accuracy": 0.16666666666666666,
+          "mean_cost": 224.93333333333334,
+          "oracle_match_rate": 0.15,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 1,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11261666666666667,
+          "mean_regret": 0.272,
+          "mean_accuracy": 0.016666666666666666,
+          "mean_cost": 129.28333333333333,
+          "oracle_match_rate": 0.6,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 2,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11208333333333334,
+          "mean_regret": 0.26333333333333336,
+          "mean_accuracy": 0.016666666666666666,
+          "mean_cost": 128.75,
+          "oracle_match_rate": 0.6166666666666667,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 3,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.05835,
+          "mean_regret": 0.1856,
+          "mean_accuracy": 0.16666666666666666,
+          "mean_cost": 225.01666666666668,
+          "oracle_match_rate": 0.15,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 4,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11233333333333334,
+          "mean_regret": 0.2546666666666667,
+          "mean_accuracy": 0.016666666666666666,
+          "mean_cost": 129.0,
+          "oracle_match_rate": 0.6333333333333333,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 5,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.05848333333333333,
+          "mean_regret": 0.20293333333333333,
+          "mean_accuracy": 0.16666666666666666,
+          "mean_cost": 225.15,
+          "oracle_match_rate": 0.15,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 6,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11273333333333334,
+          "mean_regret": 0.272,
+          "mean_accuracy": 0.016666666666666666,
+          "mean_cost": 129.4,
+          "oracle_match_rate": 0.6,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 7,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11261666666666667,
+          "mean_regret": 0.272,
+          "mean_accuracy": 0.016666666666666666,
+          "mean_cost": 129.28333333333333,
+          "oracle_match_rate": 0.6,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 8,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11266666666666666,
+          "mean_regret": 0.2546666666666667,
+          "mean_accuracy": 0.016666666666666666,
+          "mean_cost": 129.33333333333334,
+          "oracle_match_rate": 0.6333333333333333,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        },
+        {
+          "seed": 9,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.07541666666666667,
+          "mean_regret": 0.1958666666666667,
+          "mean_accuracy": 0.15,
+          "mean_cost": 225.41666666666666,
+          "oracle_match_rate": 0.13333333333333333,
+          "fallback_rate": 0.0,
+          "count": 60.0
+        }
+      ],
+      "utility_gain_vs_best_unified": -0.03933791666666666,
+      "regret_reduction_vs_best_unified": -0.04198333333333337,
+      "remaining_utility_gap_to_oracle_split": 0.03933791666666666,
+      "remaining_regret_gap_to_oracle_split": 0.04198333333333337
+    },
+    "8": {
+      "mean_over_seeds": {
+        "mean_utility": -0.06839821428571428,
+        "mean_regret": 0.21164285714285716,
+        "mean_accuracy": 0.1375,
+        "mean_cost": 205.89821428571426,
+        "oracle_match_rate": 0.2375,
+        "fallback_rate": 0.0,
+        "count": 56.0
+      },
+      "std_over_seeds": {
+        "mean_utility": 0.028413337234133768,
+        "mean_regret": 0.03840834571298487,
+        "mean_accuracy": 0.06539226222714484,
+        "mean_cost": 38.53473953652677,
+        "oracle_match_rate": 0.171846588560844,
+        "fallback_rate": 0.0
+      },
+      "seed_details": [
+        {
+          "seed": 0,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.08207142857142857,
+          "mean_regret": 0.19542857142857142,
+          "mean_accuracy": 0.14285714285714285,
+          "mean_cost": 224.92857142857142,
+          "oracle_match_rate": 0.125,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 1,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.046839285714285715,
+          "mean_regret": 0.192,
+          "mean_accuracy": 0.17857142857142858,
+          "mean_cost": 225.41071428571428,
+          "oracle_match_rate": 0.16071428571428573,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 2,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.11075,
+          "mean_regret": 0.28214285714285714,
+          "mean_accuracy": 0.017857142857142856,
+          "mean_cost": 128.60714285714286,
+          "oracle_match_rate": 0.5892857142857143,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 3,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.04644642857142857,
+          "mean_regret": 0.1827142857142857,
+          "mean_accuracy": 0.17857142857142858,
+          "mean_cost": 225.01785714285714,
+          "oracle_match_rate": 0.16071428571428573,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 4,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.046107142857142853,
+          "mean_regret": 0.1827142857142857,
+          "mean_accuracy": 0.17857142857142858,
+          "mean_cost": 224.67857142857142,
+          "oracle_match_rate": 0.16071428571428573,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 5,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.046767857142857146,
+          "mean_regret": 0.192,
+          "mean_accuracy": 0.17857142857142858,
+          "mean_cost": 225.33928571428572,
+          "oracle_match_rate": 0.16071428571428573,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 6,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.0647857142857143,
+          "mean_regret": 0.21228571428571427,
+          "mean_accuracy": 0.16071428571428573,
+          "mean_cost": 225.5,
+          "oracle_match_rate": 0.14285714285714285,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 7,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.12905357142857143,
+          "mean_regret": 0.2914285714285714,
+          "mean_accuracy": 0.0,
+          "mean_cost": 129.05357142857142,
+          "oracle_match_rate": 0.5714285714285714,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 8,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.04662500000000001,
+          "mean_regret": 0.192,
+          "mean_accuracy": 0.17857142857142858,
+          "mean_cost": 225.19642857142858,
+          "oracle_match_rate": 0.16071428571428573,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        },
+        {
+          "seed": 9,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.06453571428571428,
+          "mean_regret": 0.19371428571428573,
+          "mean_accuracy": 0.16071428571428573,
+          "mean_cost": 225.25,
+          "oracle_match_rate": 0.14285714285714285,
+          "fallback_rate": 0.0,
+          "count": 56.0
+        }
+      ],
+      "utility_gain_vs_best_unified": -0.015179464285714282,
+      "regret_reduction_vs_best_unified": -0.016892857142857154,
+      "remaining_utility_gap_to_oracle_split": 0.015179464285714282,
+      "remaining_regret_gap_to_oracle_split": 0.016892857142857154
+    },
+    "16": {
+      "mean_over_seeds": {
+        "mean_utility": -0.07550208333333333,
+        "mean_regret": 0.2239666666666667,
+        "mean_accuracy": 0.12083333333333332,
+        "mean_cost": 196.33541666666667,
+        "oracle_match_rate": 0.2791666666666667,
+        "fallback_rate": 0.0,
+        "count": 48.0
+      },
+      "std_over_seeds": {
+        "mean_utility": 0.03199487188999113,
+        "mean_regret": 0.044016019810973375,
+        "mean_accuracy": 0.06959705453537528,
+        "mean_cost": 43.88758074812978,
+        "oracle_match_rate": 0.20159950672338242,
+        "fallback_rate": 0.0
+      },
+      "seed_details": [
+        {
+          "seed": 0,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.12079166666666667,
+          "mean_regret": 0.1855,
+          "mean_accuracy": 0.10416666666666667,
+          "mean_cost": 224.95833333333334,
+          "oracle_match_rate": 0.08333333333333333,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 1,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.037625,
+          "mean_regret": 0.1991666666666667,
+          "mean_accuracy": 0.1875,
+          "mean_cost": 225.125,
+          "oracle_match_rate": 0.16666666666666666,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 2,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.10820833333333334,
+          "mean_regret": 0.31033333333333335,
+          "mean_accuracy": 0.020833333333333332,
+          "mean_cost": 129.04166666666666,
+          "oracle_match_rate": 0.5416666666666666,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 3,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.10852083333333334,
+          "mean_regret": 0.2886666666666667,
+          "mean_accuracy": 0.020833333333333332,
+          "mean_cost": 129.35416666666666,
+          "oracle_match_rate": 0.5833333333333334,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 4,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.036625,
+          "mean_regret": 0.18833333333333332,
+          "mean_accuracy": 0.1875,
+          "mean_cost": 224.125,
+          "oracle_match_rate": 0.16666666666666666,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 5,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b0"
+          },
+          "mean_utility": -0.10866666666666668,
+          "mean_regret": 0.267,
+          "mean_accuracy": 0.020833333333333332,
+          "mean_cost": 129.5,
+          "oracle_match_rate": 0.625,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 6,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.05883333333333333,
+          "mean_regret": 0.1991666666666667,
+          "mean_accuracy": 0.16666666666666666,
+          "mean_cost": 225.5,
+          "oracle_match_rate": 0.16666666666666666,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 7,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.05860416666666667,
+          "mean_regret": 0.21,
+          "mean_accuracy": 0.16666666666666666,
+          "mean_cost": 225.27083333333334,
+          "oracle_match_rate": 0.16666666666666666,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 8,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.03804166666666667,
+          "mean_regret": 0.18833333333333332,
+          "mean_accuracy": 0.1875,
+          "mean_cost": 225.54166666666666,
+          "oracle_match_rate": 0.16666666666666666,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        },
+        {
+          "seed": 9,
+          "selected_policies": {
+            "BENCH::commonsenseqa::qwen3_8b::structured": "always_b1"
+          },
+          "mean_utility": -0.07910416666666667,
+          "mean_regret": 0.2031666666666667,
+          "mean_accuracy": 0.14583333333333334,
+          "mean_cost": 224.9375,
+          "oracle_match_rate": 0.125,
+          "fallback_rate": 0.0,
+          "count": 48.0
+        }
+      ],
+      "utility_gain_vs_best_unified": -0.02228333333333333,
+      "regret_reduction_vs_best_unified": -0.029216666666666696,
+      "remaining_utility_gap_to_oracle_split": 0.02228333333333333,
+      "remaining_regret_gap_to_oracle_split": 0.029216666666666696
+    }
+  }
+}

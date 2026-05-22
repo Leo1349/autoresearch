@@ -1,0 +1,83 @@
+{
+  "protocol": "Extended mixed: S2 -> T4+T6+T7+T11+T12",
+  "n_envs": 5,
+  "envs": {
+    "T4": {
+      "b0_mean_utility": -0.10476953125,
+      "b1_mean_utility": 0.013652343749999993,
+      "delta_b1_b0": 0.118421875,
+      "type": "b1-capture",
+      "kind": "model-shift (Qwen2.5-3B / GSM8K direct)",
+      "source": "research/router_baselines/2026-03-30_source_target_s2only_qwen_l256_t4_t6_t7_balanced_explicit/source_target_predictions.jsonl",
+      "match_environment": "T4",
+      "n_b0": 256,
+      "n_b1": 256
+    },
+    "T6": {
+      "b0_mean_utility": -0.063921875,
+      "b1_mean_utility": -0.11898046875,
+      "delta_b1_b0": -0.055058593749999996,
+      "type": "b0-fallback",
+      "kind": "cross-family (Mistral-7B / GSM8K direct)",
+      "source": "research/router_baselines/2026-03-30_source_target_s2only_qwen_l256_t4_t6_t7_balanced_explicit/source_target_predictions.jsonl",
+      "match_environment": "T6",
+      "n_b0": 256,
+      "n_b1": 256
+    },
+    "T7": {
+      "b0_mean_utility": -0.1625625,
+      "b1_mean_utility": -0.18698046875000002,
+      "delta_b1_b0": -0.02441796875000002,
+      "type": "b0-fallback",
+      "kind": "cross-family holdout (Mistral-7B / GSM8K structured)",
+      "source": "research/router_baselines/2026-03-30_source_target_s2only_qwen_l256_t4_t6_t7_balanced_explicit/source_target_predictions.jsonl",
+      "match_environment": "T7",
+      "n_b0": 256,
+      "n_b1": 256
+    },
+    "T11": {
+      "b0_mean_utility": -0.10148046875,
+      "b1_mean_utility": 0.11281640624999999,
+      "delta_b1_b0": 0.214296875,
+      "type": "b1-capture",
+      "kind": "task-type axis (Phi-4-mini / BBH-4 structured)",
+      "source": "research/benchmark_runs/2026-04-23_194103_extended_bench/analysis/phi4_mini/bbh4/source_target_predictions.jsonl",
+      "match_environment": "BENCH::bbh4::phi4_mini::structured",
+      "n_b0": 256,
+      "n_b1": 256
+    },
+    "T12": {
+      "b0_mean_utility": -0.08613671875000001,
+      "b1_mean_utility": 0.2242578125,
+      "delta_b1_b0": 0.31039453125,
+      "type": "b1-capture",
+      "kind": "model-family + task axis (Qwen3-8B / StrategyQA structured)",
+      "source": "research/benchmark_runs/2026-04-27_105325_extended_bench/analysis/qwen3_8b/strategyqa/source_target_predictions.jsonl",
+      "match_environment": "BENCH::strategyqa::qwen3_8b::structured",
+      "n_b0": 256,
+      "n_b1": 256
+    }
+  },
+  "p_b1_capture": 0.6,
+  "b1_capture_envs": [
+    "T4",
+    "T11",
+    "T12"
+  ],
+  "b0_fallback_envs": [
+    "T6",
+    "T7"
+  ],
+  "delta_c": 0.118421875,
+  "delta_f": 0.02441796875000002,
+  "macro_b0_utility": -0.10377421875000001,
+  "macro_b1_utility": 0.00895312499999999,
+  "best_unified_policy": "always_b1",
+  "best_unified_utility": 0.00895312499999999,
+  "oracle_split_utility": 0.024848437499999994,
+  "observed_mixture_penalty": 0.0158953125,
+  "bound_formula": "(1-p) * delta_f = 0.4000 * 0.024418",
+  "theoretical_lower_bound": 0.009767187500000009,
+  "bound_satisfied": true,
+  "bound_tightness_ratio": 1.627419612861941
+}

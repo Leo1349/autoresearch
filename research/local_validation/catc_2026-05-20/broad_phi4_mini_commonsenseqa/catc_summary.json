@@ -1,0 +1,100 @@
+{
+  "input": "E:\\Users\\Administrator\\Desktop\\aotoresearch\\Auto-claude-code-research-in-sleep\\research\\local_validation\\2026-04-29_best_route_bo1\\broad_latest_models_plus_gemma\\cases\\phi4_mini\\commonsenseqa\\source_target_predictions.jsonl",
+  "policy_pool": "fixed2",
+  "policies": [
+    "always_b0",
+    "always_b1"
+  ],
+  "row_count": 64,
+  "confidence_modes": [
+    "hoeffding",
+    "paired_eb"
+  ],
+  "k_min": 2,
+  "k_max": 16,
+  "epsilon": 0.0,
+  "delta": 0.05,
+  "range_width": 2.0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "result_count": 6,
+  "aggregate": [
+    {
+      "policy_pool": "fixed2",
+      "confidence_mode": "hoeffding",
+      "k_max": 16,
+      "cases": 3,
+      "mean_utility": -0.146389,
+      "mean_regret": 0.208208,
+      "mean_accuracy": 0.013889,
+      "mean_cost": 160.277778,
+      "mean_used_k": 16.0,
+      "sign_accuracy": 0.666667,
+      "stop_rate": 0.0,
+      "mean_certified_regret_bound": 1.89215,
+      "certificate_coverage_rate": 1.0,
+      "over_escalation_rate": 0.333333,
+      "under_escalation_rate": 0.0
+    },
+    {
+      "policy_pool": "fixed2",
+      "confidence_mode": "paired_eb",
+      "k_max": 16,
+      "cases": 3,
+      "mean_utility": -0.146389,
+      "mean_regret": 0.208208,
+      "mean_accuracy": 0.013889,
+      "mean_cost": 160.277778,
+      "mean_used_k": 16.0,
+      "sign_accuracy": 0.666667,
+      "stop_rate": 0.0,
+      "mean_certified_regret_bound": 5.811831,
+      "certificate_coverage_rate": 1.0,
+      "over_escalation_rate": 0.333333,
+      "under_escalation_rate": 0.0
+    }
+  ],
+  "comparison": [
+    {
+      "protocol": "broad_phi4_mini_commonsenseqa",
+      "method": "CATC hoeffding",
+      "policy_pool": "fixed2",
+      "confidence_mode": "hoeffding",
+      "k_max": 16,
+      "cases": 3,
+      "mean_utility": -0.146389,
+      "mean_regret": 0.208208,
+      "mean_accuracy": 0.013889,
+      "mean_cost": 160.277778,
+      "mean_used_k": 16.0,
+      "sign_accuracy": 0.666667,
+      "stop_rate": 0.0,
+      "mean_certified_regret_bound": 1.89215,
+      "certificate_coverage_rate": 1.0,
+      "over_escalation_rate": 0.333333,
+      "under_escalation_rate": 0.0
+    },
+    {
+      "protocol": "broad_phi4_mini_commonsenseqa",
+      "method": "CATC paired_eb",
+      "policy_pool": "fixed2",
+      "confidence_mode": "paired_eb",
+      "k_max": 16,
+      "cases": 3,
+      "mean_utility": -0.146389,
+      "mean_regret": 0.208208,
+      "mean_accuracy": 0.013889,
+      "mean_cost": 160.277778,
+      "mean_used_k": 16.0,
+      "sign_accuracy": 0.666667,
+      "stop_rate": 0.0,
+      "mean_certified_regret_bound": 5.811831,
+      "certificate_coverage_rate": 1.0,
+      "over_escalation_rate": 0.333333,
+      "under_escalation_rate": 0.0
+    }
+  ]
+}

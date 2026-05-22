@@ -1,0 +1,111 @@
+{
+  "stamp": "2026-03-31_142026_extended_bench",
+  "models": [
+    "phi35_mini"
+  ],
+  "datasets": [
+    "gsm8k",
+    "math500",
+    "strategyqa",
+    "commonsenseqa",
+    "bbh4"
+  ],
+  "cases": [
+    {
+      "dataset": "gsm8k",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::gsm8k::phi35_mini::direct",
+        "BENCH::gsm8k::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::gsm8k::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\gsm8k\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\gsm8k\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\gsm8k\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\gsm8k\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\gsm8k",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\gsm8k\\target_calibration"
+    },
+    {
+      "dataset": "math500",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::math500::phi35_mini::direct",
+        "BENCH::math500::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::math500::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\math500\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\math500\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\math500\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\math500\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\math500",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\math500\\target_calibration"
+    },
+    {
+      "dataset": "strategyqa",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::strategyqa::phi35_mini::direct",
+        "BENCH::strategyqa::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::strategyqa::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\strategyqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\strategyqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\strategyqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\strategyqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\strategyqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\strategyqa\\target_calibration"
+    },
+    {
+      "dataset": "commonsenseqa",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::commonsenseqa::phi35_mini::direct",
+        "BENCH::commonsenseqa::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::commonsenseqa::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\commonsenseqa\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\commonsenseqa\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\commonsenseqa\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\commonsenseqa\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\commonsenseqa",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\commonsenseqa\\target_calibration"
+    },
+    {
+      "dataset": "bbh4",
+      "model_alias": "phi35_mini",
+      "source_environments": [
+        "BENCH::bbh4::phi35_mini::direct",
+        "BENCH::bbh4::phi35_mini::short"
+      ],
+      "target_environments": [
+        "BENCH::bbh4::phi35_mini::structured"
+      ],
+      "label_paths": {
+        "direct": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\bbh4\\direct.labels.jsonl",
+        "short": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\bbh4\\short.labels.jsonl",
+        "structured": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\labels\\phi35_mini\\bbh4\\structured.labels.jsonl"
+      },
+      "source_target_predictions": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\bbh4\\source_target_predictions.jsonl",
+      "source_target_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\bbh4",
+      "calibration_dir": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\benchmark_runs\\2026-03-31_142026_extended_bench\\analysis\\phi35_mini\\bbh4\\target_calibration"
+    }
+  ],
+  "skipped_models": []
+}

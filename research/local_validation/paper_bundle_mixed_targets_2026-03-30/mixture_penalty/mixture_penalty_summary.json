@@ -1,0 +1,81 @@
+{
+  "input": "E:\\Users\\Administrator\\Desktop\\Auto-claude-code-research-in-sleep\\research\\router_baselines\\2026-03-26_source_target_qwen_l128_t1_t2_t4_t5_t6_sourceaware\\source_target_predictions.jsonl",
+  "title": "Mixed Targets Mixture Penalty Report",
+  "best_unified_policy": {
+    "policy": "source_composition_two_stage_b0_b1",
+    "mean_utility": -0.0687296875,
+    "mean_regret": 0.0985796875,
+    "mean_accuracy": 0.109375,
+    "mean_cost": 178.1046875,
+    "oracle_match_rate": 0.4484375,
+    "fallback_rate": 0.4421875,
+    "count": 640.0
+  },
+  "target_wise_oracle_split": {
+    "mean_utility": -0.04572812500000001,
+    "mean_regret": 0.075578125,
+    "mean_accuracy": 0.1015625,
+    "mean_cost": 147.290625,
+    "oracle_match_rate": 0.7828125,
+    "fallback_rate": 0.0,
+    "count": 128.0
+  },
+  "mixture_penalty": {
+    "utility_gap": 0.02300156249999999,
+    "regret_gap": 0.023001562500000003,
+    "accuracy_gap": -0.0078125,
+    "cost_gap": -30.814062500000006
+  },
+  "per_environment_best": {
+    "T1": {
+      "policy": "always_b0",
+      "mean_utility": -0.14025,
+      "mean_regret": 0.074875,
+      "mean_accuracy": 0.0078125,
+      "mean_cost": 148.0625,
+      "oracle_match_rate": 0.890625,
+      "fallback_rate": 0.0,
+      "count": 128.0
+    },
+    "T2": {
+      "policy": "always_b0",
+      "mean_utility": 0.0962421875,
+      "mean_regret": 0.019249999999999996,
+      "mean_accuracy": 0.21875,
+      "mean_cost": 122.5078125,
+      "oracle_match_rate": 0.96875,
+      "fallback_rate": 0.0,
+      "count": 128.0
+    },
+    "T4": {
+      "policy": "always_b1",
+      "mean_utility": 0.010874999999999996,
+      "mean_regret": 0.18259375,
+      "mean_accuracy": 0.2109375,
+      "mean_cost": 200.0625,
+      "oracle_match_rate": 0.203125,
+      "fallback_rate": 0.0,
+      "count": 128.0
+    },
+    "T5": {
+      "policy": "always_b0",
+      "mean_utility": -0.14025,
+      "mean_regret": 0.074875,
+      "mean_accuracy": 0.0078125,
+      "mean_cost": 148.0625,
+      "oracle_match_rate": 0.890625,
+      "fallback_rate": 0.0,
+      "count": 128.0
+    },
+    "T6": {
+      "policy": "always_b0",
+      "mean_utility": -0.0552578125,
+      "mean_regret": 0.026296875,
+      "mean_accuracy": 0.0625,
+      "mean_cost": 117.7578125,
+      "oracle_match_rate": 0.9609375,
+      "fallback_rate": 0.0,
+      "count": 128.0
+    }
+  }
+}
